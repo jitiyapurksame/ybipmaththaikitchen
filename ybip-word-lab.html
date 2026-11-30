@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YBIP Word Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf4;--grid:#dfe8ee;--ink:#0B1F4B;--mute:#5b6678;--act:#D6337F;--ok:#2b9348;--warn:#e9b300;--blue:#1c7ed6;--line:#c9d3dc}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:18px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:34px;margin:6px 0 0;letter-spacing:-.5px}
+h2{font-size:20px;margin:26px 0 8px}
+h4{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.sub{color:var(--mute);margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:10px 16px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--act);border-color:var(--act);color:#fff;font-weight:700;width:100%}
+.ghost{border-color:var(--line);min-height:44px;white-space:nowrap}
+.top span{font-size:15px;text-align:right}
+.cw{background:#ffe066;color:var(--ink);font-weight:700;font-style:normal;padding:0 5px;border-radius:5px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{text-align:left;display:flex;flex-direction:column;gap:4px;border-color:var(--line)}
+.card small{color:var(--mute);font-size:14px;line-height:1.3}
+.dots{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:14px;color:var(--ok)}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.dots i.cur{background:var(--warn);border-color:var(--warn)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute)}
+.qt{font-size:24px;line-height:1.35;margin:14px 0;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-size:20px}
+.opt.x{opacity:.35;text-decoration:line-through}
+.tok{min-height:48px;margin:4px 4px 0 0;font-size:20px;padding:6px 12px}
+.tok.ok{background:#e6f4ea;border-color:var(--ok)}
+.msg{min-height:24px;margin:8px 0}
+.msg.ok{background:#e6f4ea;border-left:6px solid var(--ok);padding:8px 12px;border-radius:6px}
+.err{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.panel{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 14px}
+.model{background:#fff7e0;border-radius:8px;padding:8px 12px;margin:8px 0}
+details{border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.link{background:none;border:none;color:var(--mute);text-decoration:underline;min-height:40px}
+</style></head>
+<body><div id="app"></div>
+<script>
+const KEY='ybip_wordlab_v1';
+const E=id=>document.getElementById(id);
+const SH=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* ---- Content: evergreen command words and core science words (term packs come later) ---- */
+const CMD=`Name|Give the name only. One word or a short phrase.|Name the particles that carry current in a wire.|current|Electrons.|Electrons move through the wire because the battery pushes them.|Particles.|One word is enough. Save the reasons for Explain.
+State|Give a short fact in one sentence. No reasons.|State the unit of force.|force|The unit of force is the newton (N).|Force makes objects speed up, slow down or change shape.|A unit.|Give the fact only. Do not explain it.
+Define|Say what the word means, in one clear sentence.|Define the term solute.|solute|A solute is the substance that dissolves in a solvent.|Salt dissolves in water when you stir it.|Something in a liquid.|Start with "A ___ is ...". An example is not a definition.
+Describe|Say what you see or what happens, with details. No reasons yet.|A solid is heated until it melts. Describe what happens to its particles.|particles|The particles gain energy, vibrate more and begin to move past each other.|They melt because the temperature is high.|They move.|Say what happens, step by step. Save "because" for Explain.
+Explain|Give the reason. Say what happens AND why (because, so, therefore).|A bulb goes out when the circuit is open. Explain why.|bulb|The circuit is open, so current cannot flow, so the bulb does not light.|The bulb goes out.|No electricity.|Add the reason with because, so or therefore.
+Compare|Say how things are the same AND how they are different.|Look at series and parallel circuits. Compare them.|circuits|Both have a cell and bulbs, but a series circuit has one path whereas a parallel circuit has branches.|A series circuit has one path for the current.|They are different.|Give one similarity and one difference. Use both and whereas.
+Calculate|Work it out with numbers. Show four lines and finish with a unit.|A car travels 100 m in 20 s. Calculate its speed.|speed|Speed = distance ÷ time = 100 ÷ 20 = 5 m/s|The car is fast.|5|Formula, substitute, calculate, units.
+Suggest|Use what you know to give a sensible idea for a new situation.|The metal handle feels colder than the wooden handle. Suggest why.|handle|Metal is a better conductor, so it takes heat from your hand faster than wood does.|The metal handle is cold.|Metal is cold.|Link it to an idea you know. Several answers can be right.
+Predict|Say what will happen next, and back it up with science.|A plant is kept in the dark for a week. Predict what will happen to it.|plant|It will turn yellow and weak because it cannot photosynthesise without light.|Plants need light.|It dies.|Say what will happen, then add the scientific reason.`.split('\n').map(r=>{const[w,a,q,t,good,bad,short,tip]=r.split('|');return{w,a,q,t,good,bad,short,tip}});
+const VOC=`hypothesis|An idea you can test, often with a reason|Sam wrote a ___ that heavier balls fall faster.
+independent variable|The thing you change on purpose|The ___ in this test is the height we drop the ball from.
+dependent variable|The thing you measure|The time to fall is the ___.
+control variable|A thing you keep the same so the test is fair|Using the same ball every time makes the ball a ___.
+accurate|Close to the true value|A reading of 9.9 cm for a 10 cm line is very ___.
+reliable|Gives similar results when you repeat it|Repeating the test three times and getting the same result makes it ___.
+anomaly|A result that does not fit the pattern|One point far from the line of best fit is an ___.
+conclusion|What the results show, linked to the question|Write a ___ that answers the question using your data.
+particle|A very tiny piece of matter|Water is made of tiny ___ that are always moving.
+dissolve|Mix into a liquid so you can no longer see it|Salt will ___ in water.
+solute|The substance that dissolves|In salt water, the salt is the ___.
+solvent|The liquid that does the dissolving|In salt water, the water is the ___.
+reactant|A substance that is used up in a reaction|Magnesium is a ___ when it reacts with acid.
+product|A new substance made in a reaction|Water is the ___ when hydrogen burns.
+evaporate|Change from liquid to gas at the surface|Puddles ___ on a hot day.
+condense|Change from gas to liquid when cooled|Steam will ___ on a cold window.
+friction|A force that slows things that rub together|The ___ between the brake and the wheel slows the bike.
+reflection|Light bouncing off a surface|The ___ of light in a mirror lets you see yourself.
+refraction|Light bending as it enters a different material|The ___ of light makes a straw look bent in water.
+absorb|Take in light, heat or water|Black surfaces ___ more heat than white ones.
+diffusion|Particles spreading from where there are lots to where there are few|The ___ of perfume spreads the smell across a room.
+nutrient|Something an organism needs to grow and stay healthy|Protein is a ___ that helps the body grow.
+ecosystem|Living things and their surroundings working together|A pond and everything living in it is an ___.
+conductor|A material that lets heat or electricity pass through easily|Copper is a good electrical ___.`.split('\n').map(r=>{const[w,m,s]=r.split('|');return{w,m,s}});
+
+/* ---- Saved data ---- */
+const D0=()=>({pool:{cmd:{lv:1,ok:0,m:0},voc:{lv:1,ok:0,m:0}},err:{meaning:0,answer:0,reading:0,vocab:0},miss:{},sess:0,dly:{d:'',st:[],streak:0,last:'',bonus:0}});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.pool)return Object.assign(D0(),d)}catch(e){}return D0()}
+let D=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem('ybip_wordlab_meta_v1',JSON.stringify({sessions:D.sess,mastered:(D.pool.cmd.m?1:0)+(D.pool.voc.m?1:0),planned:2,bonus:D.dly.bonus,streak:D.dly.streak}))}catch(e){}}
+const FIX={meaning:'check what the command word asks you to do.',answer:'choose the answer that does exactly what the command asks.',reading:'find the command word first, then the topic.',vocab:'link the word to its plain meaning.'};
+const NAME={cmd:'Command words',voc:'Science words'};
+let S={scr:'home'};
+
+/* ---- Daily Special: up to 3 stamps a day, 5 questions each, 2 h apart ---- */
+const GAP=2*3600e3;
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ds(d)};
+function dlyRoll(){const y=D.dly;if(y.d!=today()){y.d=today();y.st=[]}return y}
+function dlyOpen(){const y=dlyRoll();if(y.st.length>=3)return{ok:0,t:'All 3 stamps earned today. Come back tomorrow.'};
+ const w=y.st.length?y.st[y.st.length-1].at+GAP-Date.now():0;
+ if(w>0){const m=Math.ceil(w/60000);return{ok:0,t:'Next special in '+(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min.'}}
+ return{ok:1,t:'Ready: 5 questions, about 5 minutes.'}}
+function stamp(){const y=dlyRoll(),c=S.res.filter(Boolean).length;let b=10+(c==5?5:0);y.st.push({at:Date.now(),c});if(y.st.length==3)b+=20;
+ const t=today();if(y.last!=t){y.streak=y.last==ago(1)?y.streak+1:1;y.last=t}y.bonus+=b;save();return b}
+
+/* ---- Question flow ---- */
+const key=(p,it)=>p+':'+it.w;
+const hl=(t,w)=>t.replace(new RegExp('\\b'+w+'\\b','i'),m=>`<mark class="cw">${m}</mark>`);
+const norm=x=>x.replace(/[.,?!"]/g,'').toLowerCase();
+function choose(p,n){return(p=='cmd'?CMD:VOC).map(it=>[(D.miss[key(p,it)]||0)*.8+Math.random()*2,it]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>({p,it:x[1]}))}
+function go(m){if(m=='daily'&&!dlyOpen().ok)return;S.stamp=0;S.mode=m;S.qs=m=='daily'?SH([...choose('cmd',3),...choose('voc',2)]):choose(m,5);S.n=0;S.res=[];S.errs=[];S.scr='q';mkq()}
+function mkq(){const{p,it}=S.qs[S.n],lv=D.pool[p].lv,q={p,it,lv,errs:[],msg:'',ph:0},oth=SH((p=='cmd'?CMD:VOC).filter(x=>x!==it)).slice(0,2);let c,w;
+ if(p=='cmd'){if(lv==1){c=it.a;w=oth.map(x=>x.a)}else if(lv==2){c=it.good;w=[it.bad,it.short]}}
+ else if(lv==1){c=it.m;w=oth.map(x=>x.m)}else{c=it.w;w=oth.map(x=>x.w)}
+ if(c)q.o=SH([c,...w]).map(t=>({t,ok:t===c}));
+ S.q=q;R()}
+const tg=q=>q.p=='voc'?'vocab':['meaning','answer','reading'][q.lv-1];
+function err(tag){S.q.errs.push(tag);S.errs.push(tag);D.err[tag]=(D.err[tag]||0)+1;save()}
+function fin(){const q=S.q,pl=D.pool[q.p],k=key(q.p,q.it),clean=!q.errs.length;q.fin=1;S.res.push(clean);
+ if(clean){pl.ok++;if(D.miss[k])D.miss[k]--;if(pl.ok>=3){if(pl.lv<3){pl.lv++;pl.ok=0;q.up='Level '+pl.lv+' unlocked.'}else if(!pl.m){pl.m=1;q.up='Set ready ✓'}}}
+ else{pl.ok=0;D.miss[k]=(D.miss[k]||0)+1}
+ save();R()}
+function pick(j){const q=S.q,o=q.o[j];if(o.ok)fin();else{o.dis=1;err(tg(q));q.msg='Not this one. '+(q.p=='cmd'&&q.lv==2?q.it.tip:'Read the question again.');R()}}
+function tap(i){const q=S.q,w=norm(q.it.q.split(' ')[i]);
+ if(!q.ph){if(w==q.it.w.toLowerCase()){q.ph=1;q.msg=''}else{err('reading');q.msg='Not that word. The command word tells you what to do.'}}
+ else if(w==q.it.t.toLowerCase()){fin();return}else{err('reading');q.msg='Not that one. What is the question about?'}
+ R()}
+function topTag(a){const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
+function next(){S.n++;if(S.n>=S.qs.length){D.sess++;if(S.mode=='daily')S.stamp=stamp();save();S.scr='sum'}else mkq();R()}
+
+/* ---- Screens ---- */
+function R(){E('app').innerHTML=S.scr=='q'?quest():S.scr=='sum'?summary():S.scr=='cards'?cards():home();window.scrollTo(0,0)}
+function prompt_(q){const it=q.it;
+ if(q.p=='cmd')return q.lv==1?`What does <mark class="cw">${it.w}</mark> ask you to do?`:q.lv==2?`Which answer fits this question?<br><i>${hl(it.q,it.w)}</i>`:q.ph?'Now tap the topic word.':'Tap the command word.';
+ return q.lv==1?`What does <b>${it.w}</b> mean?`:q.lv==2?`Which word means: <i>${it.m}</i>`:`Fill the gap:<br><i>${it.s}</i>`}
+function quest(){const q=S.q;
+ let h=`<div class="top"><button class="ghost" onclick="S.scr='home';R()">← Exit</button><span>Question ${S.n+1} of ${S.qs.length} · ${NAME[q.p]} · Level ${q.lv}</span></div><p class="qt">${prompt_(q)}</p>`;
+ if(q.o)h+=q.o.map((o,j)=>`<button class="opt ${o.dis?'x':''}" ${o.dis||q.fin?'disabled':''} onclick="pick(${j})">${o.t}</button>`).join('');
+ else{if(q.ph||q.fin)h+=`<p class="sub">${hl(q.it.q,q.it.w)}</p>`;else h+=`<div>${q.it.q.split(' ').map((x,i)=>`<button class="tok" onclick="tap(${i})">${x}</button>`).join('')}</div>`}
+ if(!q.fin)return h+`<p class="msg">${q.msg}</p>`;
+ const c=!q.errs.length;
+ return h+`<div class="model">${q.p=='cmd'?`<mark class="cw">${q.it.w}</mark>`:`<b>${q.it.w}</b>`}: ${q.p=='cmd'?q.it.a:q.it.m}</div><p class="msg ok">${c?'Clean.':'You know the idea. Next time, '+FIX[topTag(q.errs)]}${q.up?'<br><b>'+q.up+'</b>':''}</p><button class="pri" onclick="next()">${S.n+1>=S.qs.length?'See results':'Next question'}</button>`}
+function dailyCard(){const y=dlyRoll(),o=dlyOpen(),live=y.last==today()||y.last==ago(1);
+ return`<div class="panel" style="padding:14px"><h4>⭐ Daily Special</h4><p class="qt" style="margin:4px 0">${[0,1,2].map(i=>i<y.st.length?'⭐':'☆').join(' ')} <small style="font-size:16px;font-weight:400">${y.st.length} of 3 stamps today</small></p>
+ <p class="sub" style="margin:0 0 10px">${o.t}${live&&y.streak?' · 🔥 '+y.streak+(y.streak==1?' day':' days'):''} · Bonus XP ${y.bonus}</p>
+ <button class="pri" ${o.ok?'':'disabled style="opacity:.45"'} onclick="go('daily')">Start today's special</button></div>`}
+function card(p,e,sub){const l=D.pool[p];return`<button class="card" onclick="go('${p}')"><b>${e} ${NAME[p]}</b><small>${sub}</small><span class="dots">${[1,2,3].map(i=>`<i class="${l.m||i<l.lv?'on':i==l.lv?'cur':''}"></i>`).join('')}${l.m?' Ready':' Level '+l.lv}</span></button>`}
+function home(){const ic={meaning:'📖 Command word meaning',answer:'✏️ Wrong type of answer',reading:'👀 Missed it in the question',vocab:'🔬 Science word'},
+ rev=Object.keys(D.miss).filter(k=>D.miss[k]>0).sort((a,b)=>D.miss[b]-D.miss[a]).slice(0,5).map(k=>k.split(':')[1]);
+ return`<a href="index.html" style="color:#5b6678;font-size:15px">← Exam Lab hub</a><h1>Word Lab</h1><p class="sub">Know what the question asks. Know the words.</p>
+ ${dailyCard()}
+ <h2>Practise</h2><div class="grid">${card('cmd','🎯','What each command word wants, and what a full answer looks like')}${card('voc','🔬','Core science words from every term')}</div>
+ <p></p><button style="width:100%" onclick="S.scr='cards';R()">📇 Cheat cards: read all words</button>
+ <h2>My mistakes</h2><div class="panel">${Object.keys(ic).map(k=>`<div class="err"><span>${ic[k]}</span><b>${D.err[k]||0}</b></div>`).join('')}</div>
+ ${rev.length?`<p class="sub" style="margin-top:12px">To revisit: ${rev.join(', ')}</p>`:''}
+ <p class="sub">${D.sess} sessions</p>
+ <button class="link" onclick="if(confirm('Erase all Word Lab progress?')){D=D0();save();R()}">Reset progress</button>`}
+function cards(){return`<div class="top"><button class="ghost" onclick="S.scr='home';R()">← Back</button></div><h1>Cheat cards</h1><h2>Command words</h2>
+ ${CMD.map(c=>`<details><summary>${c.w}</summary><p>${c.a}</p><div class="model"><i>${hl(c.q,c.w)}</i><br>${c.good}</div><p class="sub">Tip: ${c.tip}</p></details>`).join('')}
+ <h2>Science words</h2>${VOC.map(v=>`<details><summary>${v.w}</summary><p>${v.m}</p><p class="sub"><i>${v.s.replace('___','<b>'+v.w+'</b>')}</i></p></details>`).join('')}`}
+function summary(){const c=S.res.filter(Boolean).length;
+ return`<h1>Session complete</h1><p class="qt">${c} of ${S.res.length} answered cleanly.</p>
+ ${S.mode=='daily'&&S.stamp?`<p class="msg ok">⭐ Stamp earned. +${S.stamp} bonus XP</p>`:''}
+ <div class="panel"><p>${S.errs.length?'<b>Next focus:</b> '+FIX[topTag(S.errs)]:'No slips this time.'}</p></div>
+ <p></p>${S.mode=='daily'?'':`<button class="pri" onclick="go('${S.mode}')">Go again</button><p></p>`}<button onclick="S.scr='home';R()" style="width:100%">Back to Word Lab</button>`}
+R();
+</script></body></html>

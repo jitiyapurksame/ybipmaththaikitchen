@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YBIP Formula Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf4;--grid:#dfe8ee;--ink:#0B1F4B;--mute:#5b6678;--act:#D6337F;--ok:#2b9348;--warn:#e9b300;--bad:#c92a2a;--blue:#1c7ed6;--line:#c9d3dc}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:18px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:34px;margin:6px 0 0;letter-spacing:-.5px}
+h2{font-size:20px;margin:26px 0 8px}
+h3{font-size:18px;margin:14px 0 6px}
+h4{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.sub{color:var(--mute);margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:10px 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--act);border-color:var(--act);color:#fff;font-weight:700;width:100%}
+.ghost{border-color:var(--line);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card2{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:2px}
+.card2 .main{border:0;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:0;padding:6px 8px;background:none}
+.card2 .main small{color:var(--mute);font-size:14px;line-height:1.3}
+.card2 .pic{border:0;border-top:1px dashed var(--line);border-radius:0 0 8px 8px;min-height:44px;color:var(--blue);font-weight:700;background:none;padding:6px 8px;text-align:left}
+.big{border-color:var(--act);border-width:3px}
+.dots{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:14px;color:var(--ok)}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.dots i.cur{background:var(--warn);border-color:var(--warn)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute)}
+.qt{font-size:24px;line-height:1.35;margin:14px 0;font-weight:700}
+.ln{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.6)}
+.ln.act{border:2px solid var(--act);background:#fff}
+.ln.done{border:2px solid var(--ok);background:#fff}
+.ln.done b{font-size:22px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-size:20px}
+.opt.x{opacity:.35;text-decoration:line-through}
+input,textarea{font:inherit;font-size:22px;width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:8px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.msg{min-height:24px;margin:8px 0;color:var(--ink)}
+.msg.ok{background:#e6f4ea;border-left:6px solid var(--ok);padding:8px 12px;border-radius:6px}
+.err{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.panel{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 14px}
+.model{background:#fff7e0;border-radius:8px;padding:8px 12px;margin:6px 0}
+.wl{border-bottom:1.5px solid var(--ink);height:34px;margin:6px 0 0;font-size:13px;color:var(--mute)}
+.sq{margin:16px 0;break-inside:avoid}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--ink);padding:4px 8px;text-align:left;font-size:15px;background:#fff}
+select{font:inherit;font-size:18px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px 10px;margin:0 8px 8px 0}
+.link{background:none;border:none;color:var(--mute);text-decoration:underline;min-height:40px}
+a.back{color:var(--mute);font-size:15px}
+/* hints and pictures */
+.hint{border:2px solid var(--blue);background:#eef6ff;border-radius:12px;padding:10px 12px;margin:8px 0}
+.hint svg{display:block;margin:4px auto}
+.hbtn{border-color:var(--blue);color:var(--blue);background:#fff;font-weight:700;min-height:46px;width:100%;margin-top:6px}
+.learn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.learn .f{font-size:26px;font-weight:700;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{background:#fff7e0;border:1.5px solid var(--warn);border-radius:14px;padding:2px 10px;font-size:15px}
+.rule{background:#fff0f6;border-left:6px solid var(--act);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:700}
+.safe{background:#eef9f0;border:2px solid var(--ok);border-radius:14px;padding:12px 16px;margin:12px 0}
+.safe li{margin:6px 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbox{border:1.5px solid var(--ink);border-radius:8px;padding:6px 8px;background:#fff;break-inside:avoid}
+.pbox b{font-size:15px}.pbox .pf{font-size:17px;font-weight:700}.pbox small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.pbox svg{width:100%;height:auto}
+.fillrow td{height:40px}
+.blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--ink)}
+@page{size:A4;margin:12mm}
+@media screen{.key{display:none}}
+@media print{body{background:#fff!important;background-image:none!important;font-size:12pt}#app{padding:0;max-width:none}.noprint{display:none!important}.key{break-before:page}.pg{break-after:page}.pg:last-of-type{break-after:auto}h1{font-size:24pt}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const KEY='ybip_formulalab_v1';
+const E=id=>document.getElementById(id);
+const R_=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[R_(0,a.length-1)];
+const SH=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fmt=n=>String(+(+n).toFixed(2));
+const nu=s=>String(s).toLowerCase().replace(/[\s·.*°^]/g,'').replace('²','2').replace('³','3');
+/* wrong substitutions: for × the swapped order is the SAME sum, so it must never be offered as "wrong" */
+const bin=(L,x,o,y)=>({s:`${L} = ${x} ${o} ${y}`,ws:o=='×'?[`${L} = ${x} ÷ ${y}`,`${L} = ${x} + ${y}`]:[`${L} = ${y} ÷ ${x}`,`${L} = ${x} × ${y}`]});
+const numOpts=(a,alt)=>{const c=fmt(a),w=[];[alt,a*2,a+1,a*10,a/2].forEach(x=>{const s=fmt(x);if(s!==c&&!w.includes(s))w.push(s)});return['= '+c,'= '+w[0],'= '+w[1]]};
+
+/* ---------- Pictures (inline SVG) ---------- */
+const NV='#0B1F4B',PK='#D6337F',BL='#1c7ed6',GR='#2b9348',YL='#e9b300',LT='#fff7e0',GY='#c9d3dc',PL='#ffe3f0';
+const svg=(b,w=320,h=150)=>`<svg viewBox="0 0 ${w} ${h}" role="img" style="width:100%;height:auto;max-width:${Math.round(w*1.5)}px" font-family="Atkinson Hyperlegible,system-ui,sans-serif">${b}</svg>`;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||NV}" text-anchor="${o.a||'middle'}" font-weight="${o.w||700}">${s}</text>`;
+const ln=(x1,y1,x2,y2,c=NV,w=2,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const rc=(x,y,w,h,f='#fff',s=NV,sw=2,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const ci=(x,y,r,f='#fff',s=NV,sw=2,d='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const pg=(pts,f)=>`<polygon points="${pts}" fill="${f}" stroke="${NV}" stroke-width="2"/>`;
+const arr=(x1,y1,x2,y2,c=PK,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),s=9,p=d=>[x2-s*Math.cos(a-d),y2-s*Math.sin(a-d)],[ax,ay]=p(.45),[bx,by]=p(-.45);return ln(x1,y1,x2,y2,c,w)+`<polygon points="${x2},${y2} ${ax},${ay} ${bx},${by}" fill="${c}"/>`};
+const dbl=(x1,y1,x2,y2,c)=>arr(x1,y1,x2,y2,c)+arr(x2,y2,x1,y1,c);
+const dots=(x,y,w,h,n,c)=>{let s='';const cols=Math.ceil(Math.sqrt(n*w/h)),rows=Math.ceil(n/cols);for(let i=0;i<n;i++)s+=ci(x+8+(i%cols)*((w-16)/Math.max(1,cols-1)),y+8+Math.floor(i/cols)*((h-16)/Math.max(1,rows-1)),4,c,c,1);return s};
+const PIC={
+speed:()=>svg(rc(8,98,304,10,'#e9edf2',GY,1,3)+rc(30,78,50,20,PK,NV,2,5)+rc(42,64,26,15,PL,NV,2,4)+ci(42,100,7,NV,NV)+ci(68,100,7,NV,NV)+ln(285,62,285,98)+`<polygon points="285,62 305,69 285,76" fill="${GR}"/>`+dbl(30,124,285,124,BL)+tx(158,143,'distance (m)',{c:BL})+ci(150,34,15)+ln(150,34,150,25)+ln(150,34,157,38)+rc(146,12,8,5,NV)+tx(150,64,'time (s)',{c:GR})+tx(8,22,'speed',{a:'start',z:16,c:PK})+tx(8,40,'= how far',{a:'start',z:12})+tx(8,54,'in 1 second',{a:'start',z:12})),
+density:()=>svg(rc(30,36,90,70)+dots(30,36,90,70,5,GY)+rc(200,36,90,70)+dots(200,36,90,70,30,NV)+tx(75,122,'light: 10 g')+tx(245,122,'heavy: 80 g')+tx(160,18,'both boxes are the same size (same volume, cm³)',{z:11})+tx(160,142,'density = how much stuff is packed into each cm³',{z:11,c:PK})),
+pressure:()=>svg(arr(85,10,85,46,PK)+tx(122,24,'force',{a:'start',c:PK,z:12})+pg('72,50 98,50 85,98',GY)+rc(30,98,110,8,'#e9edf2',GY,1,2)+tx(85,124,'tiny area',{z:12})+tx(85,142,'= BIG pressure',{c:PK,z:12})+arr(240,10,240,56,PK)+tx(272,24,'force',{a:'start',c:PK,z:12})+rc(190,58,100,40,PL)+rc(180,98,120,8,'#e9edf2',GY,1,2)+tx(240,124,'wide area',{z:12})+tx(240,142,'= small pressure',{c:BL,z:12})),
+moment:()=>svg(rc(40,66,240,12,'#fff',NV,2,3)+pg('70,78 90,78 80,98',NV)+arr(262,22,262,64,PK)+tx(262,16,'force (N)',{c:PK,z:12})+ln(80,100,80,122,GY,1.5,'3 3')+ln(262,78,262,122,GY,1.5,'3 3')+dbl(82,118,260,118,BL)+tx(171,138,'distance from pivot (m)',{c:BL,z:12})+tx(80,114,'pivot',{z:12}).replace('y="114"','y="96"').replace('x="80"','x="112"')+tx(14,26,'moment =',{a:'start',z:14,c:PK})+tx(14,44,'turning effect',{a:'start',z:12})),
+dt:()=>{const th=(x,f,l)=>rc(x,16,16,92,'#fff',NV,2,8)+rc(x+3,16+92*(1-f),10,92*f,PK,PK,0,3)+ci(x+8,116,12,PK,NV)+tx(x+8,146,l,{z:13});return svg(th(70,.3,'20 °C')+th(230,.62,'35 °C')+arr(110,60,200,60,PK)+tx(155,50,'warms up',{z:12})+tx(155,90,'change = end − start',{z:12,c:PK}))},
+conc:()=>svg(rc(120,26,80,96,'#fff',NV,2,6)+rc(122,58,76,62,'#cfe8ff','#cfe8ff',0,4)+dots(122,58,76,62,12,PK)+tx(60,64,'salt (g)',{c:PK})+arr(88,68,118,80,PK,2)+tx(262,56,'solution',{z:12})+tx(262,72,'volume',{z:12})+tx(262,88,'(dm³)',{z:12,c:BL})+tx(160,142,'concentration = grams in each dm³',{z:12,c:PK})),
+circ:()=>svg(ci(110,75,52,'#fff',NV)+ln(58,75,162,75,PK,3)+tx(110,68,'d',{c:PK,z:15})+ci(110,75,62,'none',BL,3,'6 5')+tx(200,44,'C = distance',{a:'start',c:BL})+tx(200,60,'all the way around',{a:'start',c:BL,z:12})+tx(200,96,'d = across',{a:'start',c:PK,z:12})+tx(200,110,'the middle',{a:'start',c:PK,z:12})+tx(200,132,'C is about 3.14 × d',{a:'start',z:11})),
+area:()=>svg(ci(100,75,52,PL,NV)+ln(100,75,152,75,PK,3)+tx(126,68,'r',{c:PK,z:15})+rc(200,36,44,44,PL,PK)+tx(222,63,'r × r',{z:12})+tx(222,98,'r² = one',{z:12})+tx(222,112,'square',{z:12})+tx(160,142,'about 3.14 of these squares fill the circle: A = π × r²',{z:11,c:PK})),
+cyl:()=>svg(`<path d="M65 42 V110 A45 14 0 0 0 155 110 V42" fill="#fff" stroke="${NV}" stroke-width="2"/><ellipse cx="110" cy="42" rx="45" ry="14" fill="${PL}" stroke="${NV}" stroke-width="2"/>`+tx(110,46,'base',{z:11})+dbl(180,42,180,110,BL)+tx(190,80,'height h',{a:'start',c:BL,z:12})+tx(250,30,'volume =',{z:12,c:PK})+tx(250,46,'base area',{z:12,c:PK})+tx(250,62,'× height',{z:12,c:PK})+tx(110,142,'how much a can holds',{z:12})),
+grad:()=>svg(ln(30,128,30,14)+ln(30,128,304,128)+ln(60,112,250,30,PK,3)+ci(60,112,5,PK,PK)+ci(250,30,5,PK,PK)+ln(60,112,250,112,BL,2.5,'6 4')+ln(250,112,250,30,GR,2.5,'6 4')+tx(155,128,'run (across)',{c:BL,z:12}).replace('y="128"','y="124"')+tx(282,74,'rise',{c:GR,z:12})+tx(282,88,'(up)',{c:GR,z:12})+tx(90,40,'gradient =',{a:'start',z:13,c:PK})+tx(90,56,'rise ÷ run',{a:'start',z:13,c:PK})),
+pct:()=>svg(rc(24,40,96,56)+tx(72,74,'80 baht',{z:17})+rc(200,40,96,56,PL)+tx(248,74,'100 baht',{z:17})+arr(126,68,194,68,PK)+tx(160,58,'× 1.25',{c:PK,z:14})+tx(160,122,'up 25%  →  × 1.25',{z:13})+tx(160,142,'down 25%  →  × 0.75',{z:13})),
+rearr:()=>svg(pg('130,12 50,124 210,124',LT)+ln(84,86,176,86)+ln(130,86,130,124)+tx(130,70,'Distance',{z:14})+tx(92,112,'Speed',{z:13})+tx(168,112,'Time',{z:13})+tx(224,40,'cover D:',{a:'start',z:12,c:PK})+tx(224,58,'S × T',{a:'start',z:15})+tx(224,86,'cover S:',{a:'start',z:12,c:PK})+tx(224,104,'D ÷ T',{a:'start',z:15})+tx(4,140,'cover the one you want to find',{a:'start',z:12}))
+};
+PIC.cs=PIC.speed;
+/* ---------- Unit ladders ---------- */
+const LAD={len:{n:'Length',u:['km','m','cm','mm'],k:[1000,100,10]},mass:{n:'Mass',u:['t','kg','g','mg'],k:[1000,1000,1000]},time:{n:'Time',u:['hr','min','s'],k:[60,60]},vol:{n:'Volume',u:['L','mL = cm³'],k:[1000]},area:{n:'Area',u:['m²','cm²'],k:[10000]},spd:{n:'Speed',u:['m/s','km/h'],k:[3.6]}};
+function ladder(fam,from,to,small){const L=LAD[fam],n=L.u.length,bw=n>3?66:74,gap=n>3?36:56,tot=n*bw+(n-1)*gap,W=Math.max(tot+20,350),x0=(W-tot)/2,ix=u=>L.u.findIndex(x=>x.split(' = ').includes(u)),fi=ix(from),ti=ix(to);let b='';
+ L.u.forEach((u,i)=>{const x=x0+i*(bw+gap),c=i===fi?'#ffe59a':i===ti?'#bfe8c8':'#fff';b+=rc(x,40,bw,40,c,NV,i===fi||i===ti?3:2,8)+tx(x+bw/2,65,u,{z:u.length>4?12:16});
+  if(i<n-1){const x2=x+bw+3,x3=x+bw+gap-3;b+=arr(x2,50,x3,50,PK,2.5)+tx((x2+x3)/2,44,'× '+L.k[i],{c:PK,z:12})+arr(x3,72,x2,72,BL,2.5)+tx((x2+x3)/2,92,'÷ '+L.k[i],{c:BL,z:12})}});
+ b+=tx(W/2,16,L.n+(from&&to?`:  ${from} → ${to}`:''),{z:14})+tx(W/2,114,'→ to a SMALLER unit: the number gets BIGGER (×)',{z:11.5,c:PK})+tx(W/2,130,'← to a BIGGER unit: the number gets SMALLER (÷)',{z:11.5,c:BL});
+ return svg(b,W,140)}
+
+/* ---------- Formula topics ---------- */
+const T=[
+{id:'speed',g:'Science',e:'🏃',n:'Speed',f:'Speed = Distance ÷ Time',bad:['Speed = Distance × Time','Speed = Time ÷ Distance'],u:'m/s',ua:['m/s'],bu:['m','s'],
+ cue:'Use it when a question is about a journey: how far, how long, how fast.',spot:['how fast','m/s or km/h','distance and time are given'],ex:'A cyclist rides 30 m in 5 s → speed = 30 ÷ 5 = 6 m/s',
+ gen(){const t=P([2,4,5,10]),v=P([3,5,6,12,15]),d=v*t;return{q:`A cyclist rides ${d} m in ${t} s. Find her speed.`,...bin('Speed',d,'÷',t),a:v,alt:d*t}}},
+{id:'density',g:'Science',e:'🧱',n:'Density',f:'Density = Mass ÷ Volume',bad:['Density = Mass × Volume','Density = Volume ÷ Mass'],u:'g/cm³',ua:['g/cm3'],bu:['g','cm³'],
+ cue:'Use it when a question asks how much stuff is packed into a space.',spot:['density','g/cm³','mass and volume are given'],ex:'80 g in 10 cm³ → density = 80 ÷ 10 = 8 g/cm³',
+ gen(){const v=P([2,4,5,10]),d=P([2,3,5,8]),m=d*v;return{q:`A metal block has mass ${m} g and volume ${v} cm³. Find its density.`,...bin('Density',m,'÷',v),a:d,alt:m*v}}},
+{id:'pressure',g:'Science',e:'📌',n:'Pressure',f:'Pressure = Force ÷ Area',bad:['Pressure = Force × Area','Pressure = Area ÷ Force'],u:'N/cm²',ua:['n/cm2'],bu:['N','cm²'],
+ cue:'Use it when a force pushes on a surface: sharp or wide, narrow or broad.',spot:['pressure','N/cm² or Pa','force and area are given'],ex:'20 N on 4 cm² → pressure = 20 ÷ 4 = 5 N/cm²',
+ gen(){const A=P([2,4,5,10]),p=P([3,5,10,20]),F=p*A;return{q:`A force of ${F} N acts on an area of ${A} cm². Find the pressure.`,...bin('Pressure',F,'÷',A),a:p,alt:F*A}}},
+{id:'moment',g:'Science',e:'⚖️',n:'Moments',f:'Moment = Force × distance from pivot',bad:['Moment = Force ÷ distance from pivot','Moment = Force + distance from pivot'],u:'N m',ua:['nm'],bu:['N','m'],
+ cue:'Use it when a force turns something around a pivot: a spanner, a seesaw, a door.',spot:['moment','pivot','turning effect'],ex:'10 N at 3 m from the pivot → moment = 10 × 3 = 30 N m',
+ gen(){const F=P([5,10,20,25]),d=P([2,3,4,5]);return{q:`A force of ${F} N acts ${d} m from a pivot. Find the moment.`,...bin('Moment',F,'×',d),a:F*d,alt:F/d}}},
+{id:'dt',g:'Science',e:'🌡️',n:'Temperature change',f:'ΔT = T final − T initial',bad:['ΔT = T initial − T final','ΔT = T final + T initial'],u:'°C',ua:['c'],bu:['J','kg'],
+ cue:'Use it when something heats up or cools down: how much did the temperature change?',spot:['change in temperature','warms up / cools down','start and end temperature'],ex:'from 20 °C to 35 °C → 35 − 20 = 15 °C',
+ gen(){const i=P([10,15,20,25]),r=P([5,10,15,20]),f=i+r;return{q:`Water warms from ${i} °C to ${f} °C. Find the temperature change.`,s:`ΔT = ${f} − ${i}`,ws:[`ΔT = ${i} − ${f}`,`ΔT = ${f} + ${i}`],a:r,alt:f+i}}},
+{id:'conc',g:'Science',e:'🧂',n:'Concentration',f:'Concentration = Mass of solute ÷ Volume',bad:['Concentration = Volume ÷ Mass of solute','Concentration = Mass of solute × Volume'],u:'g/dm³',ua:['g/dm3'],bu:['g','dm³'],
+ cue:'Use it when a solid is dissolved in a liquid: how much is in each dm³?',spot:['concentration','g/dm³','mass of solute and volume'],ex:'40 g in 4 dm³ → 40 ÷ 4 = 10 g/dm³',
+ gen(){const v=P([2,4,5]),c=P([10,20,25,50]),m=c*v;return{q:`${m} g of salt is dissolved to make ${v} dm³ of solution. Find the concentration.`,...bin('Concentration',m,'÷',v),a:c,alt:m*v}}},
+{id:'circ',g:'Maths',e:'⭕',n:'Circumference',f:'C = π × d',bad:['C = π × r²','C = π × d²'],u:'cm',ua:['cm'],bu:['cm²','cm³'],
+ cue:'Use it for the distance around a circle.',spot:['circumference','distance around','diameter is given'],ex:'d = 10 cm → C = 3.14 × 10 = 31.4 cm',
+ gen(){const d=P([10,20,50]);return{q:`A circle has diameter ${d} cm. Find its circumference. Use π = 3.14.`,s:`C = 3.14 × ${d}`,ws:[`C = 3.14 × ${d}²`,`C = 3.14 × ${d/2}`],a:3.14*d,alt:3.14*d*d}}},
+{id:'area',g:'Maths',e:'🍕',n:'Circle area',f:'A = π × r²',bad:['A = 2 × π × r','A = π × d'],u:'cm²',ua:['cm2'],bu:['cm','cm³'],
+ cue:'Use it for the space inside a circle.',spot:['area','inside the circle','radius is given'],ex:'r = 5 cm → A = 3.14 × 5² = 3.14 × 25 = 78.5 cm²',
+ gen(){const r=P([3,5,10]);return{q:`A circle has radius ${r} cm. Find its area. Use π = 3.14.`,s:`A = 3.14 × ${r}²`,ws:[`A = 3.14 × ${r} × 2`,`A = (3.14 × ${r})²`],a:3.14*r*r,alt:3.14*r*2}}},
+{id:'cyl',g:'Maths',e:'🥫',n:'Cylinder volume',f:'V = π × r² × h',bad:['V = π × r × h','V = 2 × π × r × h'],u:'cm³',ua:['cm3'],bu:['cm','cm²'],
+ cue:'Use it for how much a can or a tube can hold.',spot:['volume','cylinder / can / tube','radius and height'],ex:'r = 2 cm, h = 5 cm → V = 3.14 × 2² × 5 = 62.8 cm³',
+ gen(){const r=P([2,3,5]),h=P([2,5,10]);return{q:`A cylinder has base radius ${r} cm and height ${h} cm. Find its volume. Use π = 3.14.`,s:`V = 3.14 × ${r}² × ${h}`,ws:[`V = 3.14 × ${r} × ${h}`,`V = 3.14 × ${r}² + ${h}`],a:3.14*r*r*h,alt:3.14*r*h}}},
+{id:'grad',g:'Maths',e:'📈',n:'Gradient',f:'m = (y₂ − y₁) ÷ (x₂ − x₁)',bad:['m = (x₂ − x₁) ÷ (y₂ − y₁)','m = (y₂ + y₁) ÷ (x₂ + x₁)'],u:'',
+ cue:'Use it for how steep a straight line is.',spot:['gradient','steepness','two points on a line'],ex:'(1, 2) and (3, 8) → (8 − 2) ÷ (3 − 1) = 3',
+ gen(){const x1=P([1,2,3]),dx=P([1,2,3]),x2=x1+dx,g=P([2,3,4,-2,-3]),y1=P([1,2,3,4,5]),y2=y1+g*dx;return{q:`A line passes through (${x1}, ${y1}) and (${x2}, ${y2}). Find its gradient.`,s:`m = (${y2} − ${y1}) ÷ (${x2} − ${x1})`,ws:[`m = (${x2} − ${x1}) ÷ (${y2} − ${y1})`,`m = (${y2} − ${y1}) ÷ (${x1} − ${x2})`],a:g,alt:-g}}},
+{id:'pct',g:'Maths',e:'🏷️',n:'Percentage change',f:'New value = Original × Multiplier',bad:['New value = Original + Percentage','New value = Original ÷ Multiplier'],u:'baht',ua:['baht','฿','thb'],bu:['%','kg'],
+ cue:'Use it when a price or an amount goes up or down by a percentage.',spot:['increase / decrease','%','the new price'],ex:'80 baht up 25% → 80 × 1.25 = 100 baht',
+ gen(){const o=P([40,60,80,200]),p=P([10,15,20,25]),up=R_(0,1),m=up?1+p/100:1-p/100;return{q:`A game costs ${o} baht. The price goes ${up?'up':'down'} by ${p}%. Find the new price.`,s:`New = ${o} × ${fmt(m)}`,ws:[`New = ${o} × ${fmt(p/100)}`,`New = ${o} × ${fmt(up?1-p/100:1+p/100)}`],a:o*m,alt:o*p/100}}}
+];
+T.forEach(t=>t.kind='f');
+const RF=[['Speed','Distance','Time','÷','m/s','m','s'],['Density','Mass','Volume','÷','g/cm³','g','cm³'],['Pressure','Force','Area','÷','N/cm²','N','cm²'],['Concentration','Mass','Volume','÷','g/dm³','g','dm³'],['Moment','Force','Distance','×','N m','N','m']];
+const RT={id:'rearr',kind:'r',rearr:1,e:'🔀',n:'Rearranging',f:'Find a different quantity from a formula',
+ cue:'Use it when the question gives the answer of a formula and asks for something else.',spot:['"Given: …"','find a quantity that is not alone on the left'],ex:'Speed = Distance ÷ Time, so Distance = Speed × Time',
+ gen(){const[A,B,C,o,ua,ub,uc]=P(RF),us=[ua,ub,uc],dv=o=='÷',k=P([1,2]);let a,b,c;
+  if(dv){a=P([2,3,4,5,6]);c=P([4,5,10]);b=a*c}else{b=P([2,3,4,5]);c=P([4,5,10]);a=b*c}
+  let f,w,sub,ans,alt;
+  if(dv&&k==1){f=`${B} = ${A} × ${C}`;w=[`${B} = ${A} ÷ ${C}`,`${B} = ${C} ÷ ${A}`];sub=bin(B,a,'×',c);ans=b;alt=a/c}
+  else if(dv){f=`${C} = ${B} ÷ ${A}`;w=[`${C} = ${A} ÷ ${B}`,`${C} = ${A} × ${B}`];sub=bin(C,b,'÷',a);ans=c;alt=a*b}
+  else if(k==1){f=`${B} = ${A} ÷ ${C}`;w=[`${B} = ${A} × ${C}`,`${B} = ${C} ÷ ${A}`];sub=bin(B,a,'÷',c);ans=b;alt=a*c}
+  else{f=`${C} = ${A} ÷ ${B}`;w=[`${C} = ${A} × ${B}`,`${C} = ${B} ÷ ${A}`];sub=bin(C,a,'÷',b);ans=c;alt=a*b}
+  const vals=[a,b,c],nm=[A,B,C],u=us[k],given=[0,1,2].filter(i=>i!=k).map(i=>`${nm[i]} = ${vals[i]} ${us[i]}`);
+  return{q:`${A} = ${B} ${o} ${C}. Given: ${given.join(' and ')}. Find ${nm[k]}.`,...sub,a:ans,alt,t:{f,bad:w,u,ua:[u],bu:us.filter((x,i)=>i!=k)}}}};
+
+/* ---------- Unit Lab: conversions ---------- */
+const CP=[['len','km','m','×',1000,[0.5,1.5,2,3.2,4.5]],['len','m','km','÷',1000,[500,2500,4000,750]],['len','m','cm','×',100,[2,1.5,0.5,3.2]],['len','cm','m','÷',100,[50,250,125,40,320]],['len','cm','mm','×',10,[3,8.5,12,0.5]],['len','mm','cm','÷',10,[30,85,120,450]],
+['mass','kg','g','×',1000,[0.5,2,3.5,1.2,4]],['mass','g','kg','÷',1000,[500,2500,750,4000,120]],['mass','g','mg','×',1000,[2,0.5,4.5]],['mass','mg','g','÷',1000,[500,3000,250]],['mass','t','kg','×',1000,[2,0.5,3.2]],['mass','kg','t','÷',1000,[500,2500,4000]],
+['time','hr','min','×',60,[0.5,1.5,2,2.25,3,0.25]],['time','min','hr','÷',60,[30,15,45,90,120,150]],['time','min','s','×',60,[2,5,0.5,1.5,10]],['time','s','min','÷',60,[120,300,90,150,45]],['time','hr','s','×',3600,[0.5,1,2,0.25]],['time','s','hr','÷',3600,[7200,1800,3600,900]],
+['vol','L','mL','×',1000,[0.5,2,3.5,1.2]],['vol','mL','L','÷',1000,[500,2500,750,1200]],['vol','L','cm³','×',1000,[0.5,2,3]],['vol','cm³','L','÷',1000,[500,2500,4000]],['vol','mL','cm³','=',1,[250,50,5,300]],['vol','cm³','mL','=',1,[250,50,5,300]],
+['area','m²','cm²','×',10000,[1,2,0.5,3,0.25]],['area','cm²','m²','÷',10000,[20000,5000,50000,25000]],['spd','km/h','m/s','÷',3.6,[36,72,18,90,108]],['spd','m/s','km/h','×',3.6,[5,10,20,25,15]]];
+const STORY={'kg g':'A 1 kg bag of sugar could be split into 1000 bags of 1 g.','km m':'A 1 km walk is 1000 steps of 1 m.','hr min':'1 hour on the clock: the minute hand goes round once = 60 minutes.','min s':'1 minute = 60 seconds, like counting to 60.','hr s':'1 hour = 60 minutes and each minute is 60 seconds: 60 × 60 = 3600.','m cm':'A metre stick has 100 cm marks.','cm mm':'A ruler: every 1 cm has 10 small mm marks.','L mL':'A 1 L bottle = 1000 small 1 mL drops.','t kg':'1 tonne = 1000 bags of 1 kg.','g mg':'1 g = 1000 mg (tiny!).','m² cm²':'A square 1 m by 1 m is 100 cm by 100 cm: 100 × 100 = 10 000 cm².','m/s km/h':'1 m/s = 3.6 km/h. Walking pace is about 1.4 m/s = 5 km/h.','L cm³':'A 1 L bottle holds 1000 cm³ (1000 little 1 cm cubes).','mL cm³':'1 mL and 1 cm³ are the SAME amount, so the number does not change.'};
+const story=(a,b)=>STORY[a+' '+b]||STORY[b+' '+a]||'';
+const CV={id:'conv',kind:'c',conv:1,e:'🔁',n:'Unit Lab: conversions',f:'Change kg ↔ g, hr ↔ min ↔ s, m ↔ cm … Smaller unit = bigger number.',
+ cue:'Use it whenever the units in a question do not match what the answer needs.',spot:['kg or g','hr, min or s','cm or m','"in m/s"','"in g/cm³"'],ex:'500 g → kg: kg is bigger, so the number gets smaller: 500 ÷ 1000 = 0.5 kg',
+ gen(){const lv=pr('conv').lv,pool=CP,[fam,from,to,op,k,vs]=P(pool),v=P(lv<3?vs.slice(0,3):vs),ans=+(op=='×'?v*k:op=='÷'?v/k:v).toPrecision(12);
+  const big=op=='×'?from:to,small=op=='×'?to:from;
+  const dir=op=='='?'Same size unit → the number stays the same':op=='×'?`Smaller unit (${to}) → bigger number → multiply ×`:`Bigger unit (${to}) → smaller number → divide ÷`;
+  const wrongs=op=='='?['Smaller unit → multiply ×','Bigger unit → divide ÷']:[op=='×'?`Bigger unit (${to}) → smaller number → divide ÷`:`Smaller unit (${to}) → bigger number → multiply ×`,'Same size unit → the number stays the same'];
+  const fact=op=='='?`1 mL = 1 cm³`:`1 ${big} = ${k} ${small}`,fk=op=='='?['1 mL = 1 cm³','1 mL = 10 cm³','1 mL = 1000 cm³']:[fact,...[10,100,1000,60,3600,10000,3.6,2].filter(x=>x!=k).slice(0,2).map(x=>`1 ${big} = ${x} ${small}`)];
+  const lines=[{lab:'1 Which way?',ty:'text',mcOnly:1,model:dir,mc:[dir,...wrongs],tag:'direction'},{lab:'2 How many?',ty:'text',mcOnly:1,model:fact,mc:fk,tag:'factor'},
+   {lab:'3 Answer',ty:'num',model:op=='='?`${fmt(v)} ${from} = ${fmt(ans)} ${to}`:`${fmt(v)} ${op} ${k} = ${fmt(ans)} ${to}`,num:ans,tag:'convert'}];
+  return{q:`Convert ${fmt(v)} ${from} to ${to}.`,lines,cv:{fam,from,to,op,k,v,ans,big,small},a:ans}}};
+/* ---------- Convert first, then calculate ---------- */
+const XT=[
+{b:'speed',u:'m/s',ua:['m/s'],bu:['m','s'],f:'Speed = Distance ÷ Time',bad:['Speed = Distance × Time','Speed = Time ÷ Distance'],cv:()=>{const d=P([2,3,5]),t=P([100,200,500]);return{q:`A cyclist rides ${d} km in ${t} s. Find her speed in m/s.`,fam:'len',from:'km',to:'m',op:'×',k:1000,v:d,name:'Distance',fix:{Distance:d*1000,Time:t},sub:(n)=>`Speed = ${n} ÷ ${t}`,a:d*1000/t,cvAns:d*1000}}},
+{b:'speed',u:'m/s',ua:['m/s'],bu:['m','s'],f:'Speed = Distance ÷ Time',bad:['Speed = Distance × Time','Speed = Time ÷ Distance'],cv:()=>{const t=P([2,5,10]),v=P([2,3,4]),d=v*t*60;return{q:`A runner covers ${d} m in ${t} min. Find her speed in m/s.`,fam:'time',from:'min',to:'s',op:'×',k:60,v:t,sub:(n)=>`Speed = ${d} ÷ ${n}`,a:d/(t*60),cvAns:t*60}}},
+{b:'density',u:'g/cm³',ua:['g/cm3'],bu:['g','cm³'],f:'Density = Mass ÷ Volume',bad:['Density = Mass × Volume','Density = Volume ÷ Mass'],cv:()=>{const k=P([0.4,0.5,2,0.8]),v=P([50,100,200]),m=k*1000;return{q:`A block has mass ${fmt(k)} kg and volume ${v} cm³. Find its density in g/cm³.`,fam:'mass',from:'kg',to:'g',op:'×',k:1000,v:k,sub:(n)=>`Density = ${n} ÷ ${v}`,a:m/v,cvAns:m}}},
+{b:'moment',u:'N m',ua:['nm'],bu:['N','cm'],f:'Moment = Force × distance from pivot',bad:['Moment = Force ÷ distance from pivot','Moment = Force + distance from pivot'],cv:()=>{const F=P([10,20,40]),c=P([20,50,60,80]);return{q:`A force of ${F} N acts ${c} cm from a pivot. Find the moment in N m.`,fam:'len',from:'cm',to:'m',op:'÷',k:100,v:c,sub:(n)=>`Moment = ${F} × ${n}`,a:F*c/100,cvAns:c/100}}},
+{b:'pressure',u:'N/cm²',ua:['n/cm2'],bu:['N','m²'],f:'Pressure = Force ÷ Area',bad:['Pressure = Force × Area','Pressure = Area ÷ Force'],cv:()=>{const F=P([100,200,300]),m=P([0.01,0.02,0.05]),A=m*10000;return{q:`A force of ${F} N acts on an area of ${m} m². Find the pressure in N/cm².`,fam:'area',from:'m²',to:'cm²',op:'×',k:10000,v:m,sub:(n)=>`Pressure = ${F} ÷ ${n}`,a:F/A,cvAns:A}}}
+];
+const XS={id:'cs',kind:'x',e:'🧩',n:'Convert first, then calculate',f:'Fix the units, then use the 4 lines',
+ cue:'Use it when the question gives units that do not match the units the answer needs.',spot:['"Find … in m/s"','a quantity in km, cm, min or kg'],ex:'3 km in 600 s → change 3 km to 3000 m first, then 3000 ÷ 600 = 5 m/s',
+ gen(){const x=P(XT),c=x.cv(),cvAns=+(+c.cvAns).toPrecision(12),a=+(+c.a).toPrecision(12),cm=c.op=='×'?`${fmt(c.v)} ${c.from} = ${fmt(cvAns)} ${c.to}`:`${fmt(c.v)} ${c.from} = ${fmt(cvAns)} ${c.to}`,
+  noconv=`${fmt(c.v)} ${c.from} = ${fmt(c.v)} ${c.to}`,wrongdir=`${fmt(c.v)} ${c.from} = ${fmt(+(c.op=='×'?c.v/c.k:c.v*c.k).toPrecision(12))} ${c.to}`,sub=c.sub(fmt(cvAns)),wsub=[c.sub(fmt(c.v)),c.sub(fmt(+(c.op=='×'?c.v/c.k:c.v*c.k).toPrecision(12)))];
+  const lines=[{lab:'1 Convert',ty:'num',model:cm,num:cvAns,mc:[cm,noconv,wrongdir],tag:'convert',ph:'Converted number (in '+c.to+')'},
+   {lab:'2 Formula',ty:'text',model:x.f,mc:[x.f,...x.bad],tag:'formula'},{lab:'3 Substitute',ty:'text',model:sub,mc:[sub,...wsub],tag:'substitution'},
+   {lab:'4 Calculate',ty:'num',model:'= '+fmt(a),num:a,mc:numOpts(a,c.v*cvAns),tag:'arithmetic'},{lab:'5 Units',ty:'unit',model:fmt(a)+' '+x.u,ua:x.ua,mc:[x.u,...x.bu],tag:'units'}];
+  return{q:c.q,lines,cv:{fam:c.fam,from:c.from,to:c.to,op:c.op,k:c.k,v:c.v,ans:cvAns},tpic:x.b,t:{f:x.f,u:x.u,spot:T.find(z=>z.id==x.b).spot},a}}};
+const TOPICS=[...T,RT,CV,XS];
+
+/* ---------- Saved data ---------- */
+const E0=()=>({rearrange:0,formula:0,substitution:0,arithmetic:0,units:0,convert:0,direction:0,factor:0});
+const D0=()=>({p:{},err:E0(),sess:0,dly:{d:'',st:[],streak:0,last:'',bonus:0}});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.p){d.dly=d.dly||D0().dly;d.err=Object.assign(E0(),d.err||{});return d}}catch(e){}return D0()}
+let D=load();
+const pr=id=>D.p[id]||(D.p[id]={lv:1,ok:0,m:0});
+const ready=()=>TOPICS.filter(t=>pr(t.id).m).length;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem('ybip_formulalab_meta_v1',JSON.stringify({sessions:D.sess,mastered:ready(),planned:TOPICS.length,bonus:D.dly.bonus,streak:D.dly.streak}))}catch(e){}}
+const MAXL={f:4,r:3,c:3,x:3};
+const FIX={rearrange:'top quantity: multiply the other two. Bottom quantity: swap it with the left side.',formula:'match the formula to what the question gives and asks for.',substitution:'put each number in the right place, in the right order.',arithmetic:'redo the sum slowly, one step at a time.',units:'finish with the unit that matches the question.',convert:'check your answer: smaller unit = bigger number.',direction:'ask: is the new unit smaller or bigger? Smaller unit means more of them (×).',factor:'learn the fact: look at the ladder picture (📖 Picture it).'};
+const RH='Top quantity: multiply the other two. Bottom quantity: swap it with the left side.';
+const TIP={direction:'Is the new unit smaller or bigger? A smaller unit means MORE of them, so multiply.',factor:'Think of a picture, like a 1 kg bag split into 1 g bags. Use 💡 Hint.',formula:'Match the formula to what the question gives and asks for.',substitution:'Check which number goes first, and which sign to use.',arithmetic:'Do the sum from line 2 again.',units:'Which unit matches what the question asks for?',convert:'Check the direction and the fact (× or ÷ by how much?).',rearrange:RH};
+let S={scr:'home'};
+
+/* ---------- Daily Special: up to 3 stamps a day, 5 questions each, 2 h apart ---------- */
+const GAP=2*3600e3;
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ds(d)};
+function dlyRoll(){const y=D.dly;if(y.d!=today()){y.d=today();y.st=[]}return y}
+function dlyOpen(){const y=dlyRoll();if(y.st.length>=3)return{ok:0,t:'All 3 stamps earned today. Come back tomorrow.'};
+ const w=y.st.length?y.st[y.st.length-1].at+GAP-Date.now():0;
+ if(w>0){const m=Math.ceil(w/60000);return{ok:0,t:'Next special in '+(m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min.'}}
+ return{ok:1,t:'Ready: 5 questions, about 5 minutes.'}}
+function stamp(){const y=dlyRoll(),c=S.res.filter(Boolean).length;let b=10+(c==5?5:0);y.st.push({at:Date.now(),c});if(y.st.length==3)b+=20;
+ const t=today();if(y.last!=t){y.streak=y.last==ago(1)?y.streak+1:1;y.last=t}y.bonus+=b;save();return b}
+
+/* ---------- Question flow ---------- */
+const KT={f:{1:'mmmm',2:'gmtm',3:'ggtt',4:'tttt'},r:{1:'mmmm',2:'mgtm',3:'tgtt'},c:{1:'mmt',2:'mgt',3:'sst'},x:{1:'mmmmm',2:'tgmtt',3:'ttttt'}};
+function mk4(t,g){const L=[{lab:t.rearr?'1 Rearrange':'1 Formula',ty:'text',model:t.f,mc:[t.f,...t.bad],tag:t.rearr?'rearrange':'formula'},
+ {lab:'2 Substitute',ty:'text',model:g.s,mc:[g.s,...g.ws],tag:'substitution'},
+ {lab:'3 Calculate',ty:'num',model:'= '+fmt(g.a),num:g.a,mc:numOpts(g.a,g.alt),tag:'arithmetic'}];
+ if(t.u)L.push({lab:'4 Units',ty:'unit',model:fmt(g.a)+' '+t.u,ua:t.ua,mc:[t.u,...t.bu],tag:'units'});return L}
+const kd=(q,i)=>{let k=((KT[q.t.kind]||KT.f)[q.lv]||KT[q.t.kind||'f'][1]||'m')[i]||'m';const L=q.lines[i];if(k=='t'&&L.mcOnly)k='m';if(k=='m'&&!L.mc)k='t';return k};
+const maxL=t=>MAXL[t.kind||'f'];
+function go(id){if(id=='daily'&&!dlyOpen().ok)return;S.stamp=0;S.qs=id=='daily'?SH([CV,CV,...SH(T).slice(0,2),RT]):id=='mix'?SH(T).slice(0,5):[...Array(5)].map(()=>TOPICS.find(x=>x.id==id));S.mode=id;S.n=0;S.res=[];S.errs=[];S.scr='q';mkq()}
+function mkq(){const t0=S.qs[S.n],g=t0.gen(),t=g.t?{...t0,...g.t}:t0,lines=g.lines||mk4(t,g);S.q={t,g,lines,lv:Math.min(pr(t0.id).lv,maxL(t0)),i:-1,errs:[],tries:0,msg:'',h:0,used:0,rev:0};adv()}
+function adv(){const q=S.q;q.i++;q.h=0;q.rev=0;q.tries=0;
+ while(q.i<q.lines.length&&['g','s'].includes(kd(q,q.i)))q.i++;
+ if(q.i>=q.lines.length)return fin(q);
+ if(kd(q,q.i)=='m')q.o=SH(q.lines[q.i].mc.map((t,j)=>({t,ok:j==0})));
+ R()}
+function err(tag){S.q.errs.push(tag);S.errs.push(tag);D.err[tag]=(D.err[tag]||0)+1;save()}
+function fin(q){q.fin=1;const clean=!q.errs.length&&!q.used,p=pr(S.qs[S.n].id);S.res.push(clean);
+ if(clean){p.ok++;if(p.ok>=3){if(p.lv<maxL(S.qs[S.n])){p.lv++;p.ok=0;q.up='Level '+p.lv+' unlocked.'}else if(!p.m){p.m=1;q.up='Topic ready ✓'}}}else if(q.errs.length)p.ok=0;
+ save();R()}
+function topTag(a){const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
+function pick(j){const q=S.q,o=q.o[j],L=q.lines[q.i];if(o.ok){q.msg='';adv()}else{o.dis=1;err(L.tag);q.msg='Not this one. '+(TIP[L.tag]||'');R()}}
+function show(){const q=S.q;q.txt=E('in').value;q.rev=1;R()}
+function rate(ok){const q=S.q;if(!ok)err(q.lines[q.i].tag);q.msg='';adv()}
+function numDiag(q,n){const c=q.g.cv,L=q.lines[q.i];if(!c||L.tag!='convert'||L.num!==c.ans)return null;const near=(x,y)=>Math.abs(x-y)<=1e-6*Math.max(1,Math.abs(y)),v=c.v;
+ if(c.op=='='){return near(n,v)?null:{tag:'convert',m:'1 mL and 1 cm³ are the same size, so the number does not change.'}}
+ const wd=c.op=='×'?v/c.k:v*c.k;
+ if(near(n,wd))return{tag:'direction',m:`You ${c.op=='×'?'divided':'multiplied'}, but you should ${c.op=='×'?'multiply':'divide'}. ${c.to} is a ${c.op=='×'?'SMALLER':'BIGGER'} unit, so the number gets ${c.op=='×'?'BIGGER':'SMALLER'}.`};
+ if(c.fam=='time'&&(near(n,c.op=='×'?v*100:v/100)))return{tag:'factor',m:'Time uses 60, not 100. 1 hour = 60 minutes and 1 minute = 60 seconds.'};
+ if(near(n,v))return{tag:'direction',m:'The number has to change when the two units are different sizes.'};
+ if(near(n,c.ans*10)||near(n,c.ans/10)||near(n,c.ans*100)||near(n,c.ans/100))return{tag:'factor',m:`Count the zeros: 1 ${c.big} = ${c.k} ${c.small}.`};
+ return null}
+function chk(){const q=S.q,L=q.lines[q.i],v=E('in').value.trim();if(!v)return;let ok,dg=null;
+ if(L.ty=='num'){const n=parseFloat(v.replace(',','.'));ok=!isNaN(n)&&Math.abs(n-L.num)<=(q.t.kind=='c'?1e-6*Math.max(1,Math.abs(L.num)):0.011);if(!ok)dg=numDiag(q,n)}
+ else ok=L.ua.map(nu).includes(nu(v));
+ if(ok){q.tries=0;q.msg='';adv();return}
+ err(dg?dg.tag:L.tag);q.tries++;
+ if(q.tries>1){q.msg=`The answer is ${L.ty=='num'?fmt(L.num):L.model}. `+(dg?dg.m:'');adv()}
+ else{q.msg='Not quite. '+(dg?dg.m:(TIP[L.tag]||''));R()}}
+function hint(){const q=S.q;q.h++;if(q.h>=3){q.used=1;q.msg='Here is that line. Hints are there to help you.';adv()}else R()}
+function next(){S.n++;if(S.n>=S.qs.length){D.sess++;if(S.mode=='daily')S.stamp=stamp();save();S.scr='sum'}else mkq();R()}
+
+/* ---------- Hints ---------- */
+function convClue(c){if(c.op=='=')return '1 mL and 1 cm³ are exactly the same amount. The number does not change.';
+ const s=story(c.from,c.to);return `${s} Going to a ${c.op=='×'?'SMALLER':'BIGGER'} unit (${c.to}): ${c.op=='×'?'there are MORE of them, so multiply':'there are FEWER of them, so divide'} by ${c.k}. Check: the number should get ${c.op=='×'?'bigger':'smaller'}.${c.fam=='time'?' Time uses 60, not 100!':''}`}
+function clueFor(L,t){if(L.tag=='formula')return `Look for: ${(t.spot||[]).join(' · ')}. ${t.cue||''}`;if(L.tag=='units')return `The unit comes from the formula: ${t.u}.`;return TIP[L.tag]||''}
+function hintHTML(q){if(!q.h)return '';const L=q.lines[q.i],t=q.t,c=q.g.cv;let pic='',clue='';
+ if(t.kind=='c'||(t.kind=='x'&&L.tag=='convert')){pic=ladder(c.fam,c.from,c.to);clue=convClue(c)}
+ else{pic=(PIC[t.kind=='x'?q.g.tpic:t.id]||(()=>''))();clue=clueFor(L,t)}
+ return`<div class="hint">${pic}${q.h>=2?`<p style="margin:6px 0 0"><b>Clue:</b> ${clue}</p>`:''}</div>`}
+const hLab=['💡 Hint: show me a picture','💡 One more clue','👀 Show me this line'];
+const hintUI=q=>hintHTML(q)+`<button class="hbtn" onclick="hint()">${hLab[Math.min(q.h,2)]}</button>`;
+
+/* ---------- Screens ---------- */
+function R(){E('app').innerHTML=({print:printView,ref:helperView,fill:fillView,learn:learnView,q:quest,sum:summary}[S.scr]||home)();window.scrollTo(0,0)}
+function learn(id){S.lt=id;S.scr='learn';R()}
+const noteUnits=`<p class="sub" style="margin:8px 0">Units not matching the question? Change them first: 🔁 Unit Lab.</p>`;
+function learnView(){const t=TOPICS.find(x=>x.id==S.lt);let body;
+ if(t.kind=='c'){body=`<p>${t.cue}</p><div class="rule">Going to a SMALLER unit → the number gets BIGGER → multiply (×).<br>Going to a BIGGER unit → the number gets SMALLER → divide (÷).</div>`+Object.keys(LAD).map(k=>`<div class="learn">${ladder(k)}</div>`).join('')+`<div class="learn"><h4>Pictures to remember</h4><ul>${['kg g','hr min','min s','km m','L mL','m² cm²'].map(k=>`<li>${STORY[k]}</li>`).join('')}</ul><p><b>Time trap:</b> 30 min = 0.5 hr, not 0.3 hr. Time uses 60.</p></div>`}
+ else{const pic=t.kind=='x'?PIC.speed():(PIC[t.id]||(()=>''))();body=`<div class="learn">${pic}<div class="f">${t.f}</div>${t.u?`<p>Unit: <b>${t.u}</b></p>`:''}<p>${t.cue}</p><h4>Words and clues to spot</h4><div class="chips">${(t.spot||[]).map(x=>`<span>${x}</span>`).join('')}</div><h4>Example</h4><p class="model">${t.ex}</p></div>`+(t.kind=='f'?noteUnits:'')+(t.kind=='r'?`<div class="rule">${RH}</div>`:'')}
+ return`<div class="top"><button class="ghost" onclick="S.scr='home';R()">← Back</button></div><h1>${t.e} ${t.n}</h1><p class="sub">Picture it. When do I use it?</p>${body}<p></p><button class="pri" onclick="go('${t.id}')">Practise this</button>`}
+function sheetQs(m,n){const pool=m=='sci'?T.filter(t=>t.g=='Science'):m=='math'?T.filter(t=>t.g=='Maths'):m=='rearr'?[RT]:m=='conv'?[CV]:m=='cs'?[XS]:[...T,RT],sp=SH(pool);
+ return[...Array(n)].map((_,i)=>{const t0=sp[i%sp.length],g=t0.gen(),t=g.t?{...t0,...g.t}:t0;return{t,g,lines:g.lines||mk4(t,g)}})}
+function printView(){const m=S.pm||'mix',n=S.pn||10;if(!S.sh)S.sh=sheetQs(m,n);
+ const op=(a,v)=>a.map(([x,l])=>`<option value="${x}" ${x==v?'selected':''}>${l}</option>`).join(''),Q=S.sh;
+ const labs=q=>q.t.kind=='c'?['Answer']:q.lines.map(l=>l.lab),keyOf=q=>q.t.kind=='c'?q.lines[2].model:q.lines.map(l=>l.model).join(' &nbsp;→&nbsp; ');
+ return`<div class="noprint"><div class="top"><button class="ghost" onclick="S.scr='home';R()">← Back</button></div><h1>Printable sheets</h1><p class="sub">Make a sheet, then Print (iPad: Share → Print). The answer key prints on the last page.</p>
+ <select onchange="S.pm=this.value;S.sh=0;R()">${op([['mix','Mixed formulas'],['sci','Science only'],['math','Maths only'],['rearr','Rearranging'],['conv','Unit conversions'],['cs','Convert, then calculate']],m)}</select>
+ <select onchange="S.pn=+this.value;S.sh=0;R()">${op([[5,'5 questions'],[10,'10 questions'],[15,'15 questions']],n)}</select>
+ <div class="row"><button onclick="S.sh=0;R()">New numbers</button><button onclick="S.scr='ref';R()">Helper sheet</button><button class="pri" onclick="window.print()">🖨️ Print</button></div></div>
+ <h1>Formula Lab practice</h1><p>Name: ____________________ &nbsp; Date: __________ &nbsp; Score: ____ / ${Q.length}</p>
+ <p class="sub">Write the lines every time: Formula, Substitute, Calculate, Units. Units different? Convert first.</p>
+ ${Q.map((q,i)=>`<div class="sq"><b>${i+1}.</b> ${q.g.q}${labs(q).map(l=>`<div class="wl">${l}</div>`).join('')}</div>`).join('')}
+ <div class="key"><h1>Answer key</h1>${Q.map((q,i)=>`<p><b>${i+1}.</b> ${keyOf(q)}</p>`).join('')}</div>`}
+/* ---- Helper sheet ---- */
+const FACTS=[['1 km = 1000 m','1 m = 100 cm','1 cm = 10 mm'],['1 t = 1000 kg','1 kg = 1000 g','1 g = 1000 mg'],['1 hr = 60 min','1 min = 60 s','1 hr = 3600 s'],['1 L = 1000 mL','1 mL = 1 cm³','1 L = 1000 cm³'],['1 m² = 10 000 cm²','1 m/s = 3.6 km/h','']];
+const TRAPS=['Time uses 60, not 100: 30 min = 0.5 hr (not 0.3).','Smaller unit = bigger number. Check your answer makes sense.','Square r before you times by π.','+15% means × 1.15, and −15% means × 0.85.','Volume units are cubic (cm³, m³). Area units are squared (cm², m²).','A line going down has a negative gradient.'];
+const safeCard=`<div class="safe noprint"><h3>💡 What is a helper sheet?</h3><p>A helper sheet holds facts so your brain can spend its energy on thinking. Chefs use recipe cards. Pilots use checklists. Engineers use formula sheets. That is smart, not sneaky.</p>
+<ul><li>✅ <b>At home, when you practise:</b> use it as much as you like. That is studying.</li><li>✅ <b>Best way:</b> look at it, cover it, try to write it from memory, then check.</li><li>🚪 <b>In the exam room:</b> follow the exam rule. Bring only what your teacher says is allowed. If notes are not allowed, leave the sheet outside. Following the rule is the right thing to do.</li><li>📖 <b>Before the exam starts, outside the room:</b> reading your sheet is simply revising.</li></ul>
+<p><b>Cheating</b> means breaking a rule to get marks you did not earn, for example copying from someone or hiding notes in an exam. Practising with a helper sheet is not that. <b>Goal:</b> after a few weeks the facts are in your head and you do not need the sheet.</p></div>`;
+const footer=`<p style="font-size:12px;color:#5b6678;margin-top:14px">Helper sheet for practising and revising. In the exam room, follow your teacher's rule about what you may bring.</p>`;
+function helperView(){const lads=Object.keys(LAD).map(k=>`<div class="pbox">${ladder(k)}</div>`).join('');
+ const boxes=T.map(t=>`<div class="pbox"><b>${t.e} ${t.n}</b><div>${(PIC[t.id]||(()=>''))()}</div><div class="pf">${t.f}</div><small>Unit: ${t.u||'none'} · ${t.cue}</small></div>`).join('');
+ return`<div class="noprint"><div class="top"><button class="ghost" onclick="S.scr='print';R()">← Back</button><button class="pri" style="width:auto" onclick="window.print()">🖨️ Print</button></div><h1>My helper sheet</h1>${safeCard}<button onclick="S.scr='fill';R()" style="width:100%">✍️ Fill-in version (write it from memory)</button></div>
+ <div class="pg"><h1>Helper sheet 1: Units</h1><div class="rule">Going to a SMALLER unit → the number gets BIGGER → multiply (×).<br>Going to a BIGGER unit → the number gets SMALLER → divide (÷).</div><div class="pgrid">${lads}</div>
+ <h3>Facts to remember</h3><table>${FACTS.map(r=>`<tr>${r.map(c=>`<td>${c||'&nbsp;'}</td>`).join('')}</tr>`).join('')}</table><h3>Watch out</h3><ul>${TRAPS.slice(0,2).map(x=>`<li>${x}</li>`).join('')}</ul>${footer}</div>
+ <div class="pg"><h1>Helper sheet 2: Formulas</h1><p class="sub">The 4 lines: 1 Formula → 2 Substitute → 3 Calculate → 4 Units. π = 3.14. Units not matching? Convert first.</p><div class="pgrid">${boxes}<div class="pbox"><b>🔀 Rearranging</b>${PIC.rearr()}<small>${RH}</small></div></div><h3>Watch out</h3><ul>${TRAPS.slice(2).map(x=>`<li>${x}</li>`).join('')}</ul>${footer}</div>`}
+function fillView(){const U=FACTS.flat().filter(Boolean);
+ return`<div class="noprint"><div class="top"><button class="ghost" onclick="S.scr='ref';R()">← Back</button><button class="pri" style="width:auto" onclick="window.print()">🖨️ Print</button></div><p class="sub">Print this, fill it in from memory, then check with the helper sheet. Making your own sheet is the best way to learn it. The answers are on the last printed page.</p></div>
+ <div class="pg"><h1>Fill it in from memory</h1><p>Name: ____________________ &nbsp; Date: __________</p><h3>Formulas</h3><table>${T.map(t=>`<tr class="fillrow"><td style="width:26%">${t.e} ${t.n}</td><td>Formula: <span class="blank" style="min-width:260px"></span></td><td style="width:18%">Unit: <span class="blank" style="min-width:40px"></span></td></tr>`).join('')}</table>
+ <h3>Conversions</h3><table>${U.map(f=>f.split(' = ')).reduce((a,x,i)=>{(i%3?a[a.length-1]:a[a.push([])-1]).push(x);return a},[]).map(r=>`<tr class="fillrow">${r.map(x=>`<td>${x[0]} = <span class="blank" style="min-width:70px"></span></td>`).join('')}</tr>`).join('')}</table>
+ <h3>Rule for × or ÷</h3><p>Going to a smaller unit: <span class="blank" style="min-width:200px"></span></p></div>
+ <div class="key"><h1>Answers</h1><table>${T.map(t=>`<tr><td>${t.n}</td><td>${t.f}</td><td>${t.u||'none'}</td></tr>`).join('')}</table><h3>Conversions</h3><p>${U.join(' &nbsp;·&nbsp; ')}</p><p>Smaller unit → bigger number → multiply. Bigger unit → smaller number → divide.</p></div>`}
+const card=t=>{const p=pr(t.id),mx=maxL(t);return`<div class="card2 ${t.conv?'big':''}"><button class="main" onclick="go('${t.id}')"><b>${t.e} ${t.n}</b><small>${t.f||''}</small><span class="dots">${[...Array(mx)].map((_,i)=>`<i class="${p.m||i<p.lv-1?'on':i==p.lv-1?'cur':''}"></i>`).join('')}${p.m?' Ready':' Level '+p.lv}</span></button><button class="pic" onclick="learn('${t.id}')">📖 Picture it · when to use it</button></div>`};
+function dailyCard(){const y=dlyRoll(),o=dlyOpen(),live=y.last==today()||y.last==ago(1);
+ return`<div class="panel" style="padding:14px"><h4>⭐ Daily Special</h4><p class="qt" style="margin:4px 0">${[0,1,2].map(i=>i<y.st.length?'⭐':'☆').join(' ')} <small style="font-size:16px;font-weight:400">${y.st.length} of 3 stamps today</small></p>
+ <p class="sub" style="margin:0 0 10px">${o.t}${live&&y.streak?' · 🔥 '+y.streak+(y.streak==1?' day':' days'):''} · Bonus XP ${y.bonus}</p>
+ <button class="pri" ${o.ok?'':'disabled style="opacity:.45"'} onclick="go('daily')">Start today's special</button><p class="sub" style="margin:8px 0 0;font-size:14px">Mix: 2 unit conversions, 2 formulas, 1 rearranging. Hints are always free.</p></div>`}
+function home(){const n=ready(),ic={rearrange:'🔀 Rearranging the formula',formula:'🧪 Wrong formula',substitution:'🔢 Numbers in wrong place',arithmetic:'🧮 Calculation slip',units:'📏 Unit missing or wrong',convert:'🔁 Conversion answer',direction:'↔️ Multiply or divide?',factor:'🔢 Wrong conversion fact'};
+ return`<a class="back" href="index.html">← Exam Lab hub</a><h1>Formula Lab</h1><p class="sub">Four lines. Every time. Formula → Substitute → Calculate → Units.</p>
+ ${dailyCard()}
+ <h2>Start here: units</h2><div class="grid">${card(CV)}${card(XS)}</div>
+ <p></p><button style="width:100%" onclick="S.scr='ref';R()">📄 My helper sheet (print it, keep it by your desk)</button>
+ <h2>Science formulas</h2><div class="grid">${T.filter(t=>t.g=='Science').map(card).join('')}</div>
+ <h2>Maths formulas</h2><div class="grid">${T.filter(t=>t.g=='Maths').map(card).join('')}</div>
+ <h2>Rearranging</h2><div class="grid">${card(RT)}</div>
+ <p></p><button class="pri" onclick="go('mix')" style="background:#fff;color:var(--ink);border-color:var(--ink)">Practice: 5 mixed formula questions</button>
+ <h2>My mistakes</h2><div class="panel">${Object.keys(ic).map(k=>`<div class="err"><span>${ic[k]}</span><b>${D.err[k]||0}</b></div>`).join('')}</div>
+ <p class="sub">${n} of ${TOPICS.length} topics ready · ${D.sess} sessions</p>
+ <p></p><button style="width:100%" onclick="S.scr='print';R()">🖨️ Printable practice sheets</button>
+ <p></p><button class="link" onclick="if(confirm('Erase all Formula Lab progress?')){D=D0();save();R()}">Reset progress</button>`}
+function ctl(q,k){const L=q.lines[q.i],m=`<p class="msg">${q.msg}</p>`;
+ if(k=='m')return q.o.map((o,j)=>`<button class="opt ${o.dis?'x':''}" ${o.dis?'disabled':''} onclick="pick(${j})">${o.t}</button>`).join('')+m+hintUI(q);
+ if(L.ty=='text'){if(q.rev)return`<p>You wrote: ${q.txt||'(nothing)'}</p><div class="model">Model: <b>${L.model}</b></div><div class="row"><button onclick="rate(0)">Not yet</button><button class="pri" onclick="rate(1)">Matches</button></div>`;
+  return`<textarea id="in" rows="2" placeholder="Write this line"></textarea><button class="pri" onclick="show()">Show model</button>`+hintUI(q)}
+ const ph=L.ty=='num'?(L.ph||(q.t.kind=='c'?'Your answer in '+q.g.cv.to:'Your answer')):'Unit';
+ return`<input id="in" ${L.ty=='num'?'inputmode="decimal"':'autocapitalize="off"'} placeholder="${ph}" onkeydown="if(event.key==='Enter')chk()"><button class="pri" onclick="chk()">Check</button>${m}`+hintUI(q)}
+function quest(){const q=S.q;
+ let h=`<div class="top"><button class="ghost" onclick="S.scr='home';R()">← Exit</button><span>Question ${S.n+1} of ${S.qs.length} · Level ${q.lv}</span></div><p class="qt">${q.g.q}</p>`;
+ q.lines.forEach((L,i)=>{const k=kd(q,i);if(k=='s')return;
+  if(i<q.i||q.fin)h+=`<div class="ln done"><h4>${L.lab}</h4><b>${L.model}</b></div>`;
+  else if(i==q.i)h+=`<div class="ln act"><h4>${L.lab}</h4>${ctl(q,k)}</div>`;
+  else h+=`<div class="ln"><h4>${L.lab}</h4></div>`});
+ if(q.fin){const c=!q.errs.length&&!q.used;h+=`<p class="msg ok">${q.msg?q.msg+'<br>':''}${c?'Clean answer. Well done.':q.errs.length?'You know the method. Next time, '+FIX[topTag(q.errs)]:'You used help on this one. That is what it is for. Try again later without the last hint to unlock the next level.'}${q.up?'<br><b>'+q.up+'</b>':''}</p><button class="pri" onclick="next()">${S.n+1>=S.qs.length?'See results':'Next question'}</button>`}
+ return h}
+function summary(){const c=S.res.filter(Boolean).length;
+ return`<h1>Session complete</h1><p class="qt">${c} of ${S.res.length} answered cleanly.</p>
+ ${S.mode=='daily'&&S.stamp?`<p class="msg ok">⭐ Stamp earned. +${S.stamp} bonus XP</p>`:''}
+ ${S.errs.length?`<div class="panel"><p><b>Next focus:</b> ${FIX[topTag(S.errs)]}</p></div>`:`<div class="panel"><p>No slips this time.</p></div>`}
+ <p></p>${S.mode=='daily'?'':`<button class="pri" onclick="go('${S.mode}')">Go again</button><p></p>`}<button onclick="S.scr='home';R()" style="width:100%">Back to Formula Lab</button>`}
+save();R();
+if(location.hash=='#daily'&&dlyOpen().ok)go('daily');
+</script></body></html>

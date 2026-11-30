@@ -2,997 +2,706 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Kitchen Ninja HQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>YBIP Exam Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Bangers&display=swap');
-
-  :root {
-    --bg: #201410;
-    --surface: #32211a;
-    --border: #5a3d26;
-    --text: #fbeee0;
-    --muted: #c2a68a;
-    --gold: #f4b400;
-    --math-a: #e8482c;
-    --math-b: #ff8c3f;
-    --thai-a: #e8752c;
-    --thai-b: #a855f7;
-    --lit-a: #a855f7;
-    --lit-b: #f4b942;
-    --chi-a: #e8482c;
-    --chi-b: #f4b400;
-    --exam-a: #1f9a6f;
-    --exam-b: #3b6fd4;
+  :root{
+    --paper:#EEF1F8;
+    --card:#FFFFFF;
+    --ink:#0B1F4B;
+    --ink-light:#51628A;
+    --accent:#FF7DB4;
+    --accent-dark:#C23A7E;
+    --learning:#3E7CB1;
+    --practicing:#E0A93E;
+    --ready:#2E8B57;
+    --repair:#C0392B;
+    --line:#CBD4EA;
+    --radius:14px;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body { height: 100%; }
-
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: radial-gradient(ellipse at top, #3a2412 0%, #201410 55%, #150d0a 100%);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-    -webkit-user-select: none;
-    user-select: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 34px 20px 40px;
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image: radial-gradient(circle at 12% 6%, rgba(255,125,180,.16), transparent 35%), radial-gradient(circle at 92% 28%, rgba(11,31,75,.08), transparent 35%), radial-gradient(rgba(11,31,75,.14) 1.2px, transparent 1.6px);
+    background-size:auto, auto, 44px 44px;
+    color:var(--ink);
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    min-height:100vh;
+    -webkit-tap-highlight-color: transparent;
   }
-
-  .steam {
-    position: fixed;
-    top: -60px;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
-    animation: drift 14s linear infinite;
-    pointer-events: none;
-  }
-  .steam.s2 { left: 70%; animation-duration: 19s; animation-delay: -6s; }
-  .steam.s1 { left: 15%; animation-duration: 16s; animation-delay: -2s; }
-  @keyframes drift {
-    0%   { transform: translateY(0) scale(1); opacity: 0; }
-    15%  { opacity: 1; }
-    100% { transform: translateY(110vh) scale(1.4); opacity: 0; }
-  }
-
-  /* ── FLOATING KITCHEN BITS ── */
-  .float-emoji {
-    position: fixed;
-    bottom: -60px;
-    font-size: 1.5rem;
-    opacity: 0;
-    pointer-events: none;
-    animation: floatUp linear infinite;
-    z-index: 0;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
-  }
-  @keyframes floatUp {
-    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-    10%  { opacity: 0.55; }
-    88%  { opacity: 0.4; }
-    100% { transform: translateY(-115vh) translateX(var(--drift, 20px)) rotate(var(--rot, 25deg)); opacity: 0; }
-  }
-
-  /* ── SWINGING DOOR INTRO ── */
-  .kitchen-doors {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    pointer-events: none;
-    perspective: 900px;
-  }
-  .door {
-    flex: 1;
-    height: 100%;
+  h1,h2,h3,.hand{ font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:0.3px; }
+  #app{ max-width:640px; margin:0 auto; padding:22px 16px 60px; position:relative; }
+  .spine{
+    position:fixed; left:0; top:0; bottom:0; width:26px;
     background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0 2px, transparent 2px 26px),
-      linear-gradient(135deg, #6b4226, #4a2c1a 60%, #3a2412);
-    border: 6px solid #241408;
-    position: relative;
-    transform-origin: left center;
-    animation: swingOpenLeft 1s cubic-bezier(.6,0,.7,1) 0.45s forwards;
+      repeating-radial-gradient(circle at 13px 13px, #FF9CC6 0px, #FF9CC6 3px, transparent 4px, transparent 26px),
+      linear-gradient(#081433, #1B2C6E);
+    z-index:0; display:none;
   }
-  .door-right { transform-origin: right center; animation-name: swingOpenRight; }
-  .door::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(244,180,0,0.55), rgba(244,180,0,0) 72%);
-    border: 3px solid rgba(0,0,0,0.35);
+  @media (min-width:700px){ .spine{display:block;} #app{padding-left:26px;} }
+
+  header.top{ text-align:center; margin-bottom:18px; }
+  header.top .title{ font-size:24px; }
+  header.top .sub{ color:var(--ink-light); font-size:14px; margin-top:4px; }
+
+  .active-card{
+    background:var(--card); border:2px solid var(--ink); border-radius:var(--radius);
+    padding:20px 20px 18px; margin-bottom:26px; position:relative; overflow:hidden;
   }
-  @keyframes swingOpenLeft {
-    0%   { transform: rotateY(0deg); opacity: 1; }
-    100% { transform: rotateY(-100deg); opacity: 0; }
+  .active-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--accent);
   }
-  @keyframes swingOpenRight {
-    0%   { transform: rotateY(0deg); opacity: 1; }
-    100% { transform: rotateY(100deg); opacity: 0; }
+  .active-card .tag{
+    display:inline-flex; align-items:center; gap:5px; background:var(--paper); border:1.5px solid var(--line);
+    border-radius:20px; padding:3px 10px; font-size:13px; color:var(--ink-light);
+  }
+  .active-card h2{ margin:10px 0 2px; font-size:22px; }
+  .active-card .dates{ color:var(--ink-light); font-size:14px; }
+  .countdown{ margin:10px 0; font-size:15px; }
+  .countdown b{ color:var(--accent-dark); font-family:'Space Grotesk',sans-serif; }
+  .btn{
+    display:inline-block; background:var(--ink); color:#fff; text-decoration:none;
+    padding:12px 20px; border-radius:10px; font-weight:700; font-size:15px; margin-top:10px;
+  }
+  .btn:active{ background:var(--accent-dark); }
+
+  h3.section{ font-size:15px; color:var(--ink-light); text-transform:uppercase; letter-spacing:1px;
+    font-family:'Atkinson Hyperlegible',sans-serif; font-weight:700; margin:26px 0 10px; }
+
+  /* ---- Voyage progress bar (per exam module) ---- */
+  .voyage{ margin:12px 0 2px; }
+  .voyage .voyage-track{
+    position:relative; background:linear-gradient(#DCEBF3,#CFE3EE); border:1.5px solid var(--line);
+    height:16px; border-radius:8px; overflow:visible; margin-top:6px;
+  }
+  .voyage .voyage-fill{
+    height:100%; border-radius:8px 0 0 8px;
+    background:linear-gradient(90deg,#FF7DB4,#E94C93);
+  }
+  .voyage .voyage-fill.done{ border-radius:8px; background:linear-gradient(90deg,var(--ready),#1E6B41); }
+  .voyage .ship{
+    position:absolute; top:50%; transform:translate(-50%,-58%); font-size:16px; line-height:1;
+  }
+  .voyage .harbor{ position:absolute; right:-4px; top:50%; transform:translate(50%,-50%); font-size:14px; }
+  .voyage .voyage-label{ font-size:12px; color:var(--ink-light); margin-top:5px; }
+  .complete-stamp{
+    display:inline-flex; align-items:center; gap:5px; background:#E9F5EC; border:1.5px solid var(--ready);
+    color:#1E6B41; font-weight:700; font-size:12px; border-radius:16px; padding:3px 10px; margin-top:6px;
   }
 
-  header { text-align: center; margin-bottom: 8px; z-index: 1; }
-
-  .kicker {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
+  .exam-tile{
+    display:block; background:var(--card); border:1.5px solid var(--line); border-radius:12px;
+    padding:14px 16px; margin-bottom:10px; text-decoration:none; color:var(--ink);
   }
+  .exam-tile .row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .exam-tile .name{ font-weight:700; font-size:15.5px; }
+  .exam-tile .meta{ color:var(--ink-light); font-size:12.5px; margin-top:2px; }
+  .exam-tile .status{ font-size:12px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+  .exam-tile .chip{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .chip.ready{background:var(--ready);}
+  .chip.notstarted{background:#B9C7D2;}
+  .exam-tile.locked{ opacity:.55; }
 
-  h1 {
-    font-family: 'Bangers', cursive;
-    font-size: 2.6rem;
-    letter-spacing: 2px;
-    line-height: 1.1;
-    margin-top: 4px;
-    background: linear-gradient(135deg, var(--gold), #ff8c3f);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* ---- Mission Log (archived / completed exams) ---- */
+  .exam-tile.archived{ background:#EEF3F6; border-style:dashed; }
+  .exam-tile.archived .name::after{
+    content:" 🛬 landed"; font-family:'Atkinson Hyperlegible',sans-serif; font-weight:400;
+    font-size:11px; color:var(--ink-light);
   }
 
-  .sub {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 6px;
-    max-width: 320px;
+  /* ---- Trophy Hall ---- */
+  .trophy-hall{
+    background:linear-gradient(180deg,#081433,#1F3C86); border-radius:var(--radius); padding:18px 16px 14px;
+    margin-top:8px; position:relative; overflow:hidden;
   }
+  .trophy-hall::before{
+    content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(180deg, rgba(255,125,180,.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .trophy-hall h3{ color:var(--accent); font-size:16px; margin:0 0 3px; position:relative; }
+  .trophy-hall .sub{ color:#B9C9D8; font-size:12.5px; margin-bottom:12px; position:relative; }
+  .trophy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; position:relative; }
+  .trophy-tile{
+    background:rgba(255,255,255,.06); border:1.5px solid rgba(255,125,180,.35); border-radius:10px;
+    padding:12px 10px; text-align:center;
+  }
+  .trophy-tile.earned{ background:rgba(255,125,180,.14); border-color:var(--accent); }
+  .trophy-tile.locked{ opacity:.4; }
+  .trophy-tile .emoji{ font-size:26px; display:block; margin-bottom:4px; }
+  .trophy-tile .name{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12.5px; color:#fff; }
+  .trophy-tile .desc{ font-size:10.5px; color:#B9C9D8; margin-top:3px; line-height:1.35; }
+  .trophy-tile.grand{ grid-column:1 / -1; }
+  .trophy-tile.grand .emoji{ font-size:32px; }
 
-  .stations {
-    z-index: 1;
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 30px;
-  }
+  .note{ font-size:12.5px; color:var(--ink-light); margin-top:20px; line-height:1.5; }
+  .hero{ border-radius:16px; overflow:hidden; border:2px solid var(--ink); margin-bottom:18px; }
+  .hero svg{ display:block; width:100%; height:auto; }
 
-  .station {
-    position: relative;
-    display: block;
-    text-decoration: none;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 22px 20px;
-    overflow: hidden;
-    transition: transform 0.15s ease;
-  }
-  .station:active { transform: scale(0.97); }
-  .station-inner:active { opacity: 0.85; }
+  /* ---- Print pack ---- */
+  .pp-btn{ display:flex; align-items:center; gap:12px; width:100%; min-height:56px; margin:0 0 14px; padding:12px 16px; border:2px solid var(--ink,#0B1F4B); border-radius:12px; background:#fff; color:var(--ink,#0B1F4B); font:inherit; font-weight:700; font-size:17px; text-align:left; cursor:pointer; }
+  .pp-btn small{ display:block; font-weight:400; font-size:13px; color:#5b6678; }
+  .pp-back{ background:none; border:2px solid #c9d3dc; border-radius:10px; min-height:44px; padding:6px 14px; font:inherit; cursor:pointer; margin-bottom:10px; }
+  .pp-forms{ background:#fff; border:2px solid #c9d3dc; border-radius:12px; padding:10px 14px; margin:10px 0 14px; font-size:15px; }
+  .pp-forms div{ margin:4px 0; }
+  .pp-pack{ background:#fff; border:2px solid #c9d3dc; border-radius:12px; margin:0 0 12px; }
+  .pp-pack summary{ min-height:52px; padding:12px 14px; font-weight:700; font-size:17px; cursor:pointer; }
+  .pp-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 14px; border-top:1px solid #e6ebf0; }
+  .pp-row b{ flex:1 1 100%; font-size:15px; }
+  .pp-row a{ flex:1 1 90px; min-height:44px; display:flex; align-items:center; justify-content:center; border:2px solid #0B1F4B; border-radius:10px; color:#0B1F4B; text-decoration:none; font-size:14px; background:#fff; }
+  .pp-row a:nth-child(3){ border-color:#D6337F; }
+  .pp-row a:nth-child(4){ border-color:#1c7ed6; }
 
-  .station::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.16;
-    pointer-events: none; /* the colour glow must never swallow taps meant for the part chips */
-  }
-  .station.math::before { background: linear-gradient(135deg, var(--math-a), var(--math-b)); }
-  .station.thai::before { background: linear-gradient(135deg, var(--thai-a), var(--thai-b)); }
-  .station.lit::before { background: linear-gradient(135deg, var(--lit-a), var(--lit-b)); }
-  .station.chi::before { background: linear-gradient(135deg, var(--chi-a), var(--chi-b)); }
-  .station.examlab::before { background: linear-gradient(135deg, var(--exam-a), var(--exam-b)); }
-
-  .station-inner { position: relative; display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; }
-
-  .station-icon {
-    flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-  }
-  .station.math .station-icon { background: linear-gradient(135deg, var(--math-a), var(--math-b)); }
-  .station.thai .station-icon { background: linear-gradient(135deg, var(--thai-a), var(--thai-b)); }
-  .station.lit .station-icon { background: linear-gradient(135deg, var(--lit-a), var(--lit-b)); }
-  .station.chi .station-icon { background: linear-gradient(135deg, var(--chi-a), var(--chi-b)); }
-  .station.examlab .station-icon { background: linear-gradient(135deg, var(--exam-a), var(--exam-b)); }
-
-  .station-text { flex: 1; }
-
-  .station-title {
-    font-family: 'Bangers', cursive;
-    font-size: 1.35rem;
-    letter-spacing: 1px;
-  }
-
-  .station-desc {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-
-  .station-progress {
-    margin-top: 10px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: var(--gold);
-    display: none;
-  }
-  .station-progress.show { display: block; }
-
-  .station-active-exam {
-    margin-top: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--muted);
-    display: none;
-  }
-  .station-active-exam.show { display: block; }
-
-  .station-parts {
-    position: relative; /* sits above the glow layer so chips are tappable */
-    margin-top: 12px;
-    display: flex;
-    gap: 8px;
-  }
-  .station-part-chip {
-    flex: 1;
-    text-decoration: none;
-    background: rgba(0,0,0,0.22);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 6px;
-    text-align: center;
-    color: var(--text);
-  }
-  .station-part-chip:active { transform: scale(0.96); }
-  .station-part-label { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.3px; }
-  .station-part-sub { font-size: 0.6rem; color: var(--muted); margin-top: 1px; }
-  .station-part-count { font-size: 0.62rem; font-weight: 800; color: var(--gold); margin-top: 2px; display: block; }
-
-  .station-season-label {
-    position: relative;
-    margin-top: 14px;
-    font-size: 0.64rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .station-season-label + .station-parts { margin-top: 6px; }
-  .station-parts.wrap { flex-wrap: wrap; }
-  .station-parts.wrap .station-part-chip { flex: 1 1 calc(50% - 8px); }
-  .station-part-chip.locked { opacity: 0.55; cursor: default; border-style: dashed; }
-  .station-part-chip.new { border-color: var(--gold); }
-
-  .station-arrow {
-    font-size: 1.4rem;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-
-  footer {
-    z-index: 1;
-    margin-top: 34px;
-    text-align: center;
-    font-size: 0.68rem;
-    color: var(--muted);
-    max-width: 320px;
-    line-height: 1.5;
-  }
-
-  /* ── SYNC / BACKUP CARD ── */
-  .tools {
-    z-index: 1;
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 22px;
-  }
-  .tool-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 18px;
-    color: var(--text);
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .tool-btn:active { transform: scale(0.98); }
-  .tool-status {
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--muted);
-  }
-
-  .modal-overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.88);
-    z-index: 1100;
-    align-items: center; justify-content: center;
-    padding: 24px;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 24px 22px;
-    max-width: 360px;
-    width: 100%;
-    text-align: center;
-    -webkit-user-select: text;
-    user-select: text;
-  }
-  .modal-title {
-    font-family: 'Bangers', cursive;
-    font-size: 1.4rem;
-    letter-spacing: 1px;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-  .modal-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; line-height: 1.4; }
-  .modal-btn {
-    display: block;
-    width: 100%;
-    background: var(--surface2, #3d281e);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-  .modal-btn-primary { background: linear-gradient(135deg, var(--gold), #ff8c3f); border: none; color: #2b1810; }
-  .modal-textarea {
-    display: block;
-    width: 100%;
-    background: #3d281e;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    color: var(--text);
-    font-size: 0.95rem;
-    margin-bottom: 10px;
-    font-family: monospace;
-    text-align: left;
-    font-size: 0.78rem;
-    min-height: 70px;
-    resize: vertical;
-  }
-  .modal-error { font-size: 0.78rem; min-height: 16px; margin-bottom: 4px; }
-  .modal-error.err { color: #ff6b6b; }
-  .modal-error.ok { color: #5fd68a; }
-  .modal-close { background: none; border: none; color: var(--muted); font-size: 0.85rem; margin-top: 6px; cursor: pointer; text-decoration: underline; }
-
-  /* Menu Book card (Chef Rank + dishes served) */
-  .menubook-card { display:flex; align-items:center; gap:14px; width:100%; max-width:760px; margin:0 auto 18px; text-decoration:none; color:var(--text);
-    background:linear-gradient(135deg,#4a2f1c,#32211a); border:2px solid var(--gold); border-radius:20px; padding:14px 16px; box-shadow:0 6px 22px rgba(0,0,0,.4); }
-  .menubook-card:active { transform:scale(.98); }
-  .mb-e { font-size:2.6rem; line-height:1; }
-  .mb-body { flex:1; min-width:0; }
-  .mb-kick { font-size:.68rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
-  .mb-rank { font-family:'Bangers',cursive; font-size:1.5rem; letter-spacing:1.5px; color:var(--gold); line-height:1.1; }
-  .mb-sub { font-size:.82rem; font-weight:700; color:var(--muted); margin-top:1px; }
-  .mb-bar { height:9px; border-radius:99px; background:#1a100c; border:1px solid var(--border); overflow:hidden; margin-top:7px; }
-  .mb-bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--math-a),var(--gold)); border-radius:99px; }
-  .mb-arrow { font-size:1.8rem; color:var(--gold); }
-
-  /* ── PHASE 5: calm home screen (rank card, Today's Special, 4 big tiles) ── */
-  .view { display:none; width:100%; flex-direction:column; align-items:center; z-index:1; }
-  .view.show { display:flex; }
-  .menubook-card { max-width:420px; margin:14px auto 14px; }
-  .today { width:100%; max-width:420px; background:linear-gradient(160deg,#3d2a20,#2a1b13); border:2px solid var(--accent); border-radius:22px; padding:14px; margin-bottom:18px; z-index:1; }
-  .today-kick { font-size:.7rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
-  .today-main { display:block; text-decoration:none; text-align:center; background:var(--accent); color:#fff; border-radius:16px; padding:16px 12px; font-weight:900; font-size:1.1rem; line-height:1.25; }
-  .today-main:active { transform:scale(.98); }
-  .today-main small { display:block; font-weight:700; font-size:.76rem; opacity:.92; margin-top:3px; }
-  .today-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; text-decoration:none; color:var(--text); margin-top:10px; background:rgba(0,0,0,.25); border:1px solid var(--border); border-radius:14px; padding:12px 14px; font-weight:800; font-size:.9rem; }
-  .today-chip span { font-size:.72rem; color:var(--gold); font-weight:800; }
-  .tiles { z-index:1; width:100%; max-width:420px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .tile { position:relative; overflow:hidden; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px 12px 14px; text-align:center; min-height:150px; display:flex; flex-direction:column; align-items:center; }
-  .tile::before { content:''; position:absolute; inset:0; opacity:.2; pointer-events:none; }
-  .tile.math::before { background:linear-gradient(135deg,var(--math-a),var(--math-b)); }
-  .tile.examlab::before { background:linear-gradient(135deg,var(--exam-a),var(--exam-b)); }
-  .tile.thai::before { background:linear-gradient(135deg,var(--thai-a),var(--thai-b)); }
-  .tile.chi::before { background:linear-gradient(135deg,var(--chi-a),var(--chi-b)); }
-  .tile:active { transform:scale(.97); }
-  .tile-e { position:relative; font-size:2.6rem; line-height:1.1; }
-  .tile-t { position:relative; font-family:'Bangers',cursive; font-size:1.2rem; letter-spacing:1px; margin-top:4px; line-height:1.15; }
-  .tile-s { position:relative; font-size:.72rem; font-weight:700; color:var(--muted); margin-top:3px; }
-  .tile-bar { position:relative; width:84%; height:8px; border-radius:99px; background:rgba(0,0,0,.4); margin-top:auto; overflow:hidden; }
-  .tile-bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:99px; }
-  .tile .station-active-exam { position:relative; margin:4px 0 8px; }
-  .tile .station-progress { position:relative; margin:0; }
-  .tile-gap { height:8px; }
-  .view-back { align-self:flex-start; margin:4px 0 0; padding:10px 6px; color:var(--muted); text-decoration:none; font-weight:800; font-size:.95rem; z-index:1; }
-  details.season > summary { list-style:none; cursor:pointer; padding:10px 0 4px; display:flex; align-items:center; justify-content:space-between; }
-  details.season > summary::-webkit-details-marker { display:none; }
-  details.season > summary::after { content:'▸'; color:var(--gold); font-size:1rem; transition:transform .15s; }
-  details.season[open] > summary::after { transform:rotate(90deg); }
-  details.season .station-parts { margin-top:2px; }
+  /* exam map: Year -> Term -> Midterm / Final */
+  .year-tabs{ display:flex; gap:8px; margin:0 0 10px; }
+  .year-tab{ flex:1; min-height:44px; border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:12px; font:inherit; font-weight:700; font-size:15px; }
+  .year-tab.on{ background:var(--ink); color:#fff; }
+  .term-row{ margin:0 0 10px; }
+  .term-label{ font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--ink-light); margin:0 0 5px 2px; }
+  .slot-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .slot{ display:block; text-decoration:none; color:var(--ink); background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:10px 12px; min-height:92px; }
+  .slot .k{ font-weight:700; font-size:15px; }
+  .slot .d{ color:var(--ink-light); font-size:12px; margin-top:2px; min-height:16px; }
+  .slot .s{ font-size:12px; margin-top:6px; display:flex; align-items:center; gap:5px; }
+  .slot .chip{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .slot .mini{ height:6px; background:#E1E7F5; border-radius:3px; margin-top:7px; overflow:hidden; }
+  .slot .mini i{ display:block; height:100%; background:var(--accent); }
+  .slot.locked{ opacity:.55; border-style:dashed; }
+  .slot.done{ background:#EEF3F6; border-style:dashed; }
+  .slot.now{ box-shadow:0 0 0 3px var(--accent); }
+  /* storage */
+  details.storage{ background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:10px 14px; margin:0 0 14px; }
+  details.storage summary{ font-weight:700; cursor:pointer; min-height:36px; display:flex; align-items:center; }
+  .st-bar{ height:10px; background:#E1E7F5; border-radius:5px; overflow:hidden; margin:8px 0 4px; }
+  .st-bar i{ display:block; height:100%; background:var(--ready); }
+  .st-bar.warn i{ background:var(--practicing); } .st-bar.full i{ background:var(--repair); }
+  .st-row{ border-top:1px solid var(--line); padding:9px 0; font-size:14px; }
+  .st-row b{ display:block; }
+  .st-row small{ color:var(--ink-light); }
+  .st-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:7px; }
+  .st-btn{ min-height:40px; padding:6px 12px; border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:10px; font:inherit; font-weight:700; font-size:13px; }
+  .st-btn.go{ background:var(--ink); color:#fff; }
+  .st-msg{ background:#FFF4D6; border:1px solid var(--practicing); border-radius:10px; padding:8px 10px; font-size:13px; margin:8px 0; }
 </style>
 </head>
 <body>
+<div class="spine"></div>
+<div id="app"></div>
 
-  <div class="kitchen-doors" id="kitchenDoors" aria-hidden="true">
-    <div class="door door-left"></div>
-    <div class="door door-right"></div>
-  </div>
-
-  <div class="steam s1"></div>
-  <div class="steam s2"></div>
-  <div class="float-emoji-layer" id="floatLayer" aria-hidden="true"></div>
-
-  <div class="view show" id="view-home">
-  <header>
-    <div class="kicker">Kitchen Ninja HQ</div>
-    <h1>Pick Your Station</h1>
-    <p class="sub" id="motto">One chef, many kitchens. Choose what you're practicing today.</p>
-  </header>
-
-  <!-- Menu Book card: Chef Rank and dishes served. Numbers come from kn-dishes.js. -->
-  <a class="menubook-card" href="menu-book.html" id="menuBookCard">
-    <div class="mb-e" id="mbEmoji">📖</div>
-    <div class="mb-body">
-      <div class="mb-kick">📖 My Menu Book</div>
-      <div class="mb-rank" id="mbRank">Open your Menu Book</div>
-      <div class="mb-sub" id="mbSub">See every dish you have cooked</div>
-      <div class="mb-bar"><i id="mbBar"></i></div>
-    </div>
-    <div class="mb-arrow">›</div>
-  </a>
-
-  <!-- Today's Special: ONE big button, chosen by KN_DISHES.nextUp() -->
-  <div class="today">
-    <div class="today-kick">⭐ Today's Special</div>
-    <a class="today-main" id="todayMain" href="menu-book.html">▶ Open your Menu Book</a>
-    <a class="today-chip" href="math-daily-special.html"><div>🍽️ Daily Special · 5 minutes</div><span id="dailyStatus"></span></a>
-  </div>
-
-  <div class="tiles">
-    <a class="tile math" href="#math" data-pages="math"><div class="tile-e">🔪</div><div class="tile-t">Math Kitchen Ninja</div><div class="tile-s" id="mathProgress"></div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
-    <!-- Math Exam Lab: ONE evolving app with an exam picker inside. The exam name comes from the "Studying for" tag. -->
-    <a class="tile examlab" href="math-exam-lab.html" data-pages="examlab"><div class="tile-e">🧪</div><div class="tile-t">Math Exam Lab</div><div class="station-active-exam" id="examActiveTag"></div><div class="station-progress" id="examProgress"></div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
-    <a class="tile thai" href="#thai" data-pages="thai-reading,thai-rw,thai-writing"><div class="tile-e">🍳</div><div class="tile-t">Thai Kitchen</div><div class="tile-s">Reading · Writing · Literature</div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
-    <a class="tile chi" href="#chinese" data-pages="chinese"><div class="tile-e">🥟</div><div class="tile-t">Chinese Kitchen</div><div class="tile-s">Cards and recipes</div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
-  </div>
-
-  <div class="tools">
-    <div class="tool-btn" onclick="openBackupModal()">
-      <span>💾 Backup / Restore Progress</span>
-      <span class="tool-status">every app</span>
-    </div>
-  </div>
-  </div>
-
-  <div class="view" id="view-math"><a class="view-back" href="#home">‹ Back to HQ</a>
-  <div class="stations">
-    <div class="station math">
-      <a class="station-inner" href="math-part1-foundations.html">
-        <div class="station-icon">🔪</div>
-        <div class="station-text">
-          <div class="station-title">Math Kitchen Ninja</div>
-          <div class="station-desc">Slice through Year 8 missions — and the new Year 9 menu!</div>
-          <div class="station-progress" id="mathProgress"></div>
-        </div>
-        <div class="station-arrow">›</div>
-      </a>
-      <details class="season" data-season="0">
-        <summary class="station-season-label">Season 1 · Year 8 ✅</summary>
-      <div class="station-parts">
-        <a class="station-part-chip" href="math-part1-foundations.html">
-          <div class="station-part-label">Part 1</div>
-          <div class="station-part-sub">Foundations</div>
-          <span class="station-part-count" id="mathPart1Count"></span>
-        </a>
-        <a class="station-part-chip" href="math-part2-geometry-data.html">
-          <div class="station-part-label">Part 2</div>
-          <div class="station-part-sub">Geometry & Data</div>
-          <span class="station-part-count" id="mathPart2Count"></span>
-        </a>
-        <a class="station-part-chip" href="math-part3-advanced-exam.html">
-          <div class="station-part-label">Part 3</div>
-          <div class="station-part-sub">Advanced & Exam</div>
-          <span class="station-part-count" id="mathPart3Count"></span>
-        </a>
-      </div>
-      </details>
-      <details class="season" data-season="1">
-        <summary class="station-season-label">Season 2 · Year 9 — Sous-Chef Menu 🆕</summary>
-      <div class="station-parts">
-        <a class="station-part-chip new" href="math-y9-part-a-number-kitchen.html">
-          <div class="station-part-label">Part A</div>
-          <div class="station-part-sub">Number Kitchen II</div>
-          <span class="station-part-count" id="mathPartACount"></span>
-        </a>
-        <a class="station-part-chip new" href="math-y9-part-b-algebra-kitchen.html">
-          <div class="station-part-label">Part B</div>
-          <div class="station-part-sub">Algebra Kitchen II</div>
-          <span class="station-part-count" id="mathPartBCount"></span>
-        </a>
-        <a class="station-part-chip new" href="math-y9-part-c-shape-data-kitchen.html">
-          <div class="station-part-label">Part C</div>
-          <div class="station-part-sub">Shape & Data II</div>
-          <span class="station-part-count" id="mathPartCCount"></span>
-        </a>
-      </div>
-      </details>
-      <details class="season" data-season="2">
-        <summary class="station-season-label">Season 3 · Year 10 — Chef de Partie Menu 🔒</summary>
-      <div class="station-parts">
-        <a class="station-part-chip locked" id="y10ChipA" href="#" data-href="math-y10-part-a-algebra-kitchen.html">
-          <div class="station-part-label">Part A</div>
-          <div class="station-part-sub">Algebra Kitchen III</div>
-          <span class="station-part-count" id="mathPartY10ACount">🔒</span>
-        </a>
-        <a class="station-part-chip locked" id="y10ChipB" href="#" data-href="math-y10-part-b-graphs-trig-kitchen.html">
-          <div class="station-part-label">Part B</div>
-          <div class="station-part-sub">Graphs &amp; Trig</div>
-          <span class="station-part-count" id="mathPartY10BCount">🔒</span>
-        </a>
-        <a class="station-part-chip locked" id="y10ChipC" href="#" data-href="math-y10-part-c-shape-data-kitchen-3.html">
-          <div class="station-part-label">Part C</div>
-          <div class="station-part-sub">Shape &amp; Data III</div>
-          <span class="station-part-count" id="mathPartY10CCount">🔒</span>
-        </a>
-      </div>
-      <div class="station-season-label" id="y10Hint" style="text-transform:none;letter-spacing:0;font-weight:700">🚪 This door opens when you clear Level 130 (Year 9 finale)</div>
-      <div class="station-season-label" id="y10HintB" style="display:none;text-transform:none;letter-spacing:0;font-weight:700">🚪 Part B opens when you clear Level 210 (end of Part A)</div>
-      <div class="station-season-label" id="y10HintC" style="display:none;text-transform:none;letter-spacing:0;font-weight:700">🚪 Part C opens when you clear Level 220 (end of Part B)</div>
-      </details>
-    </div>
-  </div></div>
-
-  <div class="view" id="view-thai"><a class="view-back" href="#home">‹ Back to HQ</a>
-  <!-- Thai + Chinese stations are drawn from SUBJECTS (see script). To add a term or an app, edit SUBJECTS only. -->
-  <div class="stations registry-host" id="host-thai"></div></div>
-
-  <div class="view" id="view-chinese"><a class="view-back" href="#home">‹ Back to HQ</a>
-  <div class="stations registry-host" id="host-chinese"></div></div>
-
-  <footer>
-    All the apps live in one folder, so progress is shared. 💾 Backup keeps everything safe.
-  </footer>
-
-<!-- Backup Modal -->
-<div class="modal-overlay" id="backup-overlay">
-  <div class="modal-box">
-    <div class="modal-title">💾 Backup / Restore</div>
-    <p class="modal-desc">Generate one code that carries the progress of EVERY app. Copy it on this device, then paste it into "Restore" on another device (or save it somewhere safe like Notes, in case you ever need to reinstall).</p>
-
-    <p class="modal-desc" style="font-size:0.78rem; margin-bottom:6px;">Generate a code from progress on this device:</p>
-    <textarea class="modal-textarea" id="backup-export-box" readonly placeholder="Tap Generate Code below..."></textarea>
-    <button class="modal-btn" onclick="generateBackupCode()">Generate Code</button>
-    <button class="modal-btn" onclick="copyBackupCode()">Copy Code</button>
-    <div class="modal-error" id="backup-export-status"></div>
-
-    <div style="height:14px"></div>
-    <p class="modal-desc" style="font-size:0.78rem; margin-bottom:6px;">Restore a code you saved earlier:</p>
-    <textarea class="modal-textarea" id="backup-import-box" placeholder="Paste your saved code here..."></textarea>
-    <button class="modal-btn modal-btn-primary" onclick="restoreBackupCode()">Restore Progress</button>
-    <div class="modal-error" id="backup-import-status"></div>
-
-    <button class="modal-close" onclick="closeBackupModal()">Close</button>
-  </div>
-</div>
-
+<script src="exams/registry.js?v=20261130a"></script>
 <script>
-  // A different small pep talk each time the page opens — the point isn't
-  // to finish, it's that starting (or even just one step) already counts.
-  const MOTTOS = [
-    "Even ninjas burn a dish sometimes. Try the next step.",
-    "One slice at a time — you don't have to finish the whole recipe today.",
-    "Starting the pan is the hard part. You already did it.",
-    "A burnt dish just means try again with fresh ingredients.",
-    "Messy kitchen, real chef. Keep going.",
-    "You don't have to win the level — just take one bite-sized step.",
-    "Mistakes are just taste tests. Adjust and go again.",
-    "Even Master Chefs restart a recipe sometimes. That's cooking.",
-    "One step done is a win. The rest can wait.",
-    "It's okay to walk away and come back to the stove later.",
-    "No perfect dish on the first try — season, taste, retry.",
-    "Small steps still count as cooking.",
-    "You're allowed to mess up the recipe. That's how ninjas learn.",
-    "Just chop one thing — you don't have to cook the whole meal.",
-    "A dropped plate isn't the end of the kitchen."
-  ];
-  const motto = document.getElementById('motto');
-  if (motto) motto.textContent = MOTTOS[Math.floor(Math.random() * MOTTOS.length)];
+/* =========================================================
+   EXAMS come from exams/registry.js (the only list to edit when an exam
+   is added). Titles are made from year, term and kind unless the entry has one.
+   ========================================================= */
+function examTitle(e){ return `Year ${e.year} — ${e.kind === 'midterm' ? 'Midterm' : 'Final Exam'}, Term ${e.term}`; }
+const EXAMS = EXAM_REGISTRY.map(e => Object.assign({ title: examTitle(e) }, e));
 
-  // Doors swing open once on load, then get removed from the DOM.
-  setTimeout(() => {
-    const doors = document.getElementById('kitchenDoors');
-    if (doors) doors.remove();
-  }, 1700);
+// Practice tools: not exams, so no dates, countdown, Mission Log or trophies.
+const TOOLS = [
+  {
+    id: "formula-lab",
+    title: "🧪 Formula Lab",
+    blurb: "Four lines every time: Formula, Substitute, Calculate, Units.",
+    file: "ybip-formula-lab.html",
+    unit: "topics",
+    metaKey: "ybip_formulalab_meta_v1"   // the Lab publishes this itself
+  },
+  {
+    id: "word-lab",
+    title: "🎯 Word Lab",
+    blurb: "Command words and core science words: know what the question asks.",
+    file: "ybip-word-lab.html",
+    unit: "sets",
+    metaKey: "ybip_wordlab_meta_v1"
+  }
+];
 
-  // A handful of kitchen bits drifting up like they've floated off the stove.
-  const KITCHEN_BITS = ['🔥', '🍳', '🥢', '🌶️', '🥟', '📜', '🍚', '🧂'];
-  const floatLayer = document.getElementById('floatLayer');
-  if (floatLayer) {
-    KITCHEN_BITS.forEach((emoji, i) => {
-      const span = document.createElement('span');
-      span.className = 'float-emoji';
-      span.textContent = emoji;
-      span.style.left = (Math.random() * 90 + 3) + 'vw';
-      span.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
-      span.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
-      span.style.animationDuration = (14 + Math.random() * 10) + 's';
-      span.style.animationDelay = (i * 1.8) + 's';
-      floatLayer.appendChild(span);
+function toolTileHtml(t){
+  let note = t.blurb;
+  try{
+    const m = JSON.parse(localStorage.getItem(t.metaKey));
+    if(m) note = `${m.mastered} of ${m.planned} ${t.unit||'topics'} ready · ${m.sessions} sessions`;
+  }catch(e){}
+  return `<a class="exam-tile" href="${t.file}">
+    <div class="row">
+      <div><div class="name">${t.title}</div><div class="meta">${note}</div></div>
+      <div class="status"><span class="chip ready"></span>Open</div>
+    </div>
+  </a>`;
+}
+
+// Storage keys use the exam id with dashes removed, matching the sketchbook
+// files' own convention (e.g. y8-midterm-2026 -> ybip_y8midterm2026_...).
+function keyBase(exam){ return exam.storageBase || `ybip_${exam.id.replace(/-/g,'')}`; }
+
+// The module publishes its own exact numbers (XP ceiling, planned concept count, rank XP)
+// so this hub never has to guess. Older modules without it fall back to the EXAMS entry.
+function metaFor(exam){
+  try { return JSON.parse(localStorage.getItem(`${keyBase(exam)}_meta_v1`)) || null; }
+  catch(e){ return null; }
+}
+function xpFor(exam){
+  const m = metaFor(exam);
+  if(m && m.xpMode === "core" && Number.isFinite(m.coreXP)) return m.coreXP;   // new modules: XP computed from progress
+  try { return parseInt(localStorage.getItem(`${keyBase(exam)}_xp_v1`) || "0", 10) || 0; }
+  catch(e){ return 0; }
+}
+function masteredCountFor(exam){
+  try {
+    const p = JSON.parse(localStorage.getItem(`${keyBase(exam)}_progress_v1`)) || {};
+    return Object.values(p).filter(c => c && c.missionComplete).length;
+  } catch(e){ return 0; }
+}
+// Planned size = concepts built + placeholder for subjects still empty, so the voyage bar
+// and "Fully Provisioned" can't finish while a subject (English) is still missing.
+function plannedFor(exam){
+  const m = metaFor(exam);
+  if(m && Number.isFinite(m.plannedConcepts) && m.plannedConcepts > 0) return m.plannedConcepts;
+  return (exam.totalConcepts || 0) + (exam.pendingConcepts || 0);
+}
+function voyageFor(exam){
+  const mastered = masteredCountFor(exam);
+  const total = plannedFor(exam);
+  const pct = total > 0 ? Math.min(100, Math.round((mastered/total)*100)) : 0;
+  return { mastered, total, pct, pending: exam.pendingConcepts || 0, prepComplete: total > 0 && mastered >= total };
+}
+
+// Same 14-title ladder each exam module uses, expressed as a percentage of
+// that exam's own max possible XP so the title shown here always matches
+// the title shown inside the module for the same XP number. The module
+// publishes its exact ceiling (see metaFor); only if that is missing does
+// this hub estimate it as planned concepts * 65 (10 flashcards + 10 sketch
+// + 20 answer-builder + 25 mastered per concept).
+const RANK_TITLES = [
+  {pct:0.00, emoji:"🧑‍🚀", title:"Space Cadet"},
+  {pct:0.02, emoji:"🥽", title:"Lab Assistant"},
+  {pct:0.05, emoji:"🧪", title:"Test-Tube Tech"},
+  {pct:0.09, emoji:"⚛️", title:"Molecule Mapper"},
+  {pct:0.14, emoji:"🛰️", title:"Orbit Officer"},
+  {pct:0.20, emoji:"🚀", title:"Rocket Engineer"},
+  {pct:0.27, emoji:"🛸", title:"Starship Pilot"},
+  {pct:0.35, emoji:"⚗️", title:"Reaction Specialist"},
+  {pct:0.44, emoji:"☄️", title:"Comet Chaser"},
+  {pct:0.54, emoji:"🌌", title:"Nebula Navigator"},
+  {pct:0.64, emoji:"🌠", title:"Quantum Commander"},
+  {pct:0.75, emoji:"🪐", title:"Galaxy Captain"},
+  {pct:0.87, emoji:"🔬", title:"Cosmic Chemist"},
+  {pct:1.00, emoji:"👽", title:"UFO Commander"}
+];
+const XP_PER_CONCEPT_MAX = 65; // 10 flashcards + 10 sketch + 20 answer levels + 25 mastered
+function ranksForExam(exam){
+  const m = metaFor(exam);
+  const max = Math.max(1, (m && m.maxXP > 0) ? m.maxXP : plannedFor(exam) * XP_PER_CONCEPT_MAX);
+  return RANK_TITLES.map(r => ({ min: Math.round(r.pct * max), emoji: r.emoji, title: r.title }));
+}
+function rankFor(xp, exam){
+  const RANKS = ranksForExam(exam || {totalConcepts:0});
+  let current = RANKS[0], next = RANKS[1] || null;
+  for(let i=0;i<RANKS.length;i++){ if(xp >= RANKS[i].min){ current = RANKS[i]; next = RANKS[i+1] || null; } }
+  return Object.assign({}, current, {next});
+}
+
+function daysUntil(iso){
+  if(!iso) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const target = new Date(iso + "T00:00:00");
+  return Math.round((target - today) / 86400000);
+}
+function hasSailed(exam){
+  // "Crossing complete" once the exam's own dates are behind us —
+  // this is what automatically moves an exam into the Mission Log.
+  if(!exam.examEnd) return false;
+  const today = new Date(); today.setHours(0,0,0,0);
+  return today > new Date(exam.examEnd + "T00:00:00");
+}
+
+function voyageBarHtml(exam, voyage){
+  if(!exam.file || voyage.total === 0){
+    return '';
+  }
+  if(voyage.prepComplete){
+    return `<div class="complete-stamp">🛬 Landing ready — every concept mastered</div>`;
+  }
+  const pendingNote = voyage.pending > 0 ? ` · English still to come` : '';
+  return `
+    <div class="voyage">
+      <div class="voyage-track">
+        <div class="voyage-fill" style="width:${Math.max(voyage.pct,3)}%;"></div>
+        <span class="ship" style="left:${voyage.pct}%;">🛸</span>
+        <span class="harbor">🪐</span>
+      </div>
+      <div class="voyage-label">${voyage.mastered} / ${voyage.total} concepts mastered · ${voyage.pct}% to landing${pendingNote}</div>
+    </div>`;
+}
+
+/* =========================================================
+   TROPHY HALL — meta-achievements per exam (ocean-liner
+   themed), generated automatically from EXAMS. Two per exam
+   that has content: fully prepared before departure, and
+   having sailed through the exam dates themselves. Archived
+   exams keep their trophies — nothing is lost when an exam
+   moves to the Mission Log.
+   ========================================================= */
+function buildTrophies(){
+  const withContent = EXAMS.filter(e => e.file);
+  const trophies = [];
+  withContent.forEach(e=>{
+    const v = voyageFor(e);
+    trophies.push({
+      emoji:"🚀", name:`${e.title}: Launch Ready`,
+      desc:`Every concept mastered before the exam.`,
+      earned: v.prepComplete
     });
-  }
-
-  // Math XP = level-app XP + Daily Special bonus XP (the Daily Special keeps its own save key)
-  function showMathXP() {
-    try {
-      const raw = localStorage.getItem('math-complete-state');
-      const main = raw ? JSON.parse(raw) : null;
-      const dRaw = localStorage.getItem('mathDailySpecialState_v1');
-      const bonus = dRaw ? (JSON.parse(dRaw).bonusXP || 0) : 0;
-      if (!main && !bonus) return;
-      const el = document.getElementById('mathProgress');
-      el.textContent = ((main && main.xp) || 0) + bonus + ' XP so far';
-      el.classList.add('show');
-    } catch (e) { /* ignore */ }
-  }
-  function showDailyStatus() {
-    try {
-      const dRaw = localStorage.getItem('mathDailySpecialState_v1');
-      const el = document.getElementById('dailyStatus');
-      if (!el) return;
-      const pad = n => String(n).padStart(2, '0');
-      const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-      const today = ymd(new Date());
-      const y = new Date(); y.setDate(y.getDate() - 1);
-      const ds = dRaw ? JSON.parse(dRaw) : null;
-      const done = ds && ds.daily && ds.daily.date === today && ds.daily.done;
-      const streak = ds && ds.streak && (ds.streak.last === today || ds.streak.last === ymd(y)) ? ds.streak.count : 0;
-      el.textContent = (done ? '✅ done today' : '👉 not done yet') + (streak ? ' · 🔥' + streak : '');
-    } catch (e) { /* ignore */ }
-  }
-
-  // Best-effort progress preview. If the browser keeps these files on
-  // separate storage origins, this silently does nothing — the links
-  // above still work regardless.
-  function tryShowProgress(key, elId, xpKey) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return;
-      const state = JSON.parse(raw);
-      const xp = state && typeof state[xpKey] === 'number' ? state[xpKey] : null;
-      if (xp === null) return;
-      const el = document.getElementById(elId);
-      el.textContent = xp + ' XP so far';
-      el.classList.add('show');
-    } catch (e) { /* ignore */ }
-  }
-
-  // ══════════════════════ REGISTRY: edit THIS to add a term or an app ══════════════════════
-  // Subject → Year → Term → apps. One chip per app. File naming: <subject>-<app>-y<year>-t<term>.html
-  //   href      : file name (same folder)
-  //   storeKey  : the localStorage key that app saves to (used for the XP preview)
-  //   field     : which field of that save holds XP (default 'xp')
-  //   (a term with more than 3 apps wraps to 2 columns automatically)
-  //   status    : 'soon' shows a dashed "coming soon" door instead of a link
-  // To add Thai Year 8 Term 2: copy the term-1 files to ...-y8-t2.html, put NEW storage keys in them,
-  // then replace the "Term 2 soon" entry below with real apps and add the new keys to BACKUP_KEYS.
-  const SUBJECTS = [
-    { id: 'thai', cls: 'thai', icon: '🍳', title: 'Thai Kitchen',
-      desc: 'Reading, writing and literature — cooked up term by term.',
-      years: [
-        { label: 'Year 8', terms: [
-          { label: 'Term 1', apps: [
-            { label: 'Reading',      sub: 'Survival',        href: 'thai-reading-y8-t1.html',    storeKey: 'thai-reading-state' },
-            { label: 'Read & Write', sub: 'Survival',        href: 'thai-readwrite-y8-t1.html',  storeKey: 'thai-rw-state' },
-            { label: 'Writing Types', sub: '10 genres',      href: 'thai-writing-types-y8-t1.html' },   // shares the Read & Write save, so no counter
-            { label: 'Literature',   sub: '4 classic texts', href: 'thai-literature-y8-t1.html', storeKey: 'thaiKitchenState_v1' }
-          ] },
-          { label: 'Term 2', status: 'soon', apps: [] }
-        ] },
-        { label: 'Any term', terms: [
-          { label: 'Practice anytime', apps: [
-            { label: 'Answer Kitchen', sub: 'Opinions + term packs', href: 'thai-writing-lab.html', storeKey: 'thai-writing-lab-state' }
-          ] }
-        ] }
-      ] },
-    { id: 'chinese', cls: 'chi', icon: '🥟', title: 'Chinese Kitchen',
-      desc: 'Ingredient cards and recipes for every Chinese exam — one app, sorted by year and term.',
-      activeKey: 'chineseKitchenActiveExam',
-      years: [
-        { label: 'Year 8', terms: [
-          { label: 'Term 1', apps: [
-            { label: 'Chinese Kitchen', sub: 'Midterm + Final', href: 'chinese-kitchen.html', storeKey: 'chinese-kitchen-state', kind: 'chinese' }
-          ] },
-          { label: 'Term 2', status: 'soon', apps: [] }
-        ] }
-      ] }
-  ];
-
-  // Every localStorage key that must travel in the Backup code.  bundleName stays the same forever
-  // (old codes keep working). New app = add ONE line here.
-  const BACKUP_KEYS = {
-    math: 'math-complete-state',
-    thai: 'thai-reading-state',
-    rw: 'thai-rw-state',
-    lit: 'thaiKitchenState_v1',
-    litSketches: 'thaiKitchenSketchbook_v1',
-    writingLab: 'thai-writing-lab-state',
-    chinese: 'chinese-kitchen-state',
-    examLab: 'mathExamLabState_v1',
-    daily: 'mathDailySpecialState_v1',
-    menuBook: 'kn-menubook-state'
+    trophies.push({
+      emoji:"🛬", name:`${e.title}: Exam Landed`,
+      desc:`Studied in the lab, then landed the exam.`,
+      earned: hasSailed(e) && v.mastered > 0
+    });
+  });
+  const grand = {
+    emoji:"🏆", name:"Galaxy Commander",
+    desc:"Every mission in the log, completed and landed.",
+    earned: withContent.length > 0 && trophies.every(t=>t.earned),
+    grand:true
   };
-  // Keys saved ONE PER EXAM (Math Exam Lab saves mathExamLab_<examId>_v1). Everything starting with the
-  // prefix travels in the backup, so a new exam needs no edit here.
-  const BACKUP_PREFIXES = { examLabSets: 'mathExamLab_', dishes: 'kn-dishes-' };   // dishes = Menu Book lists that Chinese Kitchen and Exam Lab publish
+  return {trophies, grand};
+}
 
-  function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function examTileHtml(e, opts){
+  opts = opts || {};
+  const isLocked = !e.file;
+  const archived = opts.archived;
+  const chip = archived ? 'ready' : (e.status === 'active' ? 'ready' : 'notstarted');
+  const statusLabel = archived ? 'Completed' : (e.status === 'active' ? 'In progress' : 'Not started');
+  const tag = isLocked ? 'div' : 'a';
+  const href = isLocked ? '' : `href="${e.file}"`;
+  const v = voyageFor(e);
+  return `<${tag} class="exam-tile ${isLocked?'locked':''} ${archived?'archived':''}" ${href}>
+    <div class="row">
+      <div>
+        <div class="name">${e.title}</div>
+        <div class="meta">${e.dates}</div>
+      </div>
+      <div class="status"><span class="chip ${chip}"></span>${isLocked ? 'Coming later' : statusLabel}</div>
+    </div>
+    ${voyageBarHtml(e, v)}
+  </${tag}>`;
+}
 
-  function renderSubjects() {
-    SUBJECTS.forEach(sub => {
-      const host = document.getElementById('host-' + sub.id);
-      if (!host) return;
-      const rows = sub.years.map(y => y.terms.map(t => {
-        const label = `${y.label} · ${t.label}`;
-        if (t.status === 'soon' || !t.apps.length) {
-          return `<div class="station-season-label">${escHtml(label)} 🔒</div>
-            <div class="station-parts"><div class="station-part-chip locked"><div class="station-part-label">Coming soon</div><div class="station-part-sub">new menu on the way</div></div></div>`;
-        }
-        const chips = t.apps.map(app => `
-          <a class="station-part-chip new" href="${escHtml(app.href)}">
-            <div class="station-part-label">${escHtml(app.label)}</div>
-            <div class="station-part-sub">${escHtml(app.sub || '')}</div>
-            <span class="station-part-count" data-store="${escHtml(app.storeKey || '')}" data-field="${escHtml(app.field || 'xp')}" data-kind="${escHtml(app.kind || 'xp')}"></span>
-          </a>`).join('');
-        return `<div class="station-season-label">${escHtml(label)}</div><div class="station-parts${t.apps.length > 3 ? ' wrap' : ''}">${chips}</div>`;
-      }).join('')).join('');
-      host.innerHTML = `
-      <div class="station ${sub.cls}">
-        <div class="station-inner">
-          <div class="station-icon">${sub.icon}</div>
-          <div class="station-text">
-            <div class="station-title">${escHtml(sub.title)}</div>
-            <div class="station-desc">${escHtml(sub.desc)}</div>
-            ${sub.activeKey ? `<div class="station-active-exam" id="active-${sub.id}" data-key="${escHtml(sub.activeKey)}"></div>` : ''}
-          </div>
+function heroSvg(){
+  const cx=450, top=56, bot=128, hw0=92, hw1=46, N=12, HI=9, h=(bot-top)/N;
+  const hw = y => hw1 + (hw0-hw1)*(bot-y)/(bot-top);
+  let stars = "";
+  for(let i=0;i<26;i++){ const x=(i*97+23)%330, y=(i*53+11)%110; stars += `<circle cx="${x}" cy="${y}" r="${i%4===0?1.8:1.1}" fill="#fff" opacity="${i%3===0?0.95:0.55}"/>`; }
+  let floors = "", glowY = 0;
+  for(let k=1;k<=N;k++){
+    const yb = bot-(k-1)*h, ya = bot-k*h, ym = (ya+yb)/2, hi = (k===HI);
+    const pts = `${cx-hw(ya)},${ya} ${cx+hw(ya)},${ya} ${cx+hw(yb)},${yb} ${cx-hw(yb)},${yb}`;
+    floors += `<polygon points="${pts}" fill="${hi ? "#FF7DB4" : (k%2 ? "#27489A" : "#1F3C86")}"/><line x1="${cx-hw(ym)+7}" y1="${ym}" x2="${cx+hw(ym)-7}" y2="${ym}" stroke="${hi ? "#fff" : "#CFE0FF"}" stroke-width="3" stroke-dasharray="7 5" opacity="${hi ? 1 : 0.8}"/>`;
+    if(hi) glowY = ym;
+  }
+  const hx = cx + hw(glowY) + 2;
+  const svg = `<svg viewBox="0 0 640 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The school's UFO-shaped tower with the 9th floor lit up">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081433"/><stop offset="1" stop-color="#1B2C6E"/></linearGradient></defs>
+<rect width="640" height="150" fill="url(#hg)"/>${stars}
+<rect x="${cx+18}" y="98" width="${640-cx-18}" height="38" fill="#2A4A92"/><line x1="${cx+30}" y1="108" x2="640" y2="108" stroke="#9DB8E8" stroke-width="3" stroke-dasharray="6 5"/><line x1="${cx+30}" y1="121" x2="640" y2="121" stroke="#9DB8E8" stroke-width="3" stroke-dasharray="6 5"/>
+<g fill="#3FA66B"><circle cx="${cx+70}" cy="96" r="6"/><circle cx="${cx+92}" cy="95" r="7"/><circle cx="${cx+118}" cy="96" r="6"/><circle cx="${cx+142}" cy="95" r="7"/></g>
+<rect x="${cx-130}" y="112" width="70" height="24" fill="#2A4A92"/>
+<ellipse cx="${cx}" cy="${top}" rx="${hw0}" ry="6" fill="#5E7FD0"/>${floors}
+<path d="M${cx-48} ${top-2} A48 25 0 0 1 ${cx+48} ${top-2} Z" fill="#D79BE0"/><ellipse cx="${cx-14}" cy="${top-17}" rx="14" ry="5" fill="#fff" opacity="0.35"/>
+<rect y="134" width="640" height="16" fill="#060E24"/><line x1="0" y1="143" x2="640" y2="143" stroke="#FF7DB4" stroke-width="2" stroke-dasharray="14 10" opacity="0.7"/>
+<line x1="${hx}" y1="${glowY}" x2="${hx+14}" y2="${glowY}" stroke="#FF7DB4" stroke-width="2"/><rect x="${hx+14}" y="${glowY-13}" width="82" height="26" rx="13" fill="#FF7DB4"/><text x="${hx+55}" y="${glowY+5}" text-anchor="middle" fill="#0B1F4B" font-size="13" font-weight="700" font-family="'Space Grotesk',sans-serif">9th floor</text>
+<text x="22" y="64" fill="#fff" font-size="30" font-weight="700" font-family="'Space Grotesk',sans-serif">YBIP Exam Lab</text>
+<text x="22" y="92" fill="#FF9CC6" font-size="15" font-weight="700" font-family="'Space Grotesk',sans-serif">Floor 9 \u00B7 Mission Control</text></svg>`;
+  return svg;
+}
+
+
+/* =========================================================
+   DAILY SPECIAL ROUTING (one rule, in one place)
+   - If the next upcoming exam has content (file set and
+     totalConcepts > 0), the Daily Special comes from that exam.
+   - Otherwise it comes from Formula Lab (formulas, units,
+     calculations). Add the exam's file + totalConcepts to the
+     EXAMS list and the hub switches back by itself.
+   The choice is also saved for the exam modules to read.
+   ========================================================= */
+function dailyTarget(){
+  const upcoming = EXAMS.filter(e => !hasSailed(e)).sort((a,b) => (a.examStart||'').localeCompare(b.examStart||''));
+  const ready = upcoming.find(e => e.file && (e.totalConcepts||0) > 0);
+  let t;
+  if(ready){
+    t = { kind:'exam', exam:ready.id, label:`Daily Special: ${ready.title}`, file:`${ready.file}#special`,
+          note:`Questions from your ${ready.title} subjects.` };
+  } else {
+    const nxt = upcoming[0];
+    t = { kind:'formula', exam:nxt ? nxt.id : null, label:'Daily Special: Formula Lab', file:'ybip-formula-lab.html#daily',
+          note: nxt ? `No study content yet for ${nxt.title} (${nxt.dates}). Until then: unit conversions and formulas. It switches back by itself when the exam content arrives.`
+                    : 'Unit conversions and formulas.' };
+  }
+  try{ localStorage.setItem('ybip_daily_target_v1', JSON.stringify({kind:t.kind, exam:t.exam, file:t.file, day:new Date().toISOString().slice(0,10)})); }catch(e){}
+  return t;
+}
+function stampsToday(t){
+  try{
+    if(t.kind !== 'formula') return null;
+    const d = JSON.parse(localStorage.getItem('ybip_formulalab_v1'));
+    const n = new Date(), key = n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    return (d && d.dly && d.dly.d === key) ? d.dly.st.length : 0;
+  }catch(e){ return null; }
+}
+function dailyCardHtml(){
+  const t = dailyTarget(), n = stampsToday(t);
+  const stars = n === null ? '' : `<div class="countdown">${[0,1,2].map(i => i < n ? '⭐' : '☆').join(' ')} <b>${n} of 3</b> stamps today</div>`;
+  return `<div class="active-card">
+      <span class="tag">⭐ Today's Daily Special</span>
+      <h2>${t.label.replace('Daily Special: ','')}</h2>
+      <div class="dates">${t.note}</div>
+      ${stars}
+      <a class="btn" href="${t.file}">Start the Daily Special →</a>
+    </div>`;
+}
+
+
+
+/* =========================================================
+   PRINT PACK: printable helper sheets (PDF), kept in /sheets
+   To add an exam: put its PDFs in sheets/<folder>/ named
+   <Subject>_1-Summary.pdf, _2-Dot-to-dot.pdf, _3-Fill-in.pdf
+   and add one entry here.
+   ========================================================= */
+const PRINT_FORMS = [
+  ['1-Summary',   'Summary',    'Complete notes'],
+  ['2-Dot-to-dot','Dot-to-dot', 'Join the dots, trace the words'],
+  ['3-Fill-in',   'Fill-in',    'Write the missing words']
+];
+const PRINT_PACKS = [
+  { title:'Units and formulas', note:'Works for every exam', folder:'sheets/0-Units-and-Formulas', open:true,
+    items:[['Units and Formulas','Units-and-Formulas']] },
+  { title:'Year 8 Final, Term 1', note:'Concept summaries', folder:'sheets/Final-T1',
+    items:[['Biology','Biology'],['Chemistry','Chemistry'],['Computer / ICT','Computer-ICT'],['English','English'],['Health and PE','Health-and-PE'],['Physics','Physics'],['Social Studies','Social-Studies']] },
+  { title:'Year 8 Midterm 1', note:'Concept summaries', folder:'sheets/Midterm-1',
+    items:[['Biology','Biology'],['Chemistry','Chemistry'],['Computer / ICT','Computer-ICT'],['English','English'],['Health Education','Health-Education'],['Physics','Physics'],['Social Studies','Social-Studies']] }
+];
+let VIEW = 'home';
+function showPrintPack(on){ VIEW = on ? 'print' : 'home'; render(); window.scrollTo(0,0); }
+function printPackHtml(){
+  return `
+    <button class="pp-back" onclick="showPrintPack(false)">← Back</button>
+    <h2 style="margin:4px 0 6px">🖨️ Print pack</h2>
+    <p class="note" style="margin:0 0 8px">Helper sheets as PDFs. Print them once, then use them without the iPad.</p>
+    <div class="pp-forms">
+      ${PRINT_FORMS.map(f => `<div><b>${f[1]}</b>: ${f[2]}</div>`).join('')}
+    </div>
+    ${PRINT_PACKS.map(p => `
+      <details class="pp-pack" ${p.open ? 'open' : ''}>
+        <summary>${p.title} <small style="font-weight:400;color:#5b6678">· ${p.note}</small></summary>
+        ${p.items.map(it => `
+          <div class="pp-row"><b>${it[0]}</b>
+            ${PRINT_FORMS.map(f => `<a href="${p.folder}/${it[1]}_${f[0]}.pdf" target="_blank" rel="noopener">${f[1]}</a>`).join('')}
+          </div>`).join('')}
+      </details>`).join('')}
+    <p class="note">Only use a sheet in an exam if your teacher allows it. At home, practising with it is always fine.</p>`;
+}
+
+/* =========================================================
+   EXAM MAP: Year -> Term -> Midterm / Final. Slots with no registry entry show as "Coming later".
+   ========================================================= */
+let YEAR = null;
+function setYear(y){ YEAR = y; render(); }
+function slotFor(year, term, kind){
+  return EXAMS.find(x => x.year === year && x.term === term && x.kind === kind)
+    || { id:`y${year}-${kind}-t${term}`, year, term, kind, title:examTitle({year, term, kind}), dates:'Dates to be set', file:null, totalConcepts:0, status:'upcoming' };
+}
+function slotTileHtml(e, activeId){
+  const locked = !e.file, done = !locked && hasSailed(e), now = !locked && !done && e.id === activeId;
+  const v = voyageFor(e);
+  const label = locked ? 'Coming later' : done ? 'Completed' : now ? 'Current mission' : 'Open';
+  const chip = locked ? 'notstarted' : 'ready';
+  const prog = (!locked && v.total > 0) ? `<div class="mini"><i style="width:${Math.max(v.pct, 2)}%"></i></div><div class="d">${v.mastered} / ${v.total} concepts</div>` : '';
+  const tag = locked ? 'div' : 'a', href = locked ? '' : `href="${e.file}"`;
+  return `<${tag} class="slot ${locked ? 'locked' : ''} ${done ? 'done' : ''} ${now ? 'now' : ''}" ${href}>
+    <div class="k">${e.kind === 'midterm' ? 'Midterm' : 'Final'}</div>
+    <div class="d">${e.dates || ''}</div>
+    <div class="s"><span class="chip ${chip}"></span>${label}</div>${prog}
+  </${tag}>`;
+}
+function examMapHtml(activeId){
+  const years = EXAM_PLAN.years;
+  return `<div class="year-tabs">${years.map(y => `<button class="year-tab ${y === YEAR ? 'on' : ''}" onclick="setYear(${y})">Year ${y}</button>`).join('')}</div>
+    ${EXAM_PLAN.terms.map(t => `<div class="term-row"><div class="term-label">Term ${t}</div>
+      <div class="slot-grid">${EXAM_PLAN.kinds.map(k => slotTileHtml(slotFor(YEAR, t, k), activeId)).join('')}</div></div>`).join('')}`;
+}
+
+/* =========================================================
+   STORAGE: all exams share one origin, and an iPad gives it about 5 MB.
+   Sketch pictures are the big part. For a finished exam: save the sketches to a
+   file (kept in Files), then free the space. Progress, badges and answers stay.
+   Restore puts the pictures back from the file.
+   ========================================================= */
+const STORAGE_BUDGET = 5 * 1024 * 1024;           // bytes; an estimate of Safari's per-origin limit
+let STORAGE_OPEN = false, STORAGE_MSG = '', SAVED_THIS_SESSION = {};
+function lsBytes(prefix){
+  let n = 0;
+  try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(!prefix || k.indexOf(prefix) === 0) n += (k.length + (localStorage.getItem(k) || '').length) * 2; } }catch(e){}
+  return n;
+}
+function fmtMB(b){ return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function galleryKeyFor(e){ return keyBase(e) + '_sketch_gallery_v1'; }
+function galleryOf(e){ try{ return JSON.parse(localStorage.getItem(galleryKeyFor(e))) || []; }catch(x){ return []; } }
+function storageReport(){
+  const total = lsBytes('');
+  const areas = [];
+  EXAMS.filter(e => e.file).forEach(e => {
+    const bytes = lsBytes(keyBase(e) + '_'), g = galleryOf(e), gBytes = lsBytes(galleryKeyFor(e));
+    if(bytes > 0) areas.push({ exam:e, label:e.title, bytes, drawings:g.length, galleryBytes:gBytes });
+  });
+  return { total, pct: Math.min(100, Math.round(total / STORAGE_BUDGET * 100)), areas };
+}
+function buildArchive(e){
+  const g = galleryOf(e);
+  return { type:'ybip-sketch-archive', version:1, examId:e.id, prefix:keyBase(e), savedOn:new Date().toISOString().slice(0, 10), count:g.length, gallery:g };
+}
+function restoreArchive(obj){
+  if(!obj || obj.type !== 'ybip-sketch-archive' || !Array.isArray(obj.gallery)) return { ok:false, msg:'That file is not a sketch archive from this app.' };
+  const e = EXAMS.find(x => keyBase(x) === obj.prefix);
+  if(!e) return { ok:false, msg:'This archive belongs to an exam that is not in the list.' };
+  const have = galleryOf(e), ids = {};
+  have.forEach(g => { ids[g.conceptId] = 1; });
+  const add = obj.gallery.filter(g => g && g.conceptId && !ids[g.conceptId]);
+  const merged = have.concat(add).sort((a, b) => (a.savedAt || 0) - (b.savedAt || 0));
+  try{ localStorage.setItem(galleryKeyFor(e), JSON.stringify(merged)); }catch(x){ return { ok:false, msg:'There is not enough space to restore these sketches. Free some space first.' }; }
+  return { ok:true, msg:`Restored ${add.length} drawing${add.length === 1 ? '' : 's'} for ${e.title}.` };
+}
+function downloadText(name, text){
+  const blob = new Blob([text], { type:'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function saveSketches(id){
+  const e = EXAMS.find(x => x.id === id); if(!e) return;
+  const arc = buildArchive(e);
+  if(!arc.count){ STORAGE_MSG = 'There are no saved sketches to keep for this exam.'; return render(); }
+  downloadText(`ybip-sketches-${e.id}-${arc.savedOn}.json`, JSON.stringify(arc));
+  SAVED_THIS_SESSION[id] = arc.count;
+  STORAGE_MSG = `Saved ${arc.count} drawings to a file. Look for it in Files, then you can free the space.`;
+  STORAGE_OPEN = true; render();
+}
+function freeSketches(id){
+  const e = EXAMS.find(x => x.id === id); if(!e) return;
+  if(!confirm(`Remove the sketch pictures for ${e.title} from this iPad? Your progress, badges and answers stay. You can put the pictures back with Restore, using the file you saved.`)) return;
+  try{ localStorage.setItem(galleryKeyFor(e), '[]'); }catch(x){}
+  delete SAVED_THIS_SESSION[id];
+  STORAGE_MSG = 'Space freed. The sketch pictures are in your saved file.';
+  STORAGE_OPEN = true; render();
+}
+function restoreFromFile(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { let out; try{ out = restoreArchive(JSON.parse(r.result)); }catch(x){ out = { ok:false, msg:'That file could not be read.' }; } STORAGE_MSG = out.msg; STORAGE_OPEN = true; render(); };
+  r.readAsText(f);
+}
+function storageHtml(){
+  const rep = storageReport();
+  const cls = rep.pct >= 90 ? 'full' : rep.pct >= 70 ? 'warn' : '';
+  const advice = rep.pct >= 90 ? 'Almost full. Save and free the sketches of a finished exam now.' : rep.pct >= 70 ? 'Getting full. Think about saving the sketches of a finished exam.' : 'Plenty of room.';
+  return `<details class="storage" ${STORAGE_OPEN ? 'open' : ''} ontoggle="STORAGE_OPEN=this.open">
+    <summary>💾 Storage · ${rep.pct}% used</summary>
+    <div class="st-bar ${cls}"><i style="width:${Math.max(rep.pct, 2)}%"></i></div>
+    <div class="note" style="margin:0 0 6px">About ${fmtMB(rep.total)} of ${fmtMB(STORAGE_BUDGET)} (an estimate). ${advice}</div>
+    ${STORAGE_MSG ? `<div class="st-msg">${STORAGE_MSG}</div>` : ''}
+    ${rep.areas.map(a => {
+      const done = hasSailed(a.exam), saved = SAVED_THIS_SESSION[a.exam.id];
+      return `<div class="st-row"><b>${a.label}</b><small>${fmtMB(a.bytes)} · ${a.drawings} drawing${a.drawings === 1 ? '' : 's'} (${fmtMB(a.galleryBytes)})${done ? ' · finished exam' : ''}</small>
+        ${a.drawings ? `<div class="st-btns"><button class="st-btn go" onclick="saveSketches('${a.exam.id}')">1 · Save sketches to a file</button>
+          ${saved ? `<button class="st-btn" onclick="freeSketches('${a.exam.id}')">2 · Free the space</button>` : ''}</div>` : ''}</div>`;
+    }).join('')}
+    <div class="st-row"><b>Restore sketches</b><small>Choose a sketch file you saved before.</small>
+      <div class="st-btns"><input type="file" accept=".json,application/json" onchange="restoreFromFile(this)"></div></div>
+  </details>`;
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(VIEW === 'print'){ app.innerHTML = printPackHtml(); return; }
+  const notArchived = EXAMS.filter(e => !hasSailed(e));
+  const archived = EXAMS.filter(e => hasSailed(e));
+  const active = notArchived.find(e => e.status === "active") || notArchived[0] || EXAMS[0];
+  const others = notArchived.filter(e => e.id !== active.id);
+  const d = daysUntil(active.examStart);
+  const xp = xpFor(active);
+  const rank = rankFor(xp, active);
+  const activeVoyage = voyageFor(active);
+
+  let countdownHtml = "";
+  if(d !== null){
+    countdownHtml = d > 0
+      ? `<div class="countdown"><b>${d} day${d===1?'':'s'}</b> to launch</div>`
+      : d === 0
+        ? `<div class="countdown"><b>Exam day is here</b></div>`
+        : `<div class="countdown">Exam window has passed — this module stays open for review.</div>`;
+  }
+
+  const {trophies, grand} = buildTrophies();
+  if(YEAR === null) YEAR = active.year || EXAM_PLAN.years[0];
+  const landed = EXAMS.filter(e => e.file && hasSailed(e) && voyageFor(e).mastered > 0).length;
+
+  app.innerHTML = `
+    <div class="hero">${heroSvg()}</div>
+
+    ${dailyCardHtml()}
+
+    <button class="pp-btn" onclick="showPrintPack(true)"><span style="font-size:26px">🖨️</span><span>Print pack<small>Summary, dot-to-dot and fill-in sheets</small></span></button>
+
+    <div class="active-card">
+      <span class="tag">🛸 Current mission</span>
+      <h2>${active.title}</h2>
+      <div class="dates">${active.dates}</div>
+      ${xp > 0 ? `<div class="countdown">${rank.emoji} <b>${rank.title}</b> · ${xp} XP${rank.next ? ` · ${Math.max(0, rank.next.min - xp)} to ${rank.next.title}` : ' · Top rank!'}</div>` : ''}
+      ${countdownHtml}
+      ${voyageBarHtml(active, activeVoyage)}
+      ${active.file
+        ? `<a class="btn" href="${active.file}">Enter the Lab →</a>`
+        : `<div class="note">Mission briefing coming soon: the new concepts are added before this exam.</div>`}
+    </div>
+
+    <h3 class="section">🗺️ Exam map</h3>
+    ${examMapHtml(active.id)}
+
+    <h3 class="section">🧰 Practice Tools</h3>
+    ${TOOLS.map(toolTileHtml).join('')}
+
+    <h3 class="section">🏆 Trophy Hall</h3>
+    <div class="trophy-hall">
+      <h3>Floor 9 Trophy Case</h3>
+      <div class="sub">Earned by finishing a mission and landing the exam. Exams landed so far: <b>${landed}</b></div>
+      <div class="trophy-grid">
+        ${trophies.map(t => `
+          <div class="trophy-tile ${t.earned?'earned':'locked'}">
+            <span class="emoji">${t.emoji}</span>
+            <div class="name">${t.name}</div>
+            <div class="desc">${t.desc}</div>
+          </div>`).join('')}
+        <div class="trophy-tile grand ${grand.earned?'earned':'locked'}">
+          <span class="emoji">${grand.emoji}</span>
+          <div class="name">${grand.name}</div>
+          <div class="desc">${grand.desc}</div>
         </div>
-        ${rows}
-      </div>`;
-    });
-  }
+      </div>
+    </div>
 
-  // Fill every chip's small counter from that app's own save (silently skipped if nothing saved yet).
-  function fillSubjectProgress() {
-    document.querySelectorAll('#view-thai .station-part-count, #view-chinese .station-part-count').forEach(el => {
-      try {
-        const raw = localStorage.getItem(el.dataset.store);
-        if (!raw) return;
-        const st = JSON.parse(raw);
-        if (el.dataset.kind === 'chinese') {
-          let done = 0, total = 0;
-          Object.keys(st || {}).forEach(id => { total += 2; if (st[id].vocabDone) done++; if (st[id].dialogueDone) done++; });
-          if (total) el.textContent = `${done}/${total} cooked`;
-        } else if (st && typeof st[el.dataset.field] === 'number') {
-          el.textContent = st[el.dataset.field] + ' XP';
-        }
-      } catch (e) { /* ignore */ }
-    });
-    document.querySelectorAll('#view-thai .station-active-exam, #view-chinese .station-active-exam').forEach(el => {
-      try {
-        const info = JSON.parse(localStorage.getItem(el.dataset.key) || 'null');
-        if (info && info.label) { el.textContent = `📌 Studying for: ${info.label}`; el.classList.add('show'); }
-      } catch (e) { /* ignore */ }
-    });
-  }
-  renderSubjects();
-  showMathXP();
-  showDailyStatus();
-  tryShowProgress('mathExamLabState_v1', 'examProgress', 'xp');
+    <h3 class="section">💾 Storage</h3>
+    ${storageHtml()}
 
-  fillSubjectProgress();
-
-  // Shows which exam period each exam-tagged app is currently prepping for,
-  // so the son doesn't have to open an app just to check. Each app publishes
-  // its own {id,label} under its own key whenever it loads; if an app hasn't
-  // been opened yet on this device (or is an older version without this
-  // feature), this silently does nothing — the station link still works.
-  function tryShowActiveExam(key, elId) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return;
-      const info = JSON.parse(raw);
-      if (!info || !info.label) return;
-      const el = document.getElementById(elId);
-      el.textContent = `📌 Studying for: ${info.label}`;
-      el.classList.add('show');
-    } catch (e) { /* ignore */ }
-  }
-  tryShowActiveExam('mathExamLabActiveExam', 'examActiveTag');
-
-  // Per-part completion counts for the Math quick-jump chips (1-9 / 10-19 / 20-28 / Y9 A 101-110)
-  function showPartCounts() {
-    try {
-      const raw = localStorage.getItem('math-complete-state');
-      if (!raw) return;
-      const state = JSON.parse(raw);
-      const progress = (state && state.levelProgress) || {};
-      const ranges = [
-        { id: 'mathPart1Count', min: 1, max: 9 },
-        { id: 'mathPart2Count', min: 10, max: 19 },
-        { id: 'mathPart3Count', min: 20, max: 28 },
-        { id: 'mathPartACount', min: 101, max: 110 },
-        { id: 'mathPartBCount', min: 111, max: 120 },
-        { id: 'mathPartCCount', min: 121, max: 130 },
-        { id: 'mathPartY10ACount', min: 201, max: 210 },
-        { id: 'mathPartY10BCount', min: 211, max: 220 },
-        { id: 'mathPartY10CCount', min: 221, max: 230 }
-      ];
-      const y10open = (progress[130] || 0) >= 10, chip = document.getElementById('y10ChipA');
-      if (chip && y10open) { chip.classList.remove('locked'); chip.classList.add('new'); chip.href = chip.dataset.href; const hint = document.getElementById('y10Hint'); if (hint) hint.style.display = 'none'; }
-      const y10bOpen = y10open && (progress[210] || 0) >= 10, chipB = document.getElementById('y10ChipB');
-      if (chipB && y10bOpen) { chipB.classList.remove('locked'); chipB.classList.add('new'); chipB.href = chipB.dataset.href; }
-      const y10cOpen = y10bOpen && (progress[220] || 0) >= 10, chipC = document.getElementById('y10ChipC');
-      if (chipC && y10cOpen) { chipC.classList.remove('locked'); chipC.classList.add('new'); chipC.href = chipC.dataset.href; }
-      const hintC = document.getElementById('y10HintC'); if (hintC) hintC.style.display = (y10bOpen && !y10cOpen) ? '' : 'none';
-      const hintB = document.getElementById('y10HintB'); if (hintB) hintB.style.display = (y10open && !y10bOpen) ? '' : 'none';
-      ranges.forEach(r => {
-        let done = 0;
-        for (let i = r.min; i <= r.max; i++) if ((progress[i] || 0) >= 10) done++;
-        const el = document.getElementById(r.id);
-        if (el && !(r.id === 'mathPartY10ACount' && !y10open) && !(r.id === 'mathPartY10BCount' && !y10bOpen) && !(r.id === 'mathPartY10CCount' && !y10cOpen)) el.textContent = `${done}/${r.max - r.min + 1}`;
-      });
-    } catch (e) { /* ignore */ }
-  }
-  showPartCounts();
-
-  // ══════════════════════ COMBINED BACKUP / RESTORE ══════════════════════
-  function openBackupModal() { document.getElementById('backup-overlay').classList.add('show'); }
-  function closeBackupModal() { document.getElementById('backup-overlay').classList.remove('show'); }
-
-  function generateBackupCode() {
-    const box = document.getElementById('backup-export-box');
-    const status = document.getElementById('backup-export-status');
-    try {
-      const bundle = {};
-      Object.keys(BACKUP_KEYS).forEach(name => { bundle[name] = JSON.parse(localStorage.getItem(BACKUP_KEYS[name]) || 'null'); });
-      Object.keys(BACKUP_PREFIXES).forEach(name => {
-        const group = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k.indexOf(BACKUP_PREFIXES[name]) === 0) group[k] = JSON.parse(localStorage.getItem(k) || 'null');
-        }
-        bundle[name] = group;
-      });
-      box.value = btoa(encodeURIComponent(JSON.stringify(bundle)));
-      status.className = 'modal-error ok';
-      status.textContent = '✓ Code ready — tap Copy Code';
-    } catch (e) {
-      status.className = 'modal-error err';
-      status.textContent = 'Could not generate a code. Try again.';
-    }
-  }
-
-  function copyBackupCode() {
-    const box = document.getElementById('backup-export-box');
-    const status = document.getElementById('backup-export-status');
-    if (!box.value) generateBackupCode();
-    box.select();
-    box.setSelectionRange(0, 999999);
-    try {
-      document.execCommand('copy');
-      status.className = 'modal-error ok';
-      status.textContent = '✓ Copied! Paste it somewhere safe.';
-    } catch (e) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(box.value).then(() => {
-          status.className = 'modal-error ok';
-          status.textContent = '✓ Copied! Paste it somewhere safe.';
-        });
-      } else {
-        status.className = 'modal-error err';
-        status.textContent = 'Select the text above and copy it manually.';
-      }
-    }
-  }
-
-  function restoreBackupCode() {
-    const box = document.getElementById('backup-import-box');
-    const status = document.getElementById('backup-import-status');
-    const code = box.value.trim();
-    if (!code) { status.className = 'modal-error err'; status.textContent = 'Paste a code first.'; return; }
-    try {
-      const bundle = JSON.parse(decodeURIComponent(atob(code)));
-      if (typeof bundle !== 'object' || bundle === null) throw new Error('bad code');
-      Object.keys(BACKUP_KEYS).forEach(name => { if (bundle[name]) localStorage.setItem(BACKUP_KEYS[name], JSON.stringify(bundle[name])); });
-      Object.keys(BACKUP_PREFIXES).forEach(name => {
-        const group = bundle[name];
-        if (group && typeof group === 'object') Object.keys(group).forEach(k => { if (k.indexOf(BACKUP_PREFIXES[name]) === 0 && group[k]) localStorage.setItem(k, JSON.stringify(group[k])); });
-      });
-      status.className = 'modal-error ok';
-      status.textContent = '✓ Progress restored! Reopen an app to see it.';
-      showMathXP();
-      showDailyStatus();
-      tryShowProgress('mathExamLabState_v1', 'examProgress', 'xp');
-      fillSubjectProgress();
-    } catch (e) {
-      status.className = 'modal-error err';
-      status.textContent = 'That code looks invalid — check it was copied in full.';
-    }
-  }
-</script>
-
-<script src="kn-dishes.js"></script>
-<script>
-  // Home screen: rank card, Today's Special, tile progress, and the 3 station views.
-  // Everything here is wrapped so a failure can never block the hub.
-  (function () {
-    const $ = id => document.getElementById(id);
-    let D = null;
-    try {
-      D = KN_DISHES.compute();
-      const r = D.rank;
-      $('mbEmoji').textContent = r.e;
-      $('mbRank').textContent = r.name;
-      $('mbSub').textContent = D.served + ' dishes served' + (r.next ? ' · ' + r.toNext + ' to ' + r.next.n : ' · top rank!');
-      $('mbBar').style.width = r.pct + '%';
-
-      // Today's Special: the plate he has started (or the first open one)
-      const nu = KN_DISHES.nextUp(D), main = $('todayMain');
-      if (nu) {
-        main.href = nu.href;
-        main.innerHTML = '▶ Keep cooking: ' + nu.e + ' ' + escHtml(nu.t) + '<small>' + escHtml(nu.__page.title) + (nu.pct ? ' · ' + nu.pct + '% done' : ' · new dish!') + '</small>';
-      } else {
-        main.href = 'menu-book.html';
-        main.innerHTML = '🎉 Every plate is finished!<small>Open your Menu Book to see them all</small>';
-      }
-
-      // Tile progress bars (served / total dishes of the apps behind each tile)
-      document.querySelectorAll('.tile[data-pages]').forEach(t => {
-        const ids = t.dataset.pages.split(',');
-        const ps = D.pages.filter(p => ids.indexOf(p.id) > -1);
-        const served = ps.reduce((s, p) => s + p.served, 0), total = ps.reduce((s, p) => s + p.total, 0);
-        const line = t.querySelector('.tile-dishes'), bar = t.querySelector('.tile-bar > i');
-        if (total) { line.textContent = served + ' / ' + total + ' dishes'; bar.style.width = Math.round(100 * served / total) + '%'; }
-        else { line.textContent = 'Open it once to start'; }
-      });
-
-      // Math seasons: only the season he is working on is open
-      const seasons = document.querySelectorAll('#view-math details.season');
-      const secs = D.pages[0].sections;
-      let openIdx = secs.findIndex(s => s.courses.some(c => !c.locked && c.d < c.n));
-      if (openIdx < 0) openIdx = 0;
-      seasons.forEach((el, i) => { if (i === openIdx) el.open = true; });
-    } catch (e) { /* keep the default text */ }
-
-    // Views: #math, #thai, #chinese. Anything else = home. The browser Back button works.
-    function route() {
-      const name = (location.hash || '').replace('#', '');
-      const id = ['math', 'thai', 'chinese'].indexOf(name) > -1 ? 'view-' + name : 'view-home';
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id));
-      window.scrollTo(0, 0);
-    }
-    window.addEventListener('hashchange', route);
-    route();
-  })();
+    <p class="note">Each exam keeps its own saved progress, so opening a later exam never touches an earlier one. To add an exam: run <code>tools/new_exam.py</code> and paste the line it prints into <code>exams/registry.js</code>. Once an exam's dates pass it shows as Completed in the map by itself.</p>
+  `;
+}
+render();
 </script>
 </body>
 </html>
