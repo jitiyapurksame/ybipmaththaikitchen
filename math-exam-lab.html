@@ -1323,13 +1323,36 @@ function publishActiveExamForHub(){
   }catch(e){}
 }
 publishActiveExamForHub();
+setTimeout(()=>{ try{ knPublishDishes(); }catch(err){} },0);
 
 function saveMelState(){
   let ok=true;
   try{ localStorage.setItem(stateKey(currentExamId), JSON.stringify({xp, done:[...doneIds], sketches, pills:melState.pills, stars:melState.stars, glev:melState.glev, daily:melState.daily, streak:melState.streak, exam:melState.exam, examHist:melState.examHist})); }catch(e){ ok=false; }
   try{ updateAggregateState(); }catch(e){}
+  knPublishDishes();
   return ok;
 }
+
+// ── Menu Book: publish this app's "dishes" (one plate per chapter, per exam) for kn-dishes.js ──
+// A chapter plate is one dish; it counts as served when every available question in it is finished.
+function knPublishDishes(){
+  try{
+    const sections=[];
+    EXAMS.slice().sort((a,b)=>(b.active?1:0)-(a.active?1:0)).forEach(ex=>{
+      let s=null; try{ s=JSON.parse(localStorage.getItem(stateKey(ex.id))||'null'); }catch(err){}
+      const done=new Set((s&&s.done)||[]);
+      const chs=CHAPTERS.filter(c=>c.examSet===ex.id), courses=[];
+      chs.forEach((c,i)=>{
+        const js=c.qs.map((q,j)=>j).filter(j=>!isOff(c,j));
+        if(!js.length) return;
+        courses.push({id:ex.id+':'+c.id, t:c.name, e:c.icon, sub:c.title, d:js.filter(j=>done.has(qidOf(c,i,j))).length, n:js.length});
+      });
+      if(courses.length) sections.push({title:ex.label, courses:courses});
+    });
+    localStorage.setItem('kn-dishes-examlab', JSON.stringify({v:1, sections:sections}));
+  }catch(err){}
+}
+
 function chapterComplete(c,i){
   return c.qs.every((q,j)=>doneIds.has(`${c.id}${i}q${j}`));
 }

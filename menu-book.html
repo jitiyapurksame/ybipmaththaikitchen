@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  ╔═══════════════════════════════════════════════════════════════════
+  ║ APP CARD — Menu Book (Kitchen Ninja HQ progress page)
+  ║ id       : menu-book
+  ║ job      : shows progress per module as dishes (plates that fill up), Chef Rank on the cover
+  ║ reads    : every app's save key through kn-dishes.js (never writes to them)
+  ║ saves to : kn-menubook-state  ({seenRank}) — only used to celebrate a new rank once
+  ║ to change: ranks and totals live in kn-dishes.js. Pages are built from KN_DISHES.compute().
+  ╚═══════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Menu Book · Kitchen Ninja HQ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Bangers&display=swap');
+  :root { --bg:#201410; --surface:#32211a; --surface2:#3d2a20; --border:#5a3d26; --text:#fbeee0; --muted:#c2a68a; --gold:#f4b400; --accent:#e8482c; --green:#5fd68a; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body { font-family:'Nunito',sans-serif; background:radial-gradient(ellipse at top,#3a2412 0%,#201410 55%,#150d0a 100%); color:var(--text); min-height:100vh;
+         padding:calc(14px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom)); -webkit-user-select:none; user-select:none; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .back { color:var(--muted); text-decoration:none; font-weight:800; font-size:.9rem; padding:8px 4px; }
+  .top h1 { font-family:'Bangers',cursive; font-size:1.7rem; letter-spacing:2px; color:var(--gold); }
+  .top .sp { width:60px; }
+
+  /* contents bar */
+  .toc { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
+  .toc::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; background:var(--surface); border:1.5px solid var(--border); color:var(--text); border-radius:14px; padding:8px 12px; font-family:inherit; font-weight:800; font-size:.8rem; cursor:pointer; text-align:center; min-width:64px; }
+  .tab .te { font-size:1.35rem; display:block; line-height:1.2; }
+  .tab.on { border-color:var(--gold); background:var(--surface2); box-shadow:0 0 0 2px rgba(244,180,0,.25); }
+
+  .book { background:linear-gradient(160deg,#3a2718,#2a1b13); border:2px solid var(--border); border-radius:22px; padding:18px 16px 22px; box-shadow:0 10px 30px rgba(0,0,0,.45); min-height:55vh; }
+
+  /* cover */
+  .cover { text-align:center; }
+  .cover .kick { font-weight:800; letter-spacing:3px; font-size:.7rem; color:var(--muted); text-transform:uppercase; }
+  .cover h2 { font-family:'Bangers',cursive; font-size:2.2rem; letter-spacing:2px; color:var(--gold); margin:2px 0 14px; }
+  .rankcard { background:var(--surface); border:2px solid var(--gold); border-radius:20px; padding:16px; margin-bottom:14px; }
+  .rank-e { font-size:3.2rem; line-height:1.1; }
+  .rank-n { font-family:'Bangers',cursive; font-size:1.8rem; letter-spacing:1.5px; }
+  .rank-s { color:var(--muted); font-weight:700; font-size:.9rem; margin-top:2px; }
+  .bar { height:14px; border-radius:99px; background:#1a100c; border:1px solid var(--border); overflow:hidden; margin:12px 0 6px; }
+  .bar > i { display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:99px; transition:width .6s ease; }
+  .rank-next { font-weight:800; font-size:.95rem; }
+  .newrank { background:linear-gradient(135deg,rgba(244,180,0,.25),rgba(232,72,44,.2)); border:2px solid var(--gold); border-radius:16px; padding:12px; margin-bottom:12px; font-weight:800; animation:pop .6s ease; }
+  @keyframes pop { 0%{transform:scale(.9);opacity:0} 100%{transform:scale(1);opacity:1} }
+  .go { display:block; width:100%; text-decoration:none; text-align:center; background:var(--accent); color:#fff; border:none; border-radius:16px; padding:15px; font-family:inherit; font-weight:900; font-size:1.05rem; margin-bottom:14px; cursor:pointer; }
+  .go small { display:block; font-weight:700; opacity:.9; font-size:.78rem; margin-top:2px; }
+  .toc-list { text-align:left; }
+  .row { display:flex; align-items:center; gap:12px; background:var(--surface); border:1.5px solid var(--border); border-radius:16px; padding:12px; margin-bottom:9px; cursor:pointer; }
+  .row .re { font-size:1.9rem; width:40px; text-align:center; }
+  .row .rt { flex:1; min-width:0; }
+  .row .rn { font-weight:900; font-size:.98rem; }
+  .row .rc { color:var(--muted); font-weight:700; font-size:.78rem; }
+  .row .mini { height:7px; border-radius:99px; background:#1a100c; margin-top:6px; overflow:hidden; }
+  .row .mini > i { display:block; height:100%; background:var(--green); border-radius:99px; }
+
+  /* pages */
+  .ptitle { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
+  .ptitle .pe { font-size:2.2rem; }
+  .ptitle h2 { font-family:'Bangers',cursive; font-size:1.7rem; letter-spacing:1.5px; }
+  .psub { color:var(--muted); font-weight:700; font-size:.85rem; margin-bottom:6px; }
+  .note { background:var(--surface); border:1.5px dashed var(--border); border-radius:14px; padding:12px; color:var(--muted); font-weight:700; font-size:.88rem; margin:10px 0; }
+  .sect { font-weight:900; font-size:.74rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin:16px 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:10px; }
+  .plate { background:var(--surface); border:2px solid var(--border); border-radius:18px; padding:12px 8px 10px; text-align:center; cursor:pointer; position:relative; }
+  .plate:active { transform:scale(.97); }
+  .plate.full { border-color:var(--green); }
+  .plate.locked { opacity:.5; }
+  .dish { position:relative; display:inline-block; font-size:3.4rem; line-height:1.15; margin-bottom:4px; }
+  .dish .base { filter:grayscale(1) brightness(.55); opacity:.6; }
+  .dish .fill { position:absolute; left:0; top:0; }
+  .pn { font-weight:900; font-size:.86rem; line-height:1.2; }
+  .ps { color:var(--muted); font-weight:700; font-size:.7rem; margin-top:1px; min-height:1em; }
+  .pc { font-weight:900; font-size:.85rem; margin-top:5px; color:var(--text); }
+  .plate.full .pc { color:var(--green); }
+  .lockbadge { position:absolute; top:6px; right:8px; font-size:1.1rem; }
+  .shake { animation:shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .toast { position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--surface2); border:1.5px solid var(--gold); border-radius:14px; padding:10px 16px; font-weight:800; font-size:.85rem; display:none; z-index:20; max-width:90vw; text-align:center; }
+
+  /* bottom nav */
+  .nav { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px; justify-content:center; align-items:center; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(32,20,16,.94); border-top:1.5px solid var(--border); }
+  .nav button { flex:1; max-width:220px; background:var(--surface); border:2px solid var(--border); color:var(--text); border-radius:14px; padding:12px; font-family:inherit; font-weight:900; font-size:.95rem; cursor:pointer; }
+  .nav button:disabled { opacity:.35; }
+  .dots { display:flex; gap:6px; }
+  .dots i { width:9px; height:9px; border-radius:50%; background:#4a3427; display:block; }
+  .dots i.on { background:var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">🏠 HQ</a><h1>📖 Menu Book</h1><span class="sp"></span></div>
+  <div class="toc" id="toc"></div>
+  <div class="book" id="book"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="nav"><button id="prev">← Back</button><div class="dots" id="dots"></div><button id="next">Next →</button></div>
+
+<script src="kn-dishes.js"></script>
+<script>
+(function () {
+  var D, cur = 0;                      // cur 0 = cover, 1..n = pages
+  var SEEN_KEY = 'kn-menubook-state';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function plateHtml(c) {
+    var full = c.n > 0 && c.d >= c.n;
+    var count = c.each ? (c.d + ' / ' + c.n) : (full ? '✅ Served!' : c.pct + '%');
+    var inset = 'clip-path:inset(' + (100 - c.pct) + '% 0 0 0);-webkit-clip-path:inset(' + (100 - c.pct) + '% 0 0 0)';
+    return '<div class="plate' + (full ? ' full' : '') + (c.locked ? ' locked' : '') + '" data-id="' + esc(c.id) + '">' +
+      (c.locked ? '<span class="lockbadge">🔒</span>' : '') +
+      '<div class="dish"><span class="base">' + c.e + '</span><span class="fill" style="' + inset + '">' + c.e + '</span></div>' +
+      '<div class="pn">' + esc(c.t) + '</div><div class="ps">' + esc(c.sub || '') + '</div>' +
+      '<div class="pc">' + (c.each && full ? '✅ ' : '') + count + '</div></div>';
+  }
+
+  function pageFor(p) {
+    var h = '<div class="ptitle"><span class="pe">' + p.e + '</span><h2>' + esc(p.title) + '</h2></div>' +
+            '<div class="psub">' + p.served + ' of ' + p.total + ' dishes served</div>';
+    if (p.note) h += '<div class="note">🍽️ ' + esc(p.note) + '</div>';
+    p.sections.forEach(function (s) {
+      h += '<div class="sect">' + esc(s.title) + '</div><div class="grid">' + s.courses.map(plateHtml).join('') + '</div>';
+    });
+    return h;
+  }
+
+  function cover() {
+    var r = D.rank, h = '<div class="cover"><div class="kick">Kitchen Ninja HQ</div><h2>Menu Book</h2>';
+    var seen = null; try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); } catch (e) {}
+    var seenIdx = seen && typeof seen.seenRank === 'number' ? seen.seenRank : null;
+    if (seenIdx !== null && r.idx > seenIdx) h += '<div class="newrank">🎉 New rank! You are now ' + r.e + ' ' + esc(r.name) + '!</div>';
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify({ seenRank: r.idx })); } catch (e) {}
+    h += '<div class="rankcard"><div class="rank-e">' + r.e + '</div><div class="rank-n">' + esc(r.name) + '</div>' +
+         '<div class="rank-s">' + D.served + ' dishes served · ' + D.total + ' on the menu</div>' +
+         '<div class="bar"><i style="width:' + r.pct + '%"></i></div>' +
+         '<div class="rank-next">' + (r.next ? r.toNext + ' more dish' + (r.toNext === 1 ? '' : 'es') + ' to ' + r.next.e + ' ' + esc(r.next.n) : '🥷 Top rank!') + '</div></div>';
+    var nu = KN_DISHES.nextUp(D);
+    if (nu) h += '<a class="go" href="' + esc(nu.href) + '">▶ Keep cooking: ' + nu.e + ' ' + esc(nu.t) + '<small>' + esc(nu.__page.title) + ' · ' + nu.pct + '% done</small></a>';
+    h += '<div class="toc-list">' + D.pages.map(function (p, i) {
+      var pct = p.total ? Math.round(100 * p.served / p.total) : 0;
+      return '<div class="row" data-go="' + (i + 1) + '"><div class="re">' + p.e + '</div><div class="rt"><div class="rn">' + esc(p.title) + '</div>' +
+             '<div class="rc">' + p.served + ' / ' + p.total + ' dishes' + (p.note ? ' · open the app once' : '') + '</div><div class="mini"><i style="width:' + pct + '%"></i></div></div><div>›</div></div>';
+    }).join('') + '</div></div>';
+    return h;
+  }
+
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = 'none'; }, 2200); }
+
+  function find(id) { var f = null; D.pages.forEach(function (p) { p.sections.forEach(function (s) { s.courses.forEach(function (c) { if (c.id === id) f = c; }); }); }); return f; }
+
+  function render() {
+    D = KN_DISHES.compute();
+    $('toc').innerHTML = '<button class="tab' + (cur === 0 ? ' on' : '') + '" data-go="0"><span class="te">📖</span>Cover</button>' +
+      D.pages.map(function (p, i) { return '<button class="tab' + (cur === i + 1 ? ' on' : '') + '" data-go="' + (i + 1) + '"><span class="te">' + p.e + '</span>' + esc(p.short || p.title) + '</button>'; }).join('');
+    $('book').innerHTML = cur === 0 ? cover() : pageFor(D.pages[cur - 1]);
+    $('dots').innerHTML = [0].concat(D.pages.map(function (_, i) { return i + 1; })).map(function (k) { return '<i class="' + (k === cur ? 'on' : '') + '"></i>'; }).join('');
+    $('prev').disabled = cur === 0; $('next').disabled = cur === D.pages.length;
+    window.scrollTo(0, 0);
+  }
+
+  function go(n) { cur = Math.max(0, Math.min(D.pages.length, n)); render(); }
+
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (g) { go(parseInt(g.getAttribute('data-go'), 10)); return; }
+    var pl = e.target.closest('.plate');
+    if (pl) {
+      var c = find(pl.getAttribute('data-id')); if (!c) return;
+      if (c.locked) { pl.classList.remove('shake'); void pl.offsetWidth; pl.classList.add('shake'); toast('🔒 This dish opens after you finish the one before it.'); return; }
+      location.href = c.href;
+    }
+  });
+  $('prev').onclick = function () { go(cur - 1); };
+  $('next').onclick = function () { go(cur + 1); };
+
+  D = KN_DISHES.compute();
+  render();
+})();
+</script>
+</body>
+</html>

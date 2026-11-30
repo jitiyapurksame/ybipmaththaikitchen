@@ -382,6 +382,53 @@
   .modal-error.err { color: #ff6b6b; }
   .modal-error.ok { color: #5fd68a; }
   .modal-close { background: none; border: none; color: var(--muted); font-size: 0.85rem; margin-top: 6px; cursor: pointer; text-decoration: underline; }
+
+  /* Menu Book card (Chef Rank + dishes served) */
+  .menubook-card { display:flex; align-items:center; gap:14px; width:100%; max-width:760px; margin:0 auto 18px; text-decoration:none; color:var(--text);
+    background:linear-gradient(135deg,#4a2f1c,#32211a); border:2px solid var(--gold); border-radius:20px; padding:14px 16px; box-shadow:0 6px 22px rgba(0,0,0,.4); }
+  .menubook-card:active { transform:scale(.98); }
+  .mb-e { font-size:2.6rem; line-height:1; }
+  .mb-body { flex:1; min-width:0; }
+  .mb-kick { font-size:.68rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .mb-rank { font-family:'Bangers',cursive; font-size:1.5rem; letter-spacing:1.5px; color:var(--gold); line-height:1.1; }
+  .mb-sub { font-size:.82rem; font-weight:700; color:var(--muted); margin-top:1px; }
+  .mb-bar { height:9px; border-radius:99px; background:#1a100c; border:1px solid var(--border); overflow:hidden; margin-top:7px; }
+  .mb-bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--math-a),var(--gold)); border-radius:99px; }
+  .mb-arrow { font-size:1.8rem; color:var(--gold); }
+
+  /* ── PHASE 5: calm home screen (rank card, Today's Special, 4 big tiles) ── */
+  .view { display:none; width:100%; flex-direction:column; align-items:center; z-index:1; }
+  .view.show { display:flex; }
+  .menubook-card { max-width:420px; margin:14px auto 14px; }
+  .today { width:100%; max-width:420px; background:linear-gradient(160deg,#3d2a20,#2a1b13); border:2px solid var(--accent); border-radius:22px; padding:14px; margin-bottom:18px; z-index:1; }
+  .today-kick { font-size:.7rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .today-main { display:block; text-decoration:none; text-align:center; background:var(--accent); color:#fff; border-radius:16px; padding:16px 12px; font-weight:900; font-size:1.1rem; line-height:1.25; }
+  .today-main:active { transform:scale(.98); }
+  .today-main small { display:block; font-weight:700; font-size:.76rem; opacity:.92; margin-top:3px; }
+  .today-chip { display:flex; align-items:center; justify-content:space-between; gap:8px; text-decoration:none; color:var(--text); margin-top:10px; background:rgba(0,0,0,.25); border:1px solid var(--border); border-radius:14px; padding:12px 14px; font-weight:800; font-size:.9rem; }
+  .today-chip span { font-size:.72rem; color:var(--gold); font-weight:800; }
+  .tiles { z-index:1; width:100%; max-width:420px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tile { position:relative; overflow:hidden; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px 12px 14px; text-align:center; min-height:150px; display:flex; flex-direction:column; align-items:center; }
+  .tile::before { content:''; position:absolute; inset:0; opacity:.2; pointer-events:none; }
+  .tile.math::before { background:linear-gradient(135deg,var(--math-a),var(--math-b)); }
+  .tile.examlab::before { background:linear-gradient(135deg,var(--exam-a),var(--exam-b)); }
+  .tile.thai::before { background:linear-gradient(135deg,var(--thai-a),var(--thai-b)); }
+  .tile.chi::before { background:linear-gradient(135deg,var(--chi-a),var(--chi-b)); }
+  .tile:active { transform:scale(.97); }
+  .tile-e { position:relative; font-size:2.6rem; line-height:1.1; }
+  .tile-t { position:relative; font-family:'Bangers',cursive; font-size:1.2rem; letter-spacing:1px; margin-top:4px; line-height:1.15; }
+  .tile-s { position:relative; font-size:.72rem; font-weight:700; color:var(--muted); margin-top:3px; }
+  .tile-bar { position:relative; width:84%; height:8px; border-radius:99px; background:rgba(0,0,0,.4); margin-top:auto; overflow:hidden; }
+  .tile-bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--gold)); border-radius:99px; }
+  .tile .station-active-exam { position:relative; margin:4px 0 8px; }
+  .tile .station-progress { position:relative; margin:0; }
+  .tile-gap { height:8px; }
+  .view-back { align-self:flex-start; margin:4px 0 0; padding:10px 6px; color:var(--muted); text-decoration:none; font-weight:800; font-size:.95rem; z-index:1; }
+  details.season > summary { list-style:none; cursor:pointer; padding:10px 0 4px; display:flex; align-items:center; justify-content:space-between; }
+  details.season > summary::-webkit-details-marker { display:none; }
+  details.season > summary::after { content:'▸'; color:var(--gold); font-size:1rem; transition:transform .15s; }
+  details.season[open] > summary::after { transform:rotate(90deg); }
+  details.season .station-parts { margin-top:2px; }
 </style>
 </head>
 <body>
@@ -395,12 +442,49 @@
   <div class="steam s2"></div>
   <div class="float-emoji-layer" id="floatLayer" aria-hidden="true"></div>
 
+  <div class="view show" id="view-home">
   <header>
     <div class="kicker">Kitchen Ninja HQ</div>
     <h1>Pick Your Station</h1>
     <p class="sub" id="motto">One chef, many kitchens. Choose what you're practicing today.</p>
   </header>
 
+  <!-- Menu Book card: Chef Rank and dishes served. Numbers come from kn-dishes.js. -->
+  <a class="menubook-card" href="menu-book.html" id="menuBookCard">
+    <div class="mb-e" id="mbEmoji">📖</div>
+    <div class="mb-body">
+      <div class="mb-kick">📖 My Menu Book</div>
+      <div class="mb-rank" id="mbRank">Open your Menu Book</div>
+      <div class="mb-sub" id="mbSub">See every dish you have cooked</div>
+      <div class="mb-bar"><i id="mbBar"></i></div>
+    </div>
+    <div class="mb-arrow">›</div>
+  </a>
+
+  <!-- Today's Special: ONE big button, chosen by KN_DISHES.nextUp() -->
+  <div class="today">
+    <div class="today-kick">⭐ Today's Special</div>
+    <a class="today-main" id="todayMain" href="menu-book.html">▶ Open your Menu Book</a>
+    <a class="today-chip" href="math-daily-special.html"><div>🍽️ Daily Special · 5 minutes</div><span id="dailyStatus"></span></a>
+  </div>
+
+  <div class="tiles">
+    <a class="tile math" href="#math" data-pages="math"><div class="tile-e">🔪</div><div class="tile-t">Math Kitchen Ninja</div><div class="tile-s" id="mathProgress"></div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
+    <!-- Math Exam Lab: ONE evolving app with an exam picker inside. The exam name comes from the "Studying for" tag. -->
+    <a class="tile examlab" href="math-exam-lab.html" data-pages="examlab"><div class="tile-e">🧪</div><div class="tile-t">Math Exam Lab</div><div class="station-active-exam" id="examActiveTag"></div><div class="station-progress" id="examProgress"></div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
+    <a class="tile thai" href="#thai" data-pages="thai-reading,thai-rw,thai-writing"><div class="tile-e">🍳</div><div class="tile-t">Thai Kitchen</div><div class="tile-s">Reading · Writing · Literature</div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
+    <a class="tile chi" href="#chinese" data-pages="chinese"><div class="tile-e">🥟</div><div class="tile-t">Chinese Kitchen</div><div class="tile-s">Cards and recipes</div><div class="tile-s tile-dishes"></div><div class="tile-bar"><i></i></div></a>
+  </div>
+
+  <div class="tools">
+    <div class="tool-btn" onclick="openBackupModal()">
+      <span>💾 Backup / Restore Progress</span>
+      <span class="tool-status">every app</span>
+    </div>
+  </div>
+  </div>
+
+  <div class="view" id="view-math"><a class="view-back" href="#home">‹ Back to HQ</a>
   <div class="stations">
     <div class="station math">
       <a class="station-inner" href="math-part1-foundations.html">
@@ -412,15 +496,8 @@
         </div>
         <div class="station-arrow">›</div>
       </a>
-      <div class="station-season-label">Today · 5 minutes</div>
-      <div class="station-parts">
-        <a class="station-part-chip new" href="math-daily-special.html" style="flex:1">
-          <div class="station-part-label">🍽️ Daily Special</div>
-          <div class="station-part-sub">Mystery Box · Fix-it · Fridge</div>
-          <span class="station-part-count" id="dailyStatus"></span>
-        </a>
-      </div>
-      <div class="station-season-label">Season 1 · Year 8 ✅</div>
+      <details class="season" data-season="0">
+        <summary class="station-season-label">Season 1 · Year 8 ✅</summary>
       <div class="station-parts">
         <a class="station-part-chip" href="math-part1-foundations.html">
           <div class="station-part-label">Part 1</div>
@@ -438,7 +515,9 @@
           <span class="station-part-count" id="mathPart3Count"></span>
         </a>
       </div>
-      <div class="station-season-label">Season 2 · Year 9 — Sous-Chef Menu 🆕</div>
+      </details>
+      <details class="season" data-season="1">
+        <summary class="station-season-label">Season 2 · Year 9 — Sous-Chef Menu 🆕</summary>
       <div class="station-parts">
         <a class="station-part-chip new" href="math-y9-part-a-number-kitchen.html">
           <div class="station-part-label">Part A</div>
@@ -456,7 +535,9 @@
           <span class="station-part-count" id="mathPartCCount"></span>
         </a>
       </div>
-      <div class="station-season-label">Season 3 · Year 10 — Chef de Partie Menu 🔒</div>
+      </details>
+      <details class="season" data-season="2">
+        <summary class="station-season-label">Season 3 · Year 10 — Chef de Partie Menu 🔒</summary>
       <div class="station-parts">
         <a class="station-part-chip locked" id="y10ChipA" href="#" data-href="math-y10-part-a-algebra-kitchen.html">
           <div class="station-part-label">Part A</div>
@@ -477,35 +558,19 @@
       <div class="station-season-label" id="y10Hint" style="text-transform:none;letter-spacing:0;font-weight:700">🚪 This door opens when you clear Level 130 (Year 9 finale)</div>
       <div class="station-season-label" id="y10HintB" style="display:none;text-transform:none;letter-spacing:0;font-weight:700">🚪 Part B opens when you clear Level 210 (end of Part A)</div>
       <div class="station-season-label" id="y10HintC" style="display:none;text-transform:none;letter-spacing:0;font-weight:700">🚪 Part C opens when you clear Level 220 (end of Part B)</div>
+      </details>
     </div>
+  </div></div>
 
-    <!-- Math Exam Lab: ONE evolving app with an exam picker inside. Generic text; the exam name comes from the "Studying for" tag. -->
-    <a class="station examlab" href="math-exam-lab.html">
-      <div class="station-inner">
-        <div class="station-icon">🧪</div>
-        <div class="station-text">
-          <div class="station-title">Math Exam Lab</div>
-          <div class="station-desc">Exam survival kitchen — pick your exam inside. Bar models, sketch pads and panic-button hints.</div>
-          <div class="station-progress" id="examProgress"></div>
-          <div class="station-active-exam" id="examActiveTag"></div>
-        </div>
-        <div class="station-arrow">›</div>
-      </div>
-    </a>
+  <div class="view" id="view-thai"><a class="view-back" href="#home">‹ Back to HQ</a>
+  <!-- Thai + Chinese stations are drawn from SUBJECTS (see script). To add a term or an app, edit SUBJECTS only. -->
+  <div class="stations registry-host" id="host-thai"></div></div>
 
-    <!-- Thai + Chinese stations are drawn from SUBJECTS (see script). To add a term or an app, edit SUBJECTS only. -->
-    <div id="registryStations" style="display:contents"></div>
-  </div>
-
-  <div class="tools">
-    <div class="tool-btn" onclick="openBackupModal()">
-      <span>💾 Backup / Restore Progress</span>
-      <span class="tool-status">every app</span>
-    </div>
-  </div>
+  <div class="view" id="view-chinese"><a class="view-back" href="#home">‹ Back to HQ</a>
+  <div class="stations registry-host" id="host-chinese"></div></div>
 
   <footer>
-    Keep every file in the same folder (same website) — tap a station to open it. Backup / Restore covers every app listed in BACKUP_KEYS below.
+    All the apps live in one folder, so progress is shared. 💾 Backup keeps everything safe.
   </footer>
 
 <!-- Backup Modal -->
@@ -645,7 +710,7 @@
         ] },
         { label: 'Any term', terms: [
           { label: 'Practice anytime', apps: [
-            { label: 'Writing Lab', sub: 'Opinions + term packs', href: 'thai-writing-lab.html', storeKey: 'thai-writing-lab-state' }
+            { label: 'Answer Kitchen', sub: 'Opinions + term packs', href: 'thai-writing-lab.html', storeKey: 'thai-writing-lab-state' }
           ] }
         ] }
       ] },
@@ -673,18 +738,19 @@
     writingLab: 'thai-writing-lab-state',
     chinese: 'chinese-kitchen-state',
     examLab: 'mathExamLabState_v1',
-    daily: 'mathDailySpecialState_v1'
+    daily: 'mathDailySpecialState_v1',
+    menuBook: 'kn-menubook-state'
   };
   // Keys saved ONE PER EXAM (Math Exam Lab saves mathExamLab_<examId>_v1). Everything starting with the
   // prefix travels in the backup, so a new exam needs no edit here.
-  const BACKUP_PREFIXES = { examLabSets: 'mathExamLab_' };
+  const BACKUP_PREFIXES = { examLabSets: 'mathExamLab_', dishes: 'kn-dishes-' };   // dishes = Menu Book lists that Chinese Kitchen and Exam Lab publish
 
   function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
   function renderSubjects() {
-    const host = document.getElementById('registryStations');
-    if (!host) return;
-    host.innerHTML = SUBJECTS.map(sub => {
+    SUBJECTS.forEach(sub => {
+      const host = document.getElementById('host-' + sub.id);
+      if (!host) return;
       const rows = sub.years.map(y => y.terms.map(t => {
         const label = `${y.label} · ${t.label}`;
         if (t.status === 'soon' || !t.apps.length) {
@@ -699,7 +765,7 @@
           </a>`).join('');
         return `<div class="station-season-label">${escHtml(label)}</div><div class="station-parts${t.apps.length > 3 ? ' wrap' : ''}">${chips}</div>`;
       }).join('')).join('');
-      return `
+      host.innerHTML = `
       <div class="station ${sub.cls}">
         <div class="station-inner">
           <div class="station-icon">${sub.icon}</div>
@@ -711,12 +777,12 @@
         </div>
         ${rows}
       </div>`;
-    }).join('');
+    });
   }
 
   // Fill every chip's small counter from that app's own save (silently skipped if nothing saved yet).
   function fillSubjectProgress() {
-    document.querySelectorAll('#registryStations .station-part-count').forEach(el => {
+    document.querySelectorAll('#view-thai .station-part-count, #view-chinese .station-part-count').forEach(el => {
       try {
         const raw = localStorage.getItem(el.dataset.store);
         if (!raw) return;
@@ -730,7 +796,7 @@
         }
       } catch (e) { /* ignore */ }
     });
-    document.querySelectorAll('#registryStations .station-active-exam').forEach(el => {
+    document.querySelectorAll('#view-thai .station-active-exam, #view-chinese .station-active-exam').forEach(el => {
       try {
         const info = JSON.parse(localStorage.getItem(el.dataset.key) || 'null');
         if (info && info.label) { el.textContent = `📌 Studying for: ${info.label}`; el.classList.add('show'); }
@@ -874,5 +940,59 @@
   }
 </script>
 
+<script src="kn-dishes.js"></script>
+<script>
+  // Home screen: rank card, Today's Special, tile progress, and the 3 station views.
+  // Everything here is wrapped so a failure can never block the hub.
+  (function () {
+    const $ = id => document.getElementById(id);
+    let D = null;
+    try {
+      D = KN_DISHES.compute();
+      const r = D.rank;
+      $('mbEmoji').textContent = r.e;
+      $('mbRank').textContent = r.name;
+      $('mbSub').textContent = D.served + ' dishes served' + (r.next ? ' · ' + r.toNext + ' to ' + r.next.n : ' · top rank!');
+      $('mbBar').style.width = r.pct + '%';
+
+      // Today's Special: the plate he has started (or the first open one)
+      const nu = KN_DISHES.nextUp(D), main = $('todayMain');
+      if (nu) {
+        main.href = nu.href;
+        main.innerHTML = '▶ Keep cooking: ' + nu.e + ' ' + escHtml(nu.t) + '<small>' + escHtml(nu.__page.title) + (nu.pct ? ' · ' + nu.pct + '% done' : ' · new dish!') + '</small>';
+      } else {
+        main.href = 'menu-book.html';
+        main.innerHTML = '🎉 Every plate is finished!<small>Open your Menu Book to see them all</small>';
+      }
+
+      // Tile progress bars (served / total dishes of the apps behind each tile)
+      document.querySelectorAll('.tile[data-pages]').forEach(t => {
+        const ids = t.dataset.pages.split(',');
+        const ps = D.pages.filter(p => ids.indexOf(p.id) > -1);
+        const served = ps.reduce((s, p) => s + p.served, 0), total = ps.reduce((s, p) => s + p.total, 0);
+        const line = t.querySelector('.tile-dishes'), bar = t.querySelector('.tile-bar > i');
+        if (total) { line.textContent = served + ' / ' + total + ' dishes'; bar.style.width = Math.round(100 * served / total) + '%'; }
+        else { line.textContent = 'Open it once to start'; }
+      });
+
+      // Math seasons: only the season he is working on is open
+      const seasons = document.querySelectorAll('#view-math details.season');
+      const secs = D.pages[0].sections;
+      let openIdx = secs.findIndex(s => s.courses.some(c => !c.locked && c.d < c.n));
+      if (openIdx < 0) openIdx = 0;
+      seasons.forEach((el, i) => { if (i === openIdx) el.open = true; });
+    } catch (e) { /* keep the default text */ }
+
+    // Views: #math, #thai, #chinese. Anything else = home. The browser Back button works.
+    function route() {
+      const name = (location.hash || '').replace('#', '');
+      const id = ['math', 'thai', 'chinese'].indexOf(name) > -1 ? 'view-' + name : 'view-home';
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id));
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+</script>
 </body>
 </html>
