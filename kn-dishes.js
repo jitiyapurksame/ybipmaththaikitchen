@@ -93,12 +93,16 @@
   function thaiReadingPage() {
     var st = J('thai-reading-state'), dn = (st && st.done) || {};
     var yes = function (keys) { return keys.filter(function (k) { return dn[k]; }).length; };
+    var st2 = J('thai-reading-state-y8t2'), dn2 = (st2 && st2.done) || {};
+    var yes2 = function (keys) { return keys.filter(function (k) { return dn2[k]; }).length; };
     var h = 'thai-reading-y8-t1.html';
     return { id: 'thai-reading', short: 'Reading', title: 'Thai Reading Survival', e: '📖', href: h, sections: [{ title: 'Year 8 · Term 1', courses: [
       course('tr-science', 'Science Missions', '🥗', yes(['1','2','3','4','5','6','7','8','9']), 9, true, h, { sub: 'Mission 001–009' }),
       course('tr-grammar', 'Grammar Kitchen',  '🍲', yes(['grammar0','grammar','grammar15','grammar2','decoder']), 5, true, h, { sub: 'Word types · sentences · chunks' }),
       course('tr-survival','Survival Tiers',   '🍱', yes(['ps1','ps2','ps3','ps4','ps5','ps6','ps7','ps8']), 8, true, h, { sub: 'Exam passages' }),
       course('tr-skills',  'Reading Skills',   '🍰', yes(['visual','speed','strategy']), 3, true, h, { sub: 'Visual · speed · strategy' })
+    ] }, { title: 'Year 8 · Term 2', courses: [
+      course('tr-tales', 'Folk Tale Missions', '🐉', yes2(['1','2','3','4']), 4, true, 'thai-reading-y8-t2.html', { sub: 'Practice tales (more to come)' })
     ] }] };
   }
 
@@ -133,10 +137,14 @@
   function thaiWritingPage() {
     var rw = J('thai-rw-state') || {}, lit = J('thaiKitchenState_v1') || {}, ak = J('thai-writing-lab-state') || {};
     var litDone = Array.isArray(lit.done) ? lit.done.filter(Boolean).length : 0;
+    var lit2 = J('thaiKitchenState_v1_y8t2') || {};
+    var lit2Done = Array.isArray(lit2.done) ? lit2.done.filter(Boolean).length : 0;
     return { id: 'thai-writing', short: 'Writing', title: 'Thai Writing & Literature', e: '🇹🇭', href: 'thai-writing-lab.html', sections: [{ title: 'Year 8 · Term 1 and any term', courses: [
       course('wt', 'Writing Types',  '📚', cnt(rw.writingTypes), 10, true, 'thai-writing-types-y8-t1.html', { sub: '10 kinds of writing' }),
-      course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 6, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
+      course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 12, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
       course('lit', 'Literature',    '🎭', litDone, 4, true, 'thai-literature-y8-t1.html', { sub: '4 classic texts' })
+    ] }, { title: 'Year 8 · Term 2', courses: [
+      course('lit2', 'Literature T2', '🎭', lit2Done, 2, true, 'thai-literature-y8-t2.html', { sub: 'Midterm: 2 texts (final to come)' })
     ] }] };
   }
 
