@@ -607,6 +607,33 @@
   .scan-step-item { font-size: 0.78rem; line-height: 1.6; }
 
 
+
+  /* Recite Kitchen */
+  .rc-card { background: rgba(255,255,255,.06); border: 1px solid rgba(244,185,66,.3); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .rc-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+  .rc-sub { font-size: .85rem; opacity: .8; margin-top: 4px; }
+  .rc-steps { display: flex; gap: 8px; justify-content: center; margin: 4px 0 14px; }
+  .rc-step { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.08); font-size: 1.1rem; }
+  .rc-step.on { background: var(--accent); box-shadow: 0 0 0 3px rgba(232,117,44,.3); }
+  .rc-step.past { background: rgba(244,185,66,.35); }
+  .rc-line { font-size: 1.15rem; line-height: 1.9; padding: 8px 10px; margin-bottom: 8px; border-radius: 12px; background: rgba(0,0,0,.2); }
+  .rc-gap { display: inline-block; width: 1.2em; }
+  .rc-slot { display: inline-block; min-width: 5em; border-bottom: 3px dashed var(--gold); text-align: center; color: var(--gold); }
+  .rc-slot.ok { border-bottom-style: solid; color: #7ee787; }
+  .rc-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .rc-btn, .rc-opt, .rc-tile, .rc-chip { font-family: inherit; color: #fff; background: rgba(255,255,255,.1); border: 2px solid rgba(244,185,66,.4); border-radius: 12px; padding: 10px 14px; font-size: 1rem; cursor: pointer; }
+  .rc-btn.go { background: var(--accent); border-color: var(--accent2); font-weight: 800; }
+  .rc-opt.bad { background: rgba(239,68,68,.35); border-color: #ef4444; }
+  .rc-opt.good { background: rgba(16,185,129,.4); border-color: #10b981; }
+  .rc-tile.used { opacity: .25; pointer-events: none; }
+  .rc-tile.shake { animation: rcshake .3s; }
+  @keyframes rcshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .rc-chip.done { background: rgba(16,185,129,.3); border-color: #10b981; }
+  .rc-chip.locked { opacity: .5; }
+  .rc-gist { font-size: .9rem; opacity: .85; margin: 6px 0 12px; padding: 8px 10px; border-left: 3px solid var(--gold); }
+  .rc-banner { text-align: center; font-weight: 800; color: #7ee787; margin-bottom: 12px; }
+  .rc-area { width: 100%; min-height: 220px; font-family: inherit; font-size: 1rem; border-radius: 12px; padding: 12px; background: rgba(0,0,0,.3); color: #fff; border: 2px solid rgba(244,185,66,.4); }
 </style>
 </head>
 <body>
@@ -703,6 +730,18 @@
 </div>
 
 <!-- ══════════ MISSION ══════════ -->
+<!-- ══════════ RECITE KITCHEN ══════════ -->
+<div id="recite" class="screen">
+  <div class="mission-header">
+    <div class="back-btn" onclick="reciteBack()">←</div>
+    <div class="mission-header-text">
+      <div id="recite-title">-</div>
+      <div id="recite-sub">-</div>
+    </div>
+  </div>
+  <div class="decoder-content" id="recite-content"></div>
+</div>
+
 <div id="mission" class="screen">
   <div class="mission-header">
     <div class="back-btn" onclick="goBackFromMission()">←</div>
@@ -839,8 +878,11 @@ const MINDMAP_CATS = [
 const PEN_COLORS = ['#f4b942', '#e8752c', '#38bdf8', '#a855f7', '#10b981', '#fdf1e0'];
 
 const ROOMS = [
-  { key: 'toolkit', emoji: '🧰', title: 'Poet\'s Toolkit', titleEn: 'Tricks writers use · Units 5 and 6', desc: 'Tap a trick to see an example from the book', type: 'decoder' },
   { key: 'mid', emoji: '🍛', title: 'Midterm Menu', titleEn: 'Units 5 and 6 · exam 8–10 Mar 2027', desc: 'Unit 4 (Phra Chai Suriya) is in the Term 1 Literature app', type: 'quest' },
+  { key: 'toolkit', emoji: '🧰', title: 'Poet\'s Toolkit', titleEn: 'Tricks writers use · Units 5 and 6', desc: 'Tap a trick to see an example from the book', type: 'decoder' },
+  { key: 'final', emoji: '📖', title: 'Final Menu', titleEn: 'Unit 7 folk tales · exam 31 May – 2 Jun 2027', desc: '4 regional tales + Sangthong', type: 'quest' },
+  { key: 'taletypes', emoji: '🗂️', title: 'Tale Type Sorter', titleEn: 'The 7 kinds of folk tale · Unit 7', desc: 'Learn the clue for each tale type', type: 'decoder' },
+  { key: 'recite', emoji: '🎤', title: 'Recite Kitchen', titleEn: 'Memory poems · Final exam', desc: 'Learn each verse, then say it from memory', type: 'recite' }
 ];
 
 // ══════════ WORD DECODER DECKS ══════════
@@ -854,6 +896,7 @@ const PRIORITY_INFO = {
 };
 
 const DECKS = {
+  taletypes: [{"id": "tt1", "priority": "must", "thai": "นิทานประจำถิ่น", "simple": "A story about a place; people believe it really happened there.", "english": "Local legend", "visual": {"emoji": "🗺️🛕", "desc": "A landmark with a story behind it."}, "examples": ["พระยากง พระยาพาน → Phra Pathom Chedi", "เจ้าแม่ลิ้มกอเหนี่ยว → Krue Se mosque and shrine"], "usage": "Clue: it explains the history of a real place that still exists."}, {"id": "tt2", "priority": "must", "thai": "นิทานอธิบายเหตุ", "simple": "A short tale that answers \"WHY?\" about places, nature or customs.", "english": "Explains-a-cause tale", "visual": {"emoji": "❓🌙", "desc": "Why is there a rabbit on the moon?"}, "examples": ["ทำไมจึงมีรูปกระต่ายในดวงจันทร์", "ทำไมข้าวจึงมีเมล็ดเล็ก", "อุสาบารส → where place names come from"], "usage": "Clue: the tale ends by saying why something is the way it is."}, {"id": "tt3", "priority": "must", "thai": "นิทานคติธรรม", "simple": "A fun story with a lesson: good deeds bring good results.", "english": "Moral tale", "visual": {"emoji": "💡📖", "desc": "A story that ends with a lesson."}, "examples": ["Jataka tales", "Tales about animals that teach a lesson", "ดนตรีรักธรรมชาติ → protect nature"], "usage": "Clue: you can finish the sentence \"The lesson is…\"."}, {"id": "tt4", "priority": "must", "thai": "นิทานวีรบุรุษ", "simple": "A local hero believed to be real, with amazing powers.", "english": "Hero tale", "visual": {"emoji": "🏅⚡", "desc": "A brave hero with a magic word or power."}, "examples": ["พระร่วง (Sukhothai, magic words)", "ท้าวแสนปม = King U Thong", "เจ้าแม่ลิ้มกอเหนี่ยว (hero tale in the analysis)"], "usage": "Clue: a real named person with a super-human deed."}, {"id": "tt5", "priority": "should", "thai": "นิทานมหัศจรรย์", "simple": "An adventure with magic; goodness beats evil.", "english": "Magic tale", "visual": {"emoji": "✨🧙", "desc": "Magic things and a long adventure."}, "examples": ["ท้าวก่ำกาดำ", "โสนน้อยเรือนงาม", "มโนราห์"], "usage": "Clue: magic, a hero's adventure, and good defeats evil."}, {"id": "tt6", "priority": "should", "thai": "นิทานเทพนิยาย", "simple": "A tale about gods that explains the world and customs.", "english": "Myth tale", "visual": {"emoji": "⚡🎆", "desc": "Gods explain lightning and festivals."}, "examples": ["พระยาแถนสร้างโลก", "เมขลา–รามสูร (lightning)", "ท้าวมหาสงกรานต์ (Songkran)", "พญาคันคาก (rocket festival)"], "usage": "Clue: gods, how the world began, or how a festival started."}, {"id": "tt7", "priority": "should", "thai": "นิทานมุกตลก", "simple": "A very short funny story, one scene, to make you laugh.", "english": "Joke tale", "visual": {"emoji": "😂🎭", "desc": "One quick scene with a funny twist."}, "examples": ["ศรีธนญชัย"], "usage": "Clue: short, one episode, made for fun."}],
   toolkit: [{"id": "tk1", "priority": "must", "thai": "เล่นเสียงพยัญชนะ", "simple": "Words that start with the same sound, like a drumbeat.", "english": "Sound play (alliteration)", "visual": {"emoji": "🥁🔊", "desc": "The same sound tapping again and again."}, "examples": ["รุ่มรุ่มเร้าคือไฟฟอน ร้อนรุมรุ่มกลุ้มกลางทรวง  (ร ร ร again and again = a burning, restless feeling)"], "usage": "Spot the repeated starting sound, then say what feeling it creates. Poem: Kap He Chom."}, {"id": "tk2", "priority": "must", "thai": "โวหารเปรียบเทียบ (อุปมา)", "simple": "Saying one thing is LIKE another so you can picture it.", "english": "Simile", "visual": {"emoji": "🍎💎", "desc": "Shiny red pomegranate seeds look like jewels."}, "examples": ["ใส่อานดูดุจเม็ดพลอย  (on the plate it looks like gems)"], "usage": "Look for words like ดุจ / เหมือน / ราวกับ. Name the two things being compared."}, {"id": "tk3", "priority": "must", "thai": "โวหารเกินจริง", "simple": "Saying MORE than the truth to show something is amazing.", "english": "Exaggeration (hyperbole)", "visual": {"emoji": "😋✨", "desc": "One touch on the tongue and you wriggle with joy."}, "examples": ["วางถึงลิ้นดิ้นแดโดย  (one touch on the tongue and you wriggle)"], "usage": "In exams say WHY: the poet exaggerates to show the cook's skill is the very best."}, {"id": "tk4", "priority": "should", "thai": "เล่นคำซ้ำ", "simple": "Repeating the same word again and again to build a feeling.", "english": "Word repetition", "visual": {"emoji": "🔁💬", "desc": "A word that keeps coming back like an echo."}, "examples": ["The word อาก comes back again and again in the poem to stir up feeling"], "usage": "Find the word that repeats and say what feeling it builds."}, {"id": "tk5", "priority": "must", "thai": "คำเชื่อม \"ว่า\" บอกบทสนทนา", "simple": "The little word ว่า shows someone is about to speak.", "english": "Speech marker (\"said that…\")", "visual": {"emoji": "💬", "desc": "A speech bubble starts after ว่า."}, "examples": ["จึงตรัสว่า…   จึงตอบว่า…   กราบทูลว่า…"], "usage": "Use ว่า to split story-telling from talking. Ratchathirat is told like a modern novel: narration + dialogue."}, {"id": "tk6", "priority": "must", "thai": "เปรียบเทียบสิ่งตรงข้าม", "simple": "Two animals from different families, one low and one high, show a difference in rank.", "english": "Contrast pairs", "visual": {"emoji": "🐦‍⬛🦢", "desc": "A crow beside a swan; a tiger beside a lion."}, "examples": ["กา – หงส์  (crow – swan)", "เสือ – ราชสีห์  (tiger – lion)"], "usage": "The book's point: ranks differ, but with skill a crow can become a swan."}, {"id": "tk7", "priority": "should", "thai": "เปรียบกับเรื่องที่คนรู้จัก", "simple": "Comparing to a famous story so the reader understands at once.", "english": "Comparing to a famous tale", "visual": {"emoji": "🔮💎", "desc": "Mekhala tempts Ramasun by showing her crystal."}, "examples": ["เมขลาล่อแก้วให้รามสูรเห็น  (the king compares his plan to this famous legend)"], "usage": "Famous stories are a shortcut: one name tells the reader the whole idea."}],
   idiom: [
     { id: 'i1', priority: 'must', thai: 'น้ำขึ้นให้รีบตัก',
@@ -1924,7 +1967,11 @@ const MISSIONS = [
   ],
   summaryExample: 'King Rama II wrote this poem to praise savoury food, fruit and sweets. It uses one khlong and Kap Yani 11. It shows how carefully old Thai food was made.',
 },
-
+{"id": 2, "color": "m3", "emoji": "🎶", "category": "final", "exam": "Final", "title": "ดนตรีรักธรรมชาติ", "titleEn": "Music That Loves Nature (North)", "badge": "🎶 Forest Listener", "xp": 170, "details": {"author": "Unknown (written down by Usa Sappajan, B.E. 2558)", "period": "Folk tale of the North (Lanna)", "form": "Short folk tale with a lesson (นิทานให้คติสอนใจ)"}, "keywords": {"authors": ["Unknown"], "types": ["Folk tale with a lesson"], "characters": ["The hunter", "The wild boar herd"], "places": ["The forest by the river", "Northern Thailand"]}, "storyMap": {"characters": "A hunter and a herd of wild boar", "eventSteps": [{"icon": "🌲", "text": "A hunter walks into the forest to shoot wild boar by the water"}, {"icon": "🐗", "text": "He sees a big herd and gets ready to aim"}, {"icon": "☀️", "text": "Sunlight and wind blur his sight, so he waits"}, {"icon": "🎵", "text": "Forest sounds (birds, water, wind) blend like heavenly music"}, {"icon": "💃", "text": "He forgets to shoot and starts to ฟ้อน (Lanna dance)"}, {"icon": "🏃", "text": "The wild boar run away safely"}], "moral": "Forests and animals help each other and help people, so we should protect them."}, "mindmap": {"author": "Unknown (retold)", "form": "Short folk tale with a lesson", "characters": "The hunter & the wild boar", "event": "Forest music makes him forget to hunt", "moral": "Protect forests and wildlife"}, "vocab": [{"word": "นายพราน", "emoji": "🏹", "meaning": "hunter"}, {"word": "ป่า", "emoji": "🌳", "meaning": "forest"}, {"word": "หมูป่า", "emoji": "🐗", "meaning": "wild boar"}, {"word": "ฟ้อน", "emoji": "💃", "meaning": "Lanna dance with gentle finger moves"}, {"word": "ธรรมชาติ", "emoji": "🌿", "meaning": "nature"}, {"word": "ดนตรี", "emoji": "🎵", "meaning": "music"}, {"word": "อนุรักษ์", "emoji": "🛡️", "meaning": "to protect and keep alive"}, {"word": "คติสอนใจ", "emoji": "💡", "meaning": "a lesson to think about"}], "quiz": [{"q": "Which region does this folk tale come from?", "options": ["The South", "The Northeast", "The North", "The Central region"], "correct": 2}, {"q": "Why did the hunter stop and not shoot?", "options": ["He ran out of arrows", "He was afraid of the boar", "It started to rain", "He loved the beautiful forest sounds"], "correct": 3}, {"q": "What is ฟ้อน?", "options": ["A graceful Lanna dance", "A kind of food", "A hunting tool", "A forest animal"], "correct": 0}, {"q": "What type of tale is it (in the book)?", "options": ["A joke tale", "A tale with a lesson", "A hero tale", "A tale explaining a place name"], "correct": 1}, {"q": "What is the main message?", "options": ["Hunting is a sport", "Never go into the forest", "Protect forests and wildlife", "Dance every day"], "correct": 2}], "summaryExample": "A hunter went to shoot wild boar but heard forest sounds like music. He forgot to shoot and danced instead. We should protect nature."},
+{"id": 3, "color": "m4", "emoji": "🛕", "category": "final", "exam": "Final", "title": "อุสาบารส", "titleEn": "Usa–Barot (Northeast)", "badge": "🛕 Peace Builder", "xp": 170, "details": {"author": "Unknown (written down by Thawat Punnothok, B.E. 2553)", "period": "Folk tale of the Northeast (Isan)", "form": "Tale that explains where place names come from (นิทานอธิบายเหตุ)"}, "keywords": {"authors": ["Unknown"], "types": ["Explains-a-cause tale"], "characters": ["Princess Usa", "Prince Barot", "King of Phan", "Ruler of Pako"], "places": ["Phan", "Pako", "Nong Khai"]}, "storyMap": {"characters": "Usa, Barot, the King of Phan and the ruler of Pako", "eventSteps": [{"icon": "🪷", "text": "A hermit finds baby Usa in a lotus; the King of Phan takes her to the palace"}, {"icon": "💐", "text": "Usa floats a garland to find a partner; Barot dreams of a crystal and follows it"}, {"icon": "💞", "text": "Usa and Barot meet and she hides him in the golden tower"}, {"icon": "⚔️", "text": "The king finds out and orders Barot to be punished"}, {"icon": "🤝", "text": "The ruler of Pako proposes a peaceful contest: build a temple in one night"}, {"icon": "🏆", "text": "Barot's temple is finished first; he wins and takes Usa to Pako"}], "moral": "Solve conflicts peacefully, not with war. The tale also explains the names of real places."}, "mindmap": {"author": "Unknown", "form": "Explains-a-cause tale", "characters": "Usa, Barot, the two kings", "event": "A temple-building contest decides the quarrel", "moral": "Choose peaceful ways to solve problems"}, "vocab": [{"word": "พระฤๅษี", "emoji": "🧙", "meaning": "hermit"}, {"word": "มาลัย", "emoji": "💐", "meaning": "flower garland"}, {"word": "แข่งขัน", "emoji": "🏁", "meaning": "to compete"}, {"word": "วัด", "emoji": "🛕", "meaning": "temple"}, {"word": "สันติวิธี", "emoji": "🕊️", "meaning": "a peaceful way"}, {"word": "ฝัน", "emoji": "💭", "meaning": "a dream"}, {"word": "ตำนาน", "emoji": "📜", "meaning": "a legend about a place"}, {"word": "ที่มา", "emoji": "🧭", "meaning": "the origin"}], "quiz": [{"q": "What type of folk tale is Usa–Barot?", "options": ["Joke tale", "Hero tale", "Fairy tale", "Explains-a-cause (place names)"], "correct": 3}, {"q": "How did the two cities settle the quarrel?", "options": ["A temple-building contest", "A battle", "A cooking contest", "A horse race"], "correct": 0}, {"q": "Who won the contest?", "options": ["The King of Phan", "Barot's side, because the temple was finished first", "Nobody", "The hermit"], "correct": 1}, {"q": "Which is a real place linked to the tale?", "options": ["The Grand Palace", "Doi Suthep", "Khok Ma Barot (a place near Phan)", "Phi Phi Island"], "correct": 2}, {"q": "What is the main message?", "options": ["Never dream", "Always fight", "Build temples fast", "Solve problems peacefully"], "correct": 3}], "summaryExample": "Usa and Barot fell in love, but their kings quarrelled. They had a temple-building contest instead of a war, and the tale explains place names in the Northeast."},
+{"id": 4, "color": "m1", "emoji": "🛕", "category": "final", "exam": "Final", "title": "พระยากง พระยาพาน", "titleEn": "Phraya Kong, Phraya Phan (Central)", "badge": "🛕 Pagoda Builder", "xp": 170, "details": {"author": "Unknown (written down by Phra Wichian Pricha (Noi), B.E. 2474)", "period": "Local legend of the Central region", "form": "Local legend explaining a landmark (นิทานประจำถิ่น)"}, "keywords": {"authors": ["Unknown"], "types": ["Local legend"], "characters": ["Phraya Kong", "Phraya Phan", "Yai Hom", "The queen"], "places": ["Kanchanaburi", "Ratchaburi", "Nakhon Pathom"]}, "storyMap": {"characters": "Phraya Kong, Phraya Phan, Yai Hom, Phraya Ratchaburi", "eventSteps": [{"icon": "🔮", "text": "An astrologer says the baby prince will be very strong but may harm his father"}, {"icon": "🍯", "text": "The baby hits his forehead on a gold tray, so he is named Phraya Phan (พาน = tray)"}, {"icon": "🌿", "text": "The king sends him away; Yai Hom finds and raises him"}, {"icon": "🐘", "text": "Grown up, Phan leads Ratchaburi's army and wins the fight with Phraya Kong"}, {"icon": "😢", "text": "Later he learns the truth and is full of regret"}, {"icon": "🛕", "text": "Monks tell him to make merit: he builds Phra Pathom Chedi and Phra Prathon Chedi"}], "moral": "Don't act in anger. Face the truth and make up for mistakes by doing good. The tale explains where Phra Pathom Chedi came from."}, "mindmap": {"author": "Unknown", "form": "Local legend (นิทานประจำถิ่น)", "characters": "Phraya Phan, Phraya Kong, Yai Hom", "event": "A prophecy comes true", "moral": "Think before acting; make up for wrongs"}, "vocab": [{"word": "พระยา", "emoji": "👑", "meaning": "a ruler or lord"}, {"word": "ทำนาย", "emoji": "🔮", "meaning": "to predict"}, {"word": "พาน", "emoji": "🍯", "meaning": "a tray with a stand"}, {"word": "บุญ", "emoji": "🙏", "meaning": "merit, good deeds"}, {"word": "เจดีย์", "emoji": "🛕", "meaning": "pagoda"}, {"word": "สำนึก", "emoji": "💭", "meaning": "to realise and regret"}, {"word": "ตำนาน", "emoji": "📜", "meaning": "a legend"}, {"word": "ปฐมเจดีย์", "emoji": "🏯", "meaning": "the first pagoda (Phra Pathom Chedi)"}], "quiz": [{"q": "Why is he called Phraya Phan?", "options": ["His forehead hit a gold tray (พาน)", "He loved trays", "He was born in Phan", "His mother was named Phan"], "correct": 0}, {"q": "Who raised Phraya Phan after he was sent away?", "options": ["The queen", "Yai Hom", "The astrologer", "Phraya Kong"], "correct": 1}, {"q": "What did Phraya Phan build to make merit?", "options": ["A palace", "A school", "Phra Pathom Chedi and Phra Prathon Chedi", "A market"], "correct": 2}, {"q": "What type of folk tale is this (in the book)?", "options": ["Joke tale", "Fairy tale", "Hero tale", "Local legend (explains a landmark)"], "correct": 3}, {"q": "What lesson does it teach?", "options": ["Think before acting and make up for mistakes", "Never trust anyone", "Always fight", "Never build things"], "correct": 0}], "summaryExample": "A prophecy said Phraya Phan would harm his father. After a sad story he felt regret and built two pagodas to make merit. The legend explains Phra Pathom Chedi."},
+{"id": 5, "color": "m2", "emoji": "🛕", "category": "final", "exam": "Final", "title": "เจ้าแม่ลิ้มกอเหนี่ยว", "titleEn": "Lady Lim Ko Niao (South)", "badge": "🛕 Determined Heart", "xp": 170, "details": {"author": "Unknown (written down by Kularb Mallikamas, B.E. 2509)", "period": "Folk tale of the South (Pattani)", "form": "Hero tale (นิทานวีรบุรุษ) in the book's analysis; also listed as a local legend (check with your teacher)"}, "keywords": {"authors": ["Unknown"], "types": ["Hero tale / local legend"], "characters": ["Lim Ko Niao", "Lim To Khiem", "Their mother"], "places": ["China", "Pattani", "Krue Se"]}, "storyMap": {"characters": "Lim Ko Niao, her brother Lim To Khiem and their mother", "eventSteps": [{"icon": "⛵", "text": "Lim To Khiem sails from China to trade, settles in Pattani and marries the ruler's daughter"}, {"icon": "👩", "text": "Lim Ko Niao follows him to bring him home to their mother"}, {"icon": "🙏", "text": "She asks him again and again, but he refuses"}, {"icon": "😢", "text": "She is heartbroken and makes a vow before she dies"}, {"icon": "⚡", "text": "The mosque he was building could not be finished"}, {"icon": "🛕", "text": "Villagers honour her with a shrine in Pattani"}], "moral": "She shows great determination, and people still respect her today. The tale explains the history of the Krue Se mosque and the shrine."}, "mindmap": {"author": "Unknown", "form": "Hero tale (also a local legend)", "characters": "Lim Ko Niao & her brother", "event": "She follows her brother to bring him home", "moral": "Determination and family duty"}, "vocab": [{"word": "พี่ชาย", "emoji": "👦", "meaning": "older brother"}, {"word": "น้องสาว", "emoji": "👧", "meaning": "younger sister"}, {"word": "ค้าขาย", "emoji": "🛍️", "meaning": "to trade"}, {"word": "มัสยิด", "emoji": "🕌", "meaning": "mosque"}, {"word": "ศาลเจ้า", "emoji": "⛩️", "meaning": "shrine"}, {"word": "มุ่งมั่น", "emoji": "🎯", "meaning": "determined"}, {"word": "ศรัทธา", "emoji": "🙏", "meaning": "deep respect and faith"}, {"word": "วีรบุรุษ", "emoji": "🏅", "meaning": "hero"}], "quiz": [{"q": "Where does the tale of Lim Ko Niao come from?", "options": ["The North", "The South (Pattani)", "Bangkok", "The Northeast"], "correct": 1}, {"q": "Why did Lim Ko Niao follow her brother?", "options": ["To trade goods", "To visit a temple", "To bring him home to their mother", "To become a ruler"], "correct": 2}, {"q": "What trait does she show?", "options": ["Laziness", "Greed", "Fear", "Determination"], "correct": 3}, {"q": "What do villagers still do for her?", "options": ["Honour her at a shrine", "Forget her", "Build a market", "Hold a boat race"], "correct": 0}, {"q": "Which place's history does the tale explain?", "options": ["Phra Pathom Chedi", "Krue Se mosque and her shrine", "Doi Suthep", "The Grand Palace"], "correct": 1}], "summaryExample": "Lim Ko Niao followed her brother to bring him home to their mother. She was very determined, and villagers honour her at a shrine in Pattani."},
+{"id": 6, "color": "m3", "emoji": "🐚", "category": "final", "exam": "Final", "title": "สังข์ทอง", "titleEn": "Sangthong (a Thai tale in every region)", "badge": "🐚 Golden Conch", "xp": 170, "details": {"author": "King Rama II's version (a play, ละครนอก); the story comes from the Suwannasangkha Jataka", "period": "Early Rattanakosin era (the tale is much older)", "form": "Thai tale told in all 4 regions"}, "keywords": {"authors": ["King Rama II (play version)"], "types": ["Thai tale"], "characters": ["Sangthong", "Queen Chanthewi", "Chanta", "Rochana", "Phan Thurat"], "places": ["The palace", "Thao Samon's city"]}, "storyMap": {"characters": "Sangthong, Queen Chanthewi, Chanta, Rochana and Phan Thurat", "eventSteps": [{"icon": "🐚", "text": "Queen Chanthewi gives birth to a boy in a conch shell"}, {"icon": "😠", "text": "The jealous second queen, Chanta, gets them sent away"}, {"icon": "🧡", "text": "Sangthong is raised by the kind ogress Phan Thurat and gets his golden form"}, {"icon": "💐", "text": "Princess Rochana chooses him with her garland, not by looks, over six rich princes"}, {"icon": "🏆", "text": "Sangthong proves his skill and wins the contests"}, {"icon": "👨‍👩‍👦", "text": "He is reunited with his mother, and Chanta is punished"}], "moral": "Good people win in the end. A mother's love is great. Do not judge people by how they look."}, "mindmap": {"author": "Rama II (play version)", "form": "Thai tale told in 4 regions", "characters": "Sangthong, Rochana, Chanta", "event": "A boy in a conch shell wins back his place", "moral": "Good wins; don't judge by looks"}, "vocab": [{"word": "หอยสังข์", "emoji": "🐚", "meaning": "conch shell"}, {"word": "อิจฉา", "emoji": "😠", "meaning": "jealous"}, {"word": "กตัญญู", "emoji": "🙏", "meaning": "grateful to parents"}, {"word": "รูปลักษณ์", "emoji": "🪞", "meaning": "outer appearance"}, {"word": "ชนะ", "emoji": "🏆", "meaning": "to win"}, {"word": "แม่", "emoji": "💛", "meaning": "mother"}, {"word": "ปัญญาสชาดก", "emoji": "📖", "meaning": "50 old Jataka tales"}, {"word": "ละครนอก", "emoji": "🎭", "meaning": "a Thai folk play"}], "quiz": [{"q": "Why does Chanta cause trouble for the queen and Sangthong?", "options": ["She is hungry", "She is lost", "She is jealous", "She is shy"], "correct": 2}, {"q": "Sangthong shows love for which person?", "options": ["A teacher", "A king", "A hunter", "His mother"], "correct": 3}, {"q": "What does Princess Rochana teach us?", "options": ["Don't judge people by how they look", "Always choose rich princes", "Never use a garland", "Judge people by clothes"], "correct": 0}, {"q": "Where does the story of Sangthong come from?", "options": ["A cooking book", "An old Jataka tale (Suwannasangkha)", "A news story", "A school play"], "correct": 1}, {"q": "Which King's version is in your book?", "options": ["King Rama I", "King Rama V", "King Rama II", "King Taksin"], "correct": 2}], "summaryExample": "Sangthong was born in a conch shell and a jealous queen sent him away. He grew up kind and clever, won back his place and was reunited with his mother."}
 ];
 
 const STEP_NAMES = ['Recipe Card', 'Ingredients', 'Ingredient Match', 'Taste Test', 'Flavor Map', 'Plating Station'];
@@ -1934,7 +1981,7 @@ const TOTAL_STEPS = STEP_NAMES.length;
 
 const STORAGE_KEY = 'thaiKitchenState_v1_y8t2';
 const SKETCH_KEY = 'thaiKitchenSketchbook_v1_y8t2';
-let state = { xp: 0, done: MISSIONS.map(() => false), decoderLearned: {}, labCracked: {} };
+let state = { xp: 0, done: MISSIONS.map(() => false), decoderLearned: {}, labCracked: {}, recite: {}, myPoems: {} };
 let sketches = [];
 
 function loadState() {
@@ -1948,6 +1995,8 @@ function loadState() {
         state.done = MISSIONS.map((m, i) => !!loadedDone[i]);
         state.decoderLearned = (parsed.decoderLearned && typeof parsed.decoderLearned === 'object') ? parsed.decoderLearned : {};
         state.labCracked = (parsed.labCracked && typeof parsed.labCracked === 'object') ? parsed.labCracked : {};
+        state.recite = (parsed.recite && typeof parsed.recite === 'object') ? parsed.recite : {};
+        state.myPoems = (parsed.myPoems && typeof parsed.myPoems === 'object') ? parsed.myPoems : {};
       }
     }
   } catch (e) { /* ignore corrupt storage */ }
@@ -1995,6 +2044,125 @@ function addXP(amount) {
   renderXP();
 }
 
+// ══════════════════════ RECITE KITCHEN ══════════════════════
+const POEMS = [{"id": "nirat", "title": "นิราศภูเขาทอง", "en": "Nirat Phu Khao Thong", "author": "Sunthorn Phu", "kind": "Klon (กลอน), a travel poem", "stanzas": [["มาถึงบางธรณีทวีโศก | ยามวิโยคยากใจให้สะอื้น", "โอ้สุธาหนาแน่นเป็นแผ่นพื้น | ถึงสี่หมื่นสองแสนทั้งแดนไตร"], ["เมื่อเคราะห์ร้ายกายเราก็เท่านี้ | ไม่มีที่พสุธาจะอาศัย", "ล้วนหนามเหน็บเจ็บแสบแคบใจ | เหมือนนกไร้รังเร่อยู่เอกา"], ["ถึงเกร็ดย่านบ้านมอญแต่ก่อนเก่า | ผู้หญิงเกล้ามวยงามตามภาษา", "เดี๋ยวนี้มอญถอนไรจุกเหมือนตุ๊กตา | ทั้งผัดหน้าจับเขม่าเหมือนชาวไทย"], ["โอ้สามัญผันแปรไม่แท้เที่ยง | เหมือนอย่างเยี่ยงชายหญิงทิ้งวิสัย", "นี่หรือจิตคิดหมายมีหลายใจ | ที่จิตใครจะเป็นหนึ่งอย่าพึงคิด"], ["ถึงบางพูดพูดดีเป็นศรีศักดิ์ | มีคนรักสถ้อยอร่อยจิต", "แม้นพูดชั่วตัวตายทำลายมิตร | จะชอบผิดในมนุษย์เพราะพูดจา"]], "gists": ["Arriving at Bang Thorani, the poet is so sad he sobs. The wide earth feels too small for his sorrow.", "With such bad luck, he feels there is no place on earth to live. He is like a bird alone with no nest.", "Long ago, Mon women near Kret wore their hair in buns. Now they cut their topknots and powder their faces like Thai women.", "Nothing stays the same. People give up their old ways. Can a heart really keep one mind?", "Good words bring honour and friends. Bad words can ruin friendships. People are judged by how they speak."]}, {"id": "bubpakari", "mine": true, "title": "บุพการี", "en": "Bubpakari", "author": "Angkarn Kalayanapong", "kind": "Khlong Si Suphap (โคลงสี่สุภาพ)", "gists": []}];
+let rcView = 'list', rcPoem = null, rc = null, rcBanner = '';
+function rcEsc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function rcParts(l) { const p = l.split('|').map(x => x.trim()).filter(Boolean); return p.length ? p : [l.trim()]; }
+function rcStanzas(p) {
+  if (p.mine) {
+    const txt = (state.myPoems && state.myPoems[p.id]) || '';
+    return txt.split(/\n\s*\n/).map(b => b.split('\n').map(x => x.trim()).filter(Boolean)).filter(b => b.length);
+  }
+  return p.stanzas;
+}
+function rcRec(p) { if (!state.recite[p.id]) state.recite[p.id] = { mastered: {}, all: false }; return state.recite[p.id]; }
+function rcMastered(p) { const m = rcRec(p).mastered; return Object.keys(m).filter(k => m[k] && Number(k) < rcStanzas(p).length).length; }
+function rcTotal() { return POEMS.reduce((n, p) => n + rcStanzas(p).length, 0); }
+function rcDone() { return POEMS.reduce((n, p) => n + rcMastered(p), 0); }
+function rcShuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function rcSpeak(text) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/\|/g, ' ')); u.lang = 'th-TH'; u.rate = 0.8; speechSynthesis.speak(u); } catch (e) {} }
+function openRecite() { rcView = 'list'; rcBanner = ''; showScreen('recite'); rcRender(); }
+function reciteBack() {
+  if (rcView === 'practice') rcView = 'poem';
+  else if (rcView === 'poem' || rcView === 'edit') rcView = (rcView === 'edit' ? 'poem' : 'list');
+  else { showScreen('home'); return; }
+  rcRender();
+}
+function rcRender() {
+  const T = document.getElementById('recite-title'), S = document.getElementById('recite-sub'), C = document.getElementById('recite-content');
+  if (rcView === 'list') { T.textContent = '🎤 Recite Kitchen'; S.textContent = 'Learn a verse, then say it from memory'; C.innerHTML = rcListHtml(); }
+  else if (rcView === 'poem') { T.textContent = '🎤 ' + rcPoem.title; S.textContent = rcPoem.en + ' · ' + rcPoem.author; C.innerHTML = rcPoemHtml(); }
+  else if (rcView === 'edit') { T.textContent = '✏️ ' + rcPoem.title; S.textContent = 'Paste the poem from the book'; C.innerHTML = rcEditHtml(); }
+  else { T.textContent = '🎤 ' + rcPoem.title; S.textContent = rc.idx === 'all' ? 'Whole poem' : 'Verse ' + (rc.idx + 1); C.innerHTML = rcStageHtml(); }
+}
+function rcListHtml() {
+  return POEMS.map(p => {
+    const n = rcStanzas(p).length;
+    return `<div class="rc-card" onclick="rcOpenPoem('${p.id}')"><div class="rc-title">${rcEsc(p.title)}</div><div class="rc-sub">${rcEsc(p.en)} · ${rcEsc(p.author)}</div><div class="rc-sub">${rcEsc(p.kind)}</div><div class="rc-sub">${n ? rcMastered(p) + ' / ' + n + ' verses learned' : 'Paste the text from your book to start'}</div></div>`;
+  }).join('') + '<div class="rc-sub" style="text-align:center">Exam tip: say each verse out loud. Your mouth remembers more than your eyes.</div>';
+}
+function rcOpenPoem(id) { rcPoem = POEMS.find(p => p.id === id); rcView = (rcPoem.mine && !rcStanzas(rcPoem).length) ? 'edit' : 'poem'; rcRender(); }
+function rcPoemHtml() {
+  const st = rcStanzas(rcPoem), rec = rcRec(rcPoem), all = rcMastered(rcPoem) === st.length && st.length > 0;
+  let h = rcBanner ? `<div class="rc-banner">${rcBanner}</div>` : ''; rcBanner = '';
+  h += '<div class="rc-grid">' + st.map((s, i) => `<button class="rc-chip ${rec.mastered[i] ? 'done' : ''}" onclick="rcStart(${i})">Verse ${i + 1} ${rec.mastered[i] ? '✅' : ''}</button>`).join('') + '</div>';
+  h += `<div style="margin-top:14px"><button class="rc-chip ${rec.all ? 'done' : (all ? '' : 'locked')}" ${all ? '' : 'disabled'} onclick="rcStart('all')">${rec.all ? '🏆 Whole poem ✅' : (all ? '🏆 Whole poem' : '🔒 Whole poem (learn every verse first)')}</button></div>`;
+  if (rcPoem.mine) h += '<div style="margin-top:14px"><button class="rc-btn" onclick="rcView=\'edit\';rcRender()">✏️ Edit the text</button></div>';
+  return h;
+}
+function rcEditHtml() {
+  return `<div class="rc-sub" style="margin-bottom:10px">Copy the poem from the book. One line per row. Leave an empty row between verses. Put | between the two halves of a line (optional).</div><textarea class="rc-area" id="rc-text">${rcEsc((state.myPoems && state.myPoems[rcPoem.id]) || '')}</textarea><div style="margin-top:12px"><button class="rc-btn go" onclick="rcSaveText()">💾 Save</button></div>`;
+}
+function rcSaveText() { state.myPoems[rcPoem.id] = document.getElementById('rc-text').value; saveState(); rcView = rcStanzas(rcPoem).length ? 'poem' : 'edit'; rcRender(); }
+function rcStart(idx) {
+  const st = rcStanzas(rcPoem), lines = idx === 'all' ? [].concat.apply([], st) : st[idx];
+  rc = { idx, lines, stage: idx === 'all' ? 4 : 1, opts: {}, filled: {}, wrong: {}, tiles: null, used: {}, pos: 0, reveal: false };
+  rcView = 'practice'; rcRender();
+}
+function rcStageHtml() {
+  const icons = ['👀', '🧩', '🔀', '🗣️'];
+  let h = '<div class="rc-steps">' + icons.map((ic, i) => `<div class="rc-step ${rc.stage === i + 1 ? 'on' : (rc.stage > i + 1 ? 'past' : '')}">${ic}</div>`).join('') + '</div>';
+  const lines = rc.lines;
+  if (rc.stage === 1) {
+    h += '<div class="rc-sub" style="text-align:center;margin-bottom:8px">👀 Read it twice, out loud</div>';
+    h += lines.map(l => `<div class="rc-line">${rcParts(l).map(rcEsc).join('<span class="rc-gap"></span>')}</div>`).join('');
+    const g = rcPoem.gists && rc.idx !== 'all' ? rcPoem.gists[rc.idx] : '';
+    if (g) h += `<div class="rc-gist">💡 ${rcEsc(g)}</div>`;
+    h += (window.speechSynthesis ? `<button class="rc-btn" onclick="rcSpeak(rc.lines.join(' '))">🔊 Listen</button> ` : '') + '<button class="rc-btn go" onclick="rc.stage=2;rcRender()">Next ▶</button>';
+  } else if (rc.stage === 2) {
+    const pool = []; rcStanzas(rcPoem).forEach(s => s.forEach(l => { const p = rcParts(l); pool.push(p[p.length - 1]); }));
+    h += '<div class="rc-sub" style="text-align:center;margin-bottom:8px">🧩 Tap the missing half of each line</div>';
+    let allOk = true;
+    lines.forEach((l, li) => {
+      const parts = rcParts(l), ans = parts[parts.length - 1], front = parts.slice(0, -1);
+      if (!rc.opts[li]) rc.opts[li] = rcShuffle([ans].concat(rcShuffle(pool.filter(x => x !== ans)).slice(0, 2)));
+      if (!rc.filled[li]) allOk = false;
+      h += `<div class="rc-line">${front.map(rcEsc).join('<span class="rc-gap"></span>')}${front.length ? '<span class="rc-gap"></span>' : ''}<span class="rc-slot ${rc.filled[li] ? 'ok' : ''}">${rc.filled[li] ? rcEsc(ans) : '＿＿＿'}</span></div>`;
+      if (!rc.filled[li]) h += '<div class="rc-opts">' + rc.opts[li].map((o, k) => `<button class="rc-opt ${rc.wrong[li + '_' + k] ? 'bad' : ''}" onclick="rcPick(${li},${k})">${rcEsc(o)}</button>`).join('') + '</div>';
+    });
+    if (allOk) h += '<button class="rc-btn go" onclick="rc.stage=3;rcRender()">Next ▶</button>';
+  } else if (rc.stage === 3) {
+    const units = [].concat.apply([], lines.map(rcParts));
+    if (!rc.tiles) rc.tiles = rcShuffle(units.map((u, i) => i));
+    h += '<div class="rc-sub" style="text-align:center;margin-bottom:8px">🔀 Tap the pieces in the right order</div>';
+    h += `<div class="rc-line" style="min-height:3em">${units.slice(0, rc.pos).map(rcEsc).join('<span class="rc-gap"></span>') || '…'}</div><div class="rc-opts">`;
+    rc.tiles.forEach(ti => { h += `<button class="rc-tile ${rc.used[ti] ? 'used' : ''}" id="rct-${ti}" onclick="rcTile(${ti})">${rcEsc(units[ti])}</button>`; });
+    h += '</div>';
+    if (rc.pos >= units.length) h += '<button class="rc-btn go" onclick="rc.stage=4;rcRender()">Next ▶</button>';
+  } else {
+    h += '<div class="rc-sub" style="text-align:center;margin-bottom:8px">🗣️ Say it out loud from the clues. Then check.</div>';
+    let firstOfStanza = new Set();
+    if (rc.idx === 'all') { let n = 0; rcStanzas(rcPoem).forEach(s => { firstOfStanza.add(n); n += s.length; }); }
+    h += lines.map((l, li) => {
+      const parts = rcParts(l);
+      if (rc.reveal) return `<div class="rc-line">${parts.map(rcEsc).join('<span class="rc-gap"></span>')}</div>`;
+      const cue = rc.idx === 'all' ? (firstOfStanza.has(li) ? rcEsc(parts[0]) + ' …' : '…') : rcEsc(parts[0]) + (parts.length > 1 ? ' …' : '');
+      return `<div class="rc-line" style="opacity:.85">${cue}</div>`;
+    }).join('');
+    if (!rc.reveal) h += '<button class="rc-btn go" onclick="rc.reveal=true;rcRender()">👀 Check</button>';
+    else h += '<div class="rc-sub" style="margin-bottom:8px">Did you say it right?</div><button class="rc-btn go" onclick="rcMaster()">✅ I got it</button> <button class="rc-btn" onclick="rcAgain()">🔁 Not yet</button>';
+  }
+  return h;
+}
+function rcPick(li, k) {
+  const parts = rcParts(rc.lines[li]), ans = parts[parts.length - 1];
+  if (rc.opts[li][k] === ans) rc.filled[li] = true; else rc.wrong[li + '_' + k] = true;
+  rcRender();
+}
+function rcTile(ti) {
+  const units = [].concat.apply([], rc.lines.map(rcParts));
+  if (units[ti] === units[rc.pos]) { rc.used[ti] = true; rc.pos++; rcRender(); }
+  else { const b = document.getElementById('rct-' + ti); if (b) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); } }
+}
+function rcAgain() { if (rc.idx === 'all') { rc.reveal = false; } else { rc.stage = 1; rc.opts = {}; rc.filled = {}; rc.wrong = {}; rc.tiles = null; rc.used = {}; rc.pos = 0; rc.reveal = false; } rcRender(); }
+function rcMaster() {
+  const rec = rcRec(rcPoem);
+  if (rc.idx === 'all') { if (!rec.all) { rec.all = true; addXP(60); rcBanner = '🏆 Whole poem done! +60 XP'; } else rcBanner = '🏆 Great recital!'; }
+  else { if (!rec.mastered[rc.idx]) { rec.mastered[rc.idx] = true; addXP(20); rcBanner = '🎉 Verse learned! +20 XP'; } else rcBanner = '🎉 Nice, still strong!'; }
+  saveState(); rcView = 'poem'; rcRender();
+}
+
 // ══════════════════════ NAVIGATION ══════════════════════
 
 function showScreen(id) {
@@ -2034,6 +2202,10 @@ function renderHome() {
       totalInRoom = deck.length;
       doneInRoom = deck.filter(c => state.decoderLearned[c.id]).length;
       tagWord = 'decoded';
+    } else if (r.type === 'recite') {
+      totalInRoom = rcTotal();
+      doneInRoom = rcDone();
+      tagWord = 'verses';
     } else if (r.type === 'lab') {
       totalInRoom = PROSODY_LAB.length;
       doneInRoom = PROSODY_LAB.filter(s => state.labCracked[s.id]).length;
@@ -2064,6 +2236,10 @@ function openRoom(key) {
   const room = ROOMS.find(r => r.key === key);
   if (room.type === 'decoder') {
     openDecoder(key);
+    return;
+  }
+  if (room.type === 'recite') {
+    openRecite();
     return;
   }
   if (room.type === 'lab') {

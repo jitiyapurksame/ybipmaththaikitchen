@@ -144,7 +144,7 @@
       course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 12, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
       course('lit', 'Literature',    '🎭', litDone, 4, true, 'thai-literature-y8-t1.html', { sub: '4 classic texts' })
     ] }, { title: 'Year 8 · Term 2', courses: [
-      course('lit2', 'Literature T2', '🎭', lit2Done, 2, true, 'thai-literature-y8-t2.html', { sub: 'Midterm: 2 texts (final to come)' })
+      course('lit2', 'Literature T2', '🎭', lit2Done, 7, true, 'thai-literature-y8-t2.html', { sub: 'Midterm 2 + Final 5 texts' })
     ] }] };
   }
 
