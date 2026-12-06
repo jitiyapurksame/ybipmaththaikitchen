@@ -141,9 +141,10 @@
     var lit2Done = Array.isArray(lit2.done) ? lit2.done.filter(Boolean).length : 0;
     return { id: 'thai-writing', short: 'Writing', title: 'Thai Writing & Literature', e: '🇹🇭', href: 'thai-writing-lab.html', sections: [{ title: 'Year 8 · Term 1 and any term', courses: [
       course('wt', 'Writing Types',  '📚', cnt(rw.writingTypes), 10, true, 'thai-writing-types-y8-t1.html', { sub: '10 kinds of writing' }),
-      course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 12, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
+      course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 18, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
       course('lit', 'Literature',    '🎭', litDone, 4, true, 'thai-literature-y8-t1.html', { sub: '4 classic texts' })
     ] }, { title: 'Year 8 · Term 2', courses: [
+      course('wt2', 'Writing Types T2', '📝', cnt((J('thai-wt-state-y8t2') || {}).writingTypes), 3, true, 'thai-writing-types-y8-t2.html', { sub: 'Analyse · summarise · name the type' }),
       course('lit2', 'Literature T2', '🎭', lit2Done, 7, true, 'thai-literature-y8-t2.html', { sub: 'Midterm 2 + Final 5 texts' })
     ] }] };
   }
