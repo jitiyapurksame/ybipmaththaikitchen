@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+  ╔══ KITCHEN NINJA APP CARD ═════════════════════════════════════════
+  ║ app id   : thai-readwrite-t2   subject: Thai   (Reading in daily life + Writing opinions, from the 2nd textbook)
+  ║ year/term: Year 8 · Term 2   (file name pattern: <subject>-<app>-y<year>-t<term>.html)
+  ║ saves to : thai-rw-state-y8t2   { xp, done:{id:true}, stars:{id:n}, wrote:{id:true} }
+  ║ Missions are in MISSIONS (data only). Add new missions at the END. Item types: mc, order. Learn cards may carry a bar model.
+  ║ Hub: Thai → Term 2 row. Menu Book: course 'rw2' in kn-dishes.js (n = MISSIONS.length). Back link → index.html#thai.
+  ║ Thai text is a DRAFT until the parent has checked it.
+  ╚═══════════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Thai Read & Write · Term 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Bangers&family=Sarabun:wght@400;600;700;800&display=swap');
+:root{--bg:#201410;--s:#32211a;--s2:#291a13;--bd:#5a3d26;--tx:#fbeee0;--mu:#c2a68a;--gold:#f4b400;--ac:#e8482c;--ok:#16a34a;--bad:#f97316;--A:#38bdf8;--B:#a855f7}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito','Sarabun',sans-serif;background:radial-gradient(ellipse at top,#3a2418 0%,var(--bg) 55%,#150d0a 100%);color:var(--tx);min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+.screen{display:none;min-height:100vh;flex-direction:column}.screen.on{display:flex}
+.wrap{padding:0 18px 36px;max-width:640px;width:100%;margin:0 auto}
+.top{padding:24px 18px 6px;text-align:center;position:relative}
+.hq{position:absolute;top:14px;left:14px;font-size:.7rem;font-weight:800;color:var(--mu);text-decoration:none;background:var(--s);border:1px solid var(--bd);border-radius:999px;padding:5px 10px}
+.title{font-family:'Bangers',cursive;font-size:1.9rem;letter-spacing:1.5px;background:linear-gradient(135deg,#facc15,var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;margin-top:8px}
+.sub{font-size:.8rem;color:var(--mu);margin:6px auto 0;max-width:460px}
+.badge{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid #f4b942;border-radius:999px;font-size:.72rem;font-weight:800;color:#f4b942}
+.prog{font-size:.78rem;color:var(--gold);font-weight:800;text-align:center;margin-top:10px}
+.bar{height:8px;background:var(--s2);border-radius:99px;margin:8px auto 0;max-width:320px;overflow:hidden;border:1px solid var(--bd)}.bar i{display:block;height:100%;background:linear-gradient(90deg,#facc15,var(--ac));width:0}
+.wl{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 4px}
+.wd{font-size:.76rem;color:var(--mu);margin-bottom:10px;line-height:1.4}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:9px}
+.card:active{transform:scale(.98)}.card .e{font-size:1.7rem}.card .b{flex:1;min-width:0}
+.card .th{font-family:'Sarabun';font-weight:800;font-size:.98rem}.card .en{font-size:.74rem;color:var(--mu);margin-top:2px}
+.card .st{font-size:.95rem;white-space:nowrap}
+.back{display:inline-block;font-size:.7rem;font-weight:800;color:var(--mu);background:var(--s);border:1px solid var(--bd);border-radius:999px;padding:5px 10px;margin:18px 0 10px;cursor:pointer}
+.mh{display:flex;align-items:center;gap:10px}.mh .e{font-size:2rem}.mh .th{font-family:'Sarabun';font-weight:800;font-size:1.25rem}.mh .en{font-size:.78rem;color:var(--mu)}
+.steps{display:flex;gap:4px;margin:12px 0}.steps i{flex:1;height:6px;border-radius:9px;background:var(--s2);border:1px solid var(--bd)}.steps i.d{background:var(--gold);border-color:var(--gold)}.steps i.n{background:var(--ac);border-color:var(--ac)}
+.panel{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:15px 16px;margin-top:8px;font-size:.9rem;line-height:1.6}
+.panel h3{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.thbox{font-family:'Sarabun';font-weight:700;font-size:1rem;background:var(--s2);border-left:4px solid var(--gold);border-radius:8px;padding:9px 12px;margin:9px 0;line-height:1.6;color:#ffe9b8}
+.terms{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{font-family:'Sarabun';font-size:.82rem;font-weight:800;padding:6px 11px;border-radius:12px;border:1.5px solid var(--gold);color:var(--gold);background:var(--s2);cursor:pointer;line-height:1.25}
+.chip small{display:block;font-family:'Nunito';font-size:.62rem;font-weight:700;color:var(--mu)}
+.chip:active{transform:scale(.96)}
+.btn{background:var(--s2);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:11px 18px;font-size:.85rem;font-weight:800;cursor:pointer;font-family:'Nunito'}
+.btn.p{background:linear-gradient(135deg,#facc15,var(--ac));color:#2a1208;border:none}.btn:active{transform:scale(.96)}
+.row{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.q{font-size:1rem;font-weight:800;line-height:1.5;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--s2);border:2px solid var(--bd);color:var(--tx);border-radius:13px;padding:12px 14px;margin-top:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Nunito','Sarabun';line-height:1.4}
+.opt:active{transform:scale(.98)}.opt.ok{border-color:var(--ok);background:#16301f}.opt.no{border-color:var(--bad);background:#3a2012}.opt.off{opacity:.5;pointer-events:none}
+.why{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:.84rem;line-height:1.55;background:var(--s2);border:1px dashed var(--bd)}
+.slots{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.slot{border:2px dashed var(--bd);border-radius:12px;padding:9px 12px;font-size:.85rem;font-weight:700;min-height:40px;display:flex;gap:8px;align-items:center}
+.slot b{color:var(--gold)}.slot.f{border-style:solid;border-color:var(--ok);background:#16301f}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ta{width:100%;font-family:'Sarabun','Nunito';font-size:1rem;font-weight:600;background:var(--s2);border:2px solid var(--bd);border-radius:12px;padding:11px 13px;color:var(--tx);resize:vertical;height:66px;-webkit-user-select:text;user-select:text}
+.ta:focus{outline:none;border-color:#facc15}
+.wl2{font-size:.8rem;font-weight:800;margin:14px 0 6px}
+.st2{display:inline-block;font-family:'Sarabun';font-size:.8rem;font-weight:800;padding:5px 11px;border-radius:999px;border:1.5px dashed var(--gold);color:var(--gold);background:var(--s2);cursor:pointer;margin-bottom:7px;margin-right:5px}
+.big{font-size:2.4rem;text-align:center;margin:6px 0}.cen{text-align:center}
+.note{font-size:.7rem;color:var(--mu);margin-top:14px;text-align:center;line-height:1.5}
+.notebtn{position:sticky;top:8px;z-index:5;display:flex;justify-content:flex-end;margin:6px 0}
+.notebtn .btn{background:#4a2f1d;border-color:var(--gold);color:var(--gold);box-shadow:0 2px 10px #0008;padding:8px 14px;font-size:.78rem}
+.notes{background:#2a1a12;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin:4px 0 10px;font-size:.84rem;line-height:1.55}
+.notes h4{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.notes .nc{border-top:1px dashed var(--bd);padding:8px 0}.notes .nc:first-of-type{border-top:0}.notes .nc b.t{display:block;font-size:.9rem;margin-bottom:3px}
+.pick{display:block;width:100%;text-align:left;background:var(--s2);border:2px solid var(--bd);border-radius:13px;padding:9px 12px;margin-bottom:7px;color:var(--tx);cursor:pointer;font-family:'Nunito'}
+.pick:active{transform:scale(.98)}.pick.on{border-color:var(--ok);background:#16301f}
+.pick .pt{font-family:'Sarabun';font-weight:800;font-size:1rem;line-height:1.5}
+.pick .pr{font-size:.76rem;color:#ffd98a;font-style:italic;margin-top:1px}.pick .pe{font-size:.76rem;color:var(--mu);margin-top:2px}
+.pick .sp{float:right;font-size:1rem;padding:2px 6px}
+.pk{font-size:.72rem;font-weight:800;color:var(--gold);margin:6px 0}
+svg.bm{width:100%;max-width:420px;display:block;margin:10px auto}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="home">
+  <div class="top">
+    <a href="index.html#thai" class="hq">← Thai Kitchen</a>
+    <div class="title">READ &amp; WRITE<br>TERM 2</div>
+    <div class="sub">Read like a chef reads a recipe. Write opinions like a scientist writes a lab report.</div>
+    <div class="badge">📅 Year 8 · Term 2</div>
+    <div class="prog" id="prog"></div><div class="bar"><i id="barfill"></i></div>
+  </div>
+  <div class="wrap" id="list"></div>
+</div>
+
+<div class="screen" id="mis"><div class="wrap" id="misBody"></div></div>
+
+<script>
+var KEY='thai-rw-state-y8t2';
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){s.xp=s.xp||0;s.done=s.done||{};s.stars=s.stars||{};s.wrote=s.wrote||{};return s}}catch(e){}return{xp:0,done:{},stars:{},wrote:{}}}
+var S=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ───────── DATA ─────────  mc: {q,th?,o:[...],a:index,y:why}   order: {q,order:[...correct order],y}
+// W = world: A = Reading in daily life (Unit 2), B = Writing opinions from media (Unit 3)
+var WORLDS={
+ A:{t:'World A · Reading in Daily Life',d:'Unit 2 of the textbook. Learn to read for the main dish, read hidden meanings, follow manuals and keep good reading manners.',c:'var(--A)'},
+ B:{t:'World B · Writing Opinions',d:'Unit 3 of the textbook. An opinion is a lab report: facts first, then your thought, with reasons.',c:'var(--B)'}};
+
+var MISSIONS=[
+{id:'a1',w:'A',e:'🎯',th:'อ่านจับใจความสำคัญ',en:'Main Idea Hunt',
+ terms:[['ใจความสำคัญ','jai-khwaam sam-khan','main idea'],['ใจความรอง / ขยาย','jai-khwaam rong / kha-yaai','supporting idea'],['ย่อหน้า','yo-naa','paragraph']],
+ learn:[
+  {t:'A paragraph is a dish',b:'A <b>paragraph (ย่อหน้า)</b> is one dish. The <b>main idea (ใจความสำคัญ)</b> is the main ingredient. Take it out and nobody knows what the dish is. The <b>supporting ideas (ใจความรอง / ขยาย)</b> are sauce and garnish. They make it clearer, but you could serve the dish without them.'},
+  {t:'One paragraph = one main point',b:'The book says each paragraph has <b>only one</b> main point. Sometimes the writer never writes it as one neat sentence. Then <b>you</b> catch it and say it in your own words.'},
+  {t:'Book example: the vaccine',th:'วัคซีน (Vaccine) คือ สารชนิดหนึ่งที่ฉีดเข้าไปร่างกาย เพื่อสร้างภูมิคุ้มกันโรคต่าง ๆ',b:'A vaccine is a substance injected into the body to build protection against diseases. ← <b>main idea</b> (first sentence). Later sentences say there are 2 kinds and that the body builds protection. ← <b>supporting</b>.'}],
+ quiz:[
+  {q:'Vaccine paragraph. Which is the MAIN idea?',o:['A vaccine is a substance injected to build protection against diseases','Vaccines come in 2 kinds','After the injection the body builds protection'],a:0,y:'It tells you what the thing IS. The other two add extra details (supporting ideas).'},
+  {q:'Cooking paragraph: “Fried rice is a dish made by stir-frying cooked rice in a hot pan. Cooks add egg, garlic or vegetables. Day-old rice works best because it is dry.” Main idea?',o:['Fried rice is made by stir-frying cooked rice in a hot pan','Day-old rice is dry','Cooks add egg'],a:0,y:'The first sentence is the main ingredient. Egg and dry rice are garnish.'},
+  {q:'If you take OUT the main idea, what happens to the reader?',o:['The reader gets confused','Nothing changes','The reader understands better'],a:0,y:'Main idea = main ingredient. Without it the dish makes no sense.'},
+  {q:'How many main points does ONE paragraph have, according to the book?',o:['Only one','Two','As many as sentences'],a:0,y:'Each paragraph has one main point (ประเด็นสำคัญเพียงประเด็นเดียว).'},
+  {q:'Which one is “garnish” (ใจความรอง)?',o:['Details that make the main idea clearer','The sentence the whole paragraph is about','The title of the book'],a:0,y:'Supporting ideas extend and explain the main idea.'}]},
+
+{id:'a2',w:'A',e:'🔎',th:'ใจความอยู่ตรงไหน',en:'Where Is the Main Idea Hiding?',
+ terms:[['ต้นย่อหน้า','ton yo-naa','start of paragraph'],['ท้ายย่อหน้า','thaai yo-naa','end of paragraph']],
+ learn:[
+  {t:'Start, middle or end',b:'Usually the main idea sits at the <b>start</b> of the paragraph. Sometimes it sits at the <b>end</b>. Details can come after it, before it, or both sides.'},
+  {t:'Book example: the cat',b:'In the book’s cat paragraph the main idea is at the <b>END</b>: the writer is jealous of the cat and thinks Mum loves the cat more than him. All the earlier sentences are details that lead to that.'},
+  {t:'Chef’s trick (our tip)',b:'Read the <b>first</b> sentence. Read the <b>last</b> sentence. Ask: which one could all the others belong to? That one is the main idea.'}],
+ quiz:[
+  {q:'“Every good soup starts with a strong stock. Cooks simmer bones for hours. They add onion and ginger. Then they skim the foam.” Where is the main idea?',o:['At the start','In the middle','At the end'],a:0,y:'“Strong stock first” is the point. The rest is how to do it.'},
+  {q:'“The pan was hot. Oil shimmered. Garlic hit it with a loud sizzle. Steam filled the kitchen. Dinner was almost ready.” Where is the main idea?',o:['At the start','In the middle','At the end'],a:2,y:'All the sizzle and steam details lead to the last sentence: dinner was almost ready.'},
+  {q:'The book’s cat paragraph: where is the main idea?',o:['At the end (the writer is jealous of the cat)','At the start (cats are cute)','In the middle'],a:0,y:'The author finishes by saying he is jealous. That is the point of the paragraph.'},
+  {q:'No sentence says the main idea clearly. What do you do?',o:['Say it in your own words','Give up','Copy the longest sentence'],a:0,y:'The book says the reader catches it and puts it in his own words.'}]},
+
+{id:'a3',w:'A',e:'📋',th:'หลักการอ่านจับใจความ',en:'Recipe Order: 4 Reading Steps',
+ terms:[['ใคร ทำอะไร กับใคร ที่ไหน เมื่อไร อย่างไร ทำไม','khrai tham-arai gap-khrai thii-nai meua-rai yaang-rai tham-mai','who, what, with whom, where, when, how, why']],
+ learn:[
+  {t:'Read the whole recipe card first',b:'<b>Step 1 · Survey.</b> Look at the title, the contents, the intro and the author. Then catch: who, what, with whom, where, when, how, why.'},
+  {t:'Steps 2 and 3',b:'<b>Step 2 · Purpose.</b> Why am I reading? For fun, to learn, or to get smarter? Ask questions first.<br><b>Step 3 · Background.</b> Use what you already know. If a word is new, check a dictionary or ask someone who knows.'},
+  {t:'Step 4 · Review',b:'Ask yourself review questions, write down interesting details, then write a short summary in <b>your own words</b>.'}],
+ quiz:[
+  {q:'Put the 4 reading steps in order.',order:['Survey the book: title, contents, intro','Set a purpose and ask questions','Use background knowledge, look up new words','Review and write a summary in your own words'],y:'Like cooking: read the card, decide the dish, check unknown ingredients, then taste and review.'},
+  {q:'You meet a word you do not know. Best move?',o:['Check a dictionary or ask someone who knows','Skip the whole page','Guess and never check'],a:0,y:'Step 3 of the book: look up the meaning or ask.'},
+  {q:'“I am reading to find out how fish sauce is made.” Which step is this?',o:['Set a purpose','Survey','Review'],a:0,y:'Knowing WHY you read makes reading faster and clearer.'},
+  {q:'Why write a summary at the end?',o:['To keep the main points in your own words','To make the page look full','To copy the book'],a:0,y:'Your own words show you really understood.'}]},
+
+{id:'a4',w:'A',e:'🐊',th:'ใจความสำคัญหลายย่อหน้า',en:'A Whole Story, Many Paragraphs',
+ terms:[['เอกภาพ','ek-ka-phaap','unity: one story'],['สัมพันธภาพ','sam-phan-tha-phaap','connected: each part follows the last'],['สารัตถภาพ','saa-rat-tha-phaap','emphasis: the key point is stressed']],
+ learn:[
+  {t:'Many paragraphs, many main ideas',b:'A long text has many paragraphs. Each has its own main idea. Line the main ideas up in order. Together they should have:<br>• <b>เอกภาพ</b> unity: all about one story<br>• <b>สัมพันธภาพ</b> connection: one leads to the next<br>• <b>สารัตถภาพ</b> emphasis: the key point stands out'},
+  {t:'Book example: the crocodile tale (จระเข้สามพัน)',b:'The folk tale has 5 paragraphs, so 5 main ideas:<br>1. An old couple lived by the Suphanburi river.<br>2. A merchant asked Grandpa to buy a baby crocodile for 3,000 baht.<br>3. Grandpa bought it and raised it well, until it was too big for its pen.<br>4. One day an accident happened by the water and Grandpa was lost.<br>5. People told the story on, taught not to raise a fierce animal, and the area got the name <b>Tambon Chorakhe Sam Phan</b>.<br><span style="color:var(--mu);font-size:.78rem">(I softened part 4 for you. The book has more detail.)</span>'}],
+ quiz:[
+  {q:'Put the 5 main ideas of the crocodile tale in order.',order:['An old couple lived by the river','A merchant asked Grandpa to buy a baby crocodile','Grandpa raised it until it was too big for its pen','An accident happened by the water','People told the tale on and named the area'],y:'Each main idea leads to the next. That is สัมพันธภาพ.'},
+  {q:'What does เอกภาพ (unity) mean?',o:['Everything is about one story','Every paragraph is long','Every sentence rhymes'],a:0,y:'Unity = one topic, one story.'},
+  {q:'Which main idea BREAKS the unity of the crocodile tale?',o:['Grandpa’s favourite soup is tom yum','Grandpa raised the crocodile','The merchant asked Grandpa to buy it'],a:0,y:'Soup has nothing to do with the tale. A main idea must fit the one story.'},
+  {q:'สารัตถภาพ means the text…',o:['stresses its key point','is very short','has pictures'],a:0,y:'Emphasis: the most important point stands out. In this tale it is the lesson about dangerous animals.'}]},
+
+{id:'a5',w:'A',e:'🥭',th:'โดยตรง และ โดยนัย',en:'Direct or Implied?',
+ terms:[['โดยตรง','doi-trong','direct meaning'],['โดยนัย','doi-nai','implied meaning'],['เปลือก','pleuak','peel / outside']],
+ learn:[
+  {t:'Dictionary meaning vs hidden meaning',b:'<b>โดยตรง (direct)</b> = the dictionary meaning. You understand it at once.<br><b>โดยนัย (implied)</b> = the hidden meaning. You find it from context, tone and the situation. Different readers can find slightly different ones.'},
+  {t:'Chef’s picture',b:'A mangosteen has a rough, dark <b>peel (เปลือก)</b>, but sweet white fruit inside. Direct meaning = the peel and the fruit. Implied meaning = “do not judge by the outside”.'},
+  {t:'Book example: Rochana chooses Ngo',b:'<b>เงาะ</b> direct = a forest person. Implied = a person who looks plain on the outside.<br><b>ทอง</b> direct = gold, a yellow metal. Implied = a person’s true goodness inside.<br>Rochana picks Ngo, so she looks past the “peel” to the real person.'},
+  {t:'Book example: corruption article',b:'<b>เจ็บป่วย</b> direct = being ill. Implied = something is badly wrong.<br><b>เนื้อร้าย</b> direct = a cancer. Implied = something that destroys.<br><b>เส้นสาย</b> direct = lines in the body. Implied = connections, people who help you get things unfairly.'}],
+ quiz:[
+  {q:'ทอง: which is the IMPLIED meaning in the Rochana poem?',o:['A person’s true goodness inside','A yellow metal','A kind of ring'],a:0,y:'Gold metal is the direct meaning. Goodness inside is the hidden one.'},
+  {q:'เงาะ (implied meaning in the poem)?',o:['Plain looks on the outside','A sweet red fruit','A fast runner'],a:0,y:'Direct = forest person. Implied = unattractive outside.'},
+  {q:'เนื้อร้าย in the corruption article means…',o:['Something that destroys (implied)','A piece of bad pork','A kind of soup'],a:0,y:'Direct = a cancer. The article uses it for something that destroys society.'},
+  {q:'เส้นสาย in that article means…',o:['Connections that help someone unfairly','Noodles in a line','Threads for sewing'],a:0,y:'Direct = lines in the body. Implied = connections, helpers.'},
+  {q:'Kitchen test: “Do not judge a durian by its spikes.” Direct or implied?',o:['Implied: do not judge by outside looks','Direct: do not touch the spikes','Direct: durians are cheap'],a:0,y:'It is not about spikes only. It is a hidden message, like Rochana and Ngo.'}]},
+
+{id:'a6',w:'A',e:'🏷️',th:'อ่านตีความโฆษณา',en:'Read the Label: Interpret an Ad',
+ terms:[['ข้อเท็จจริง','khoo-thet-jing','fact'],['ข้อคิดเห็น','khoo-khit-hen','opinion'],['ปลานิลเต็มคำ','plaa-nin tem-kham','tilapia in every bite']],
+ learn:[
+  {t:'6 steps of interpreting (อ่านตีความ)',b:'1. Read carefully, find the main idea.<br>2. Check direct and implied meaning of words.<br>3. Does the writer use symbols with hidden meaning?<br>4. Separate facts from opinions.<br>5. Think about the situation, tone and the writer’s feeling.<br>6. Put the main ideas in order and conclude in your <b>own words</b>, fairly, with no bias.'},
+  {t:'Book example: a chili-dip ad',th:'“ปลานิลเต็มคำ พริกแซ่บ เต็มสูบ ถึงเครื่องไม่จาง”  น้ำพริกปลานิลหย็อง ตราแสนดี',b:'The ad shows the <b>raw ingredients</b> (tilapia, chili) and uses catchy words to make the dip sound great. It also builds <b>trust</b> and says you can only get this taste “at this one place” (ที่นี่ที่เดียว). Advice on the pack: eat it with rice, and beware moisture.'}],
+ quiz:[
+  {q:'In the ad, which part tells you what the dip is made from?',o:['The picture and words about tilapia and chili','The thumbs-up sign','The blue tray'],a:0,y:'The ad shows the raw ingredients (วัตถุดิบ) to tell you what you get.'},
+  {q:'“Only available from here.” What is the ad trying to do?',o:['Build trust so you buy THIS brand','Teach you to cook','Warn you about spicy food'],a:0,y:'The writer wants you to believe only this brand has the taste.'},
+  {q:'“Beware moisture” on a dried-fish dip pack. In the kitchen it means…',o:['Keep it dry and close the lid','Pour water in','Freeze it in a bowl'],a:0,y:'Damp food spoils faster. Read the advice, do not guess.'},
+  {q:'Which is a catchy CLAIM, not a proven fact?',o:['“Full of tilapia in every bite”','The jar has a label','The dip is brown'],a:0,y:'Ads use strong words to attract you. Step 4: ask what is fact and what is a claim.'}],
+ write:{p:'Think of a snack or drink ad you like. Write something for each box. Any try counts!',b:[['What is it made from? (ingredients)','มันทำจาก'],['What catchy words does the ad use?','คำที่ใช้ดึงดูดคือ'],['What do I think? Is it believable?','ผมคิดว่า']]}},
+
+{id:'a7',w:'A',e:'🔧',th:'อ่านคู่มือ ปฏิบัติตาม',en:'Manual Master',
+ terms:[['เอกสารคู่มือ','ek-ga-saan khuu-meu','manual'],['ข้อควรระวัง','khoo-khuan-ra-wang','warning / precautions']],
+ learn:[
+  {t:'3 rules for manuals',b:'1. Read <b>carefully</b> to understand what to do and how. Never guess.<br>2. If you do not understand, <b>ask</b> someone who knows or call the call centre.<br>3. Do the steps <b>one by one</b>. Skimming can hurt you and other people.'},
+  {t:'Book example: installing a TV',b:'Keep it near a power socket. Put it on a strong table or wall. Do not put it where it shakes. Do not install it near an air conditioner (damp can ruin the screen). Do not block the air vents. Experts should do wall mounting.'},
+  {t:'Bar model: air space (Singapore style!)',b:'The TV diagram says: leave <b>10 cm</b> on each side. Draw it before you solve it:',bar:[['10',1,'#38bdf8'],['TV 100 cm',6,'#f4b400'],['10',1,'#38bdf8']]}],
+ quiz:[
+  {q:'A TV is 100 cm wide. The manual says leave 10 cm on each side. How much wall width do you need? (Use the bar.)',o:['110 cm','120 cm','130 cm','100 cm'],a:1,y:'10 + 100 + 10 = 120 cm.'},
+  {q:'The TV is 60 cm tall. The manual says 30 cm free above and 10 cm free below. How much height do you need?',o:['70 cm','90 cm','100 cm','110 cm'],a:2,y:'30 + 60 + 10 = 100 cm. Draw 3 bars and add.'},
+  {q:'Kitchen version: your air fryer manual says leave 10 cm of air around it. You push it into a closed cupboard. Mistake?',o:['Yes: the air vents are blocked, heat cannot escape','No: cupboards are safe','No: the manual does not matter'],a:0,y:'Same rule as the TV: never block the air vents.'},
+  {q:'You do not understand step 4 of a manual. You…',o:['Ask someone who knows or call the call centre','Skip step 4','Guess'],a:0,y:'Rule 2: if you do not understand, ask.'}]},
+
+{id:'a8',w:'A',e:'🍽️',th:'มารยาทการอ่าน',en:'Kitchen Manners = Reading Manners',
+ terms:[['มารยาทการอ่าน','maa-ra-yaat gaan aan','reading manners']],
+ learn:[
+  {t:'7 reading manners',b:'1. Read quietly when not reading to others (especially in the library).<br>2. Read at the right time (not during a talk or lesson).<br>3. Treat books gently: do not fold, tear or draw on them.<br>4. Do not take other people’s books without asking.<br>5. Do not read other people’s private writing, like a diary, without permission.<br>6. Do not eat while reading. The book gets greasy and dirty.<br>7. Follow the rules of the library or reading place.'},
+  {t:'Why it matters',b:'People live in groups. If one person has bad manners, everyone is affected. Good readers need good manners, not only good skills.'}],
+ quiz:[
+  {q:'Noodles in one hand, your library book in the other. Which manner is broken?',o:['Do not eat while reading','Read quietly','Ask before borrowing'],a:0,y:'Manner 6: food makes the book greasy and dirty.'},
+  {q:'You fold the corner of a page to mark your place.',o:['Treat books gently','Right time','Follow the place’s rules'],a:0,y:'Manner 3: no folding or tearing. Use a bookmark.'},
+  {q:'You read your sister’s diary while she is at school.',o:['Do not read private writing without permission','Read quietly','No eating'],a:0,y:'Manner 5: private writing is private.'},
+  {q:'You read aloud loudly in the library.',o:['Read quietly','Do not fold pages','Do not borrow'],a:0,y:'Manner 1: loud reading disturbs everyone.'},
+  {q:'You pick up a friend’s comic from his desk and walk off.',o:['Ask before borrowing','No eating','Right time'],a:0,y:'Manner 4: always ask first.'}],
+ write:{p:'The textbook asks: “If you don’t read books, what will you know?” (นายไม่อ่านหนังสือ นายจะรู้อะไร). Write what YOU think.',b:[['My opinion (start with ผมคิดว่า)','ผมคิดว่า'],['A cooking example: what happens if a chef never reads a recipe?','ตัวอย่างเช่น'],['So… (closing)','ดังนั้น']]}},
+
+{id:'b1',w:'B',e:'⚗️',th:'หลักการเขียนแสดงความคิดเห็น',en:'The 5 Rules of an Opinion',
+ terms:[['ข้อดี','khoo-dii','good points'],['ข้อด้อย','khoo-doi','weak points'],['ปราศจากอคติ','praat-saa-jaak a-kha-ti','without bias'],['ติเพื่อก่อ','tii phuea kor','criticise to build']],
+ learn:[
+  {t:'An opinion is a lab report',b:'<b>1.</b> Know the topic well.<br><b>2.</b> Explain good points AND weak points with reasons, not feelings, and no bias.<br><b>3.</b> Say the possible causes, good and bad, clearly.<br><b>4.</b> Suggest how to fix the bad part, and what would happen after the fix.<br><b>5.</b> Be detailed, in a way that helps everybody.'},
+  {t:'ติเพื่อก่อ',b:'“Criticise to build.” A good opinion does not just break things. It points out the weak part so that it can be made better.'}],
+ quiz:[
+  {q:'“This restaurant is the worst because I just hate noodles.” Which rule is broken?',o:['Rule 2: reasons, not feelings','Rule 4: suggest a fix','Rule 5: be detailed'],a:0,y:'“I hate noodles” is a feeling, not a reason about the restaurant.'},
+  {q:'A writer reviews hot-air fryers but has never studied or used one. Which rule is broken?',o:['Rule 1: know the topic well','Rule 3: causes','Rule 5: detail'],a:0,y:'You must know the topic before giving an opinion.'},
+  {q:'“The canteen queue is long. A second serving line could make lunch faster.” Which part is the FIX?',o:['A second serving line could make lunch faster','The canteen queue is long','Both'],a:0,y:'Rule 4: a good opinion suggests how to fix the problem.'},
+  {q:'ติเพื่อก่อ means…',o:['Criticise in order to build something better','Criticise to hurt','Never criticise'],a:0,y:'It is the correct principle when you give reasons and ideas to improve.'},
+  {q:'Rule 2 says explain…',o:['Both good points and weak points','Only good points','Only weak points'],a:0,y:'A fair opinion shows both sides.'}]},
+
+{id:'b2',w:'B',e:'🧪',th:'ข้อเท็จจริง หรือ ความคิดเห็น',en:'Fact or Opinion?',
+ terms:[['ข้อเท็จจริง','khoo-thet-jing','fact'],['ความคิดเห็น','khwaam-khit-hen','opinion']],
+ learn:[
+  {t:'News is full of facts',b:'The textbook’s flood news is packed with <b>facts</b>: dates, places, numbers. The writer’s opinion is a <b>separate</b> piece that comes after. A fact can be checked. An opinion says what someone <b>thinks</b>.'},
+  {t:'Book example: the flood news',b:'Fact: water on the road was 20–30 cm deep, in 4 villages. Opinion: “I think villagers stay in their homes to protect their belongings” and “I hope the floods end soon.”'}],
+ quiz:[
+  {q:'“On the road, the flood water was 20–30 cm deep.”',o:['Fact','Opinion'],a:0,y:'You can measure it.'},
+  {q:'“I think villagers stay home to protect their belongings.”',o:['Opinion','Fact'],a:0,y:'“I think” is a clue. It is the writer’s thought.'},
+  {q:'“Water boils at 100 °C at sea level.”',o:['Fact','Opinion'],a:0,y:'Chemistry facts can be tested.'},
+  {q:'“Boiled eggs are boring.”',o:['Opinion','Fact'],a:0,y:'Some people love them. It cannot be tested.'},
+  {q:'“I hope the floods end soon.”',o:['Opinion (a hope)','Fact'],a:0,y:'A wish or hope is the writer’s feeling.'}]},
+
+{id:'b3',w:'B',e:'📰',th:'เขียนแสดงความคิดเห็นจากข่าว',en:'Opinion Recipe 1: News',
+ terms:[['ผมคิดว่า','phom khit-waa','I think that'],['ผมหวังว่า','phom wang-waa','I hope that']],
+ learn:[
+  {t:'The 4-part recipe (from the book’s flood example)',b:'<b>1 · Why I read it.</b> “I read the weather news every day so I can plan my day.”<br><b>2 · What the news says.</b> The key facts only.<br><b>3 · My opinion + reason.</b> “I think villagers stay home because of their belongings.”<br><b>4 · My hope.</b> “I hope life goes back to normal soon.”'},
+  {t:'Tip',b:'Do not squeeze your opinion into the facts. Keep facts and opinion in different sentences.'}],
+ quiz:[
+  {q:'Put the 4 parts of the opinion in order.',order:['Why I read the news','What the news says (facts)','My opinion and my reason','My hope'],y:'Facts first, then your thought. That keeps it fair.'},
+  {q:'Which sentence is the writer’s HOPE?',o:['I hope the villagers can go back to normal life soon','Four villages were flooded','Boats were used on the road'],a:0,y:'“I hope” = part 4.'},
+  {q:'“Four villages were flooded” belongs to part…',o:['2 · facts','3 · opinion','4 · hope'],a:0,y:'It can be checked, so it is a fact.'}],
+ write:{p:'Imagine this news: “School canteen will stop selling sweet drinks.” Write your opinion. Write SOMETHING in every box.',b:[['What the news says','ข่าวบอกว่า'],['My opinion and one reason','ผมคิดว่า'],['A good point and a weak point','ข้อดีคือ'],['My hope','ผมหวังว่า']]}},
+
+{id:'b4',w:'B',e:'📚',th:'เขียนแสดงความคิดเห็นจากหนังสืออ่านนอกเวลา',en:'Opinion Recipe 2: A Book',
+ terms:[['หนังสืออ่านนอกเวลา','nang-sue aan nok wee-laa','outside-reading book']],
+ learn:[
+  {t:'7 questions before your opinion',b:'1. Who wrote it? 2. Who published it, how many pages? 3. How long to read? 4. Is it easy or hard for the readers’ age? 5. How is the language? 6. Who are the main characters? 7. What is in it?'},
+  {t:'Book example: Charlotte’s Web (ชาร์ล็อตต์ แมงมุมเพื่อนรัก)',b:'By E. B. White. 168 pages, pocket size, easy to carry and finish. Good for lower-secondary readers. It shows friendship between animals, kindness and care. Short, clear language. So it is a valuable outside-reading book.'}],
+ quiz:[
+  {q:'Who wrote Charlotte’s Web?',o:['E. B. White','Khana Kasha','Praew Yaowachon'],a:0,y:'Khana Kasha translated it into Thai.'},
+  {q:'How many pages are there?',o:['168','58','1,068'],a:0,y:'58 is the print run number (58th printing).'},
+  {q:'Which theme does the book show?',o:['Friendship and kindness between animals','A cooking contest','A space trip'],a:0,y:'It shows love, loyalty and care between a girl, a pig and a spider.'},
+  {q:'Why is it good for outside reading?',o:['Short, clear language and not too many pages','It has no story','It is very long'],a:0,y:'Reasons make an opinion strong.'}],
+ write:{p:'Pick a book you know (a cookbook or science book is fine). Write something for each box.',b:[['Facts: title, writer, pages','หนังสือเรื่อง'],['What I liked, with a reason','ผมชอบ เพราะ'],['Who should read it?','ควรอ่านสำหรับ']]}},
+
+{id:'b5',w:'B',e:'💡',th:'เขียนแสดงความคิดเห็นจากบทความวิชาการ',en:'Opinion Recipe 3: An Article',
+ terms:[['เอกภาพ','ek-ka-phaap','unity'],['น่าเชื่อถือ','naa-cheua-thue','believable']],
+ learn:[
+  {t:'Book example',b:'Article: “Turn your face to the LEFT for a nice photo.” Scientists at Wake Forest University found that the left cheek shows feelings more strongly, and famous Western painters often painted the left side of the face.'},
+  {t:'3 reasons the opinion writer praised it',b:'<b>1 · Unity (เอกภาพ):</b> one topic only, photos.<br><b>2 · Believable:</b> it cites real research.<br><b>3 · Short and clear:</b> easy to read, good for busy people.'}],
+ quiz:[
+  {q:'The article names a university study. Which quality does that give?',o:['Believable','Unity','Funny'],a:0,y:'Naming research makes a text easier to trust.'},
+  {q:'The article talks only about photo tips. Which quality?',o:['Unity','Believable','Rhyme'],a:0,y:'One topic from start to end = เอกภาพ.'},
+  {q:'Cooking blog says “a chef study found tomatoes taste sweeter after slow cooking.” What makes it believable?',o:['It names a study','It uses emoji','It is long'],a:0,y:'A source you can check = more believable.'}]},
+
+{id:'b6',w:'B',e:'🎚️',th:'เลือกเรื่อง เลือกภาษา',en:'Right Topic, Right Words',
+ terms:[['ภาษาทางการ','phaa-saa thaang-gaan','formal language'],['ภาษาปาก','phaa-saa paak','spoken language']],
+ learn:[
+  {t:'Choose the topic',b:'Pick something <b>current</b> and right for the time and place. Avoid touchy subjects like politics, religion and the beliefs or values of groups. Think about who your readers are.'},
+  {t:'Choose the words',b:'From formal to chatty: news opinion is more <b>formal</b>. A personal blog or social media can be <b>relaxed or spoken</b>. It depends on who reads it and where.'},
+  {t:'Be a good chef',b:'Write about what you know, base it on facts, and make it useful. Good opinions can build good habits and values.'},
+  {t:'Shy about sharing?',b:'The book says you can start with <b>outside-reading books or daily news</b> until you feel confident.'}],
+ quiz:[
+  {q:'Which topic is the safest for a school opinion piece?',o:['The new school lunch menu','Which religion is best','Which political party is right'],a:0,y:'Avoid touchy topics. Choose something current that helps readers.'},
+  {q:'A school newsletter opinion should use…',o:['More formal language','Slang only','Emoji only'],a:0,y:'Formal media = more formal words.'},
+  {q:'A friend’s personal food blog can use…',o:['A relaxed, chatty style','Only very formal words','No words'],a:0,y:'Blogs and social media can be relaxed.'},
+  {q:'A friend is shy to share opinions in a debate. Best advice?',o:['Start by writing opinions about a book or daily news','Never share','Copy others'],a:0,y:'The book says start with writing opinions on books or news until confident.'},
+  {q:'Which opinion is built on facts and helps readers?',o:['“Sugar drinks add lots of sugar, so the canteen could offer water too.”','“I hate it, stop it.”','“Everyone knows this is bad.”'],a:0,y:'A fact, a reason and a helpful idea. Strong opinion.'}],
+ write:{p:'Mini report on a film, song or dish you love. Write something in each box.',b:[['Good points','ข้อดีคือ'],['Weak points','ข้อด้อยคือ'],['What I can use in my life','ผมสามารถนำไปใช้']]}}
+];
+
+// Sentence choices for the write boxes: CHOICES[missionId][boxIndex] = [[thai, reading aid, english], ...]
+var CHOICES={"a6": [[["มันทำจากปลาและพริก", "man tham jaak plaa lae phrik", "It is made from fish and chili."], ["มันทำจากแป้งและไข่", "man tham jaak paeng lae khai", "It is made from flour and egg."], ["วัตถุดิบหลักคือเนื้อปลา", "wat-tu-dip lak khue neua plaa", "The main ingredient is fish meat."]], [["โฆษณาใช้คำว่า อร่อยที่สุด", "kho-sa-naa chai kham waa a-roi thii-sut", "The ad uses the words “the tastiest”."], ["โฆษณาบอกว่าหาซื้อได้ที่นี่ที่เดียว", "kho-sa-naa bok waa haa-sue dai thii-nii thii-diao", "The ad says you can only buy it here."], ["โฆษณาใช้คำที่ทำให้อยากกิน", "kho-sa-naa chai kham thii tham-hai yaak gin", "The ad uses words that make you want to eat it."]], [["ผมคิดว่าโฆษณานี้น่าเชื่อถือ เพราะบอกวัตถุดิบชัดเจน", "phom khit waa kho-sa-naa nii naa-cheua-thue phro bok wat-tu-dip chat-jen", "I think this ad is believable because it states the ingredients clearly."], ["ผมคิดว่าโฆษณานี้พูดเกินจริง เพราะบอกว่ามีที่นี่ที่เดียว", "phom khit waa kho-sa-naa nii phut gern-jing phro bok waa mii thii-nii thii-diao", "I think this ad exaggerates because it says you can only get it here."], ["ผมยังไม่แน่ใจ ต้องลองชิมก่อน", "phom yang mai nae-jai tong long chim gon", "I am not sure yet. I must taste it first."]]], "a8": [[["ผมคิดว่าถ้าไม่อ่านหนังสือ เราจะไม่รู้อะไรเลย", "phom khit waa tha mai aan nang-sue rao ja mai ru arai loei", "I think if we don’t read books, we won’t know anything."], ["ผมเห็นด้วยกับคำกล่าวนี้", "phom hen-duai gap kham-glaao nii", "I agree with this saying."], ["ผมคิดว่าการอ่านทำให้เรามีความรู้มากขึ้น", "phom khit waa gaan-aan tham-hai rao mii khwaam-ru maak-khuen", "I think reading gives us more knowledge."]], [["ตัวอย่างเช่น พ่อครัวที่ไม่อ่านสูตรอาหารอาจทำอาหารผิด", "tua-yaang chen pho-khrua thii mai aan suut-aa-haan aat tham aa-haan phit", "For example, a chef who doesn’t read the recipe may cook the dish wrong."], ["ตัวอย่างเช่น ถ้าไม่อ่านฉลาก เราอาจกินของหมดอายุ", "tua-yaang chen tha mai aan cha-laak rao aat gin khong mot-aa-yu", "For example, if we don’t read the label, we may eat expired food."], ["ตัวอย่างเช่น ถ้าไม่อ่านคู่มือ เราอาจใช้เครื่องผิดวิธี", "tua-yaang chen tha mai aan khuu-meu rao aat chai khrueang phit wi-thii", "For example, if we don’t read the manual, we may use a machine the wrong way."]], [["ดังนั้น เราควรอ่านหนังสือทุกวัน", "dang-nan rao khuan aan nang-sue thuk-wan", "So we should read books every day."], ["ดังนั้น การอ่านจึงสำคัญมาก", "dang-nan gaan-aan jueng sam-khan maak", "So reading is very important."]]], "b3": [[["ข่าวบอกว่าโรงอาหารจะเลิกขายน้ำหวาน", "khaao bok waa rong-aa-haan ja loek khaai nam-waan", "The news says the canteen will stop selling sweet drinks."], ["ข่าวบอกว่าโรงเรียนจะไม่ขายน้ำหวานอีกต่อไป", "khaao bok waa rong-rian ja mai khaai nam-waan iik tor-pai", "The news says the school will not sell sweet drinks any more."]], [["ผมเห็นด้วย เพราะน้ำหวานมีน้ำตาลมาก", "phom hen-duai phro nam-waan mii nam-taan maak", "I agree, because sweet drinks have a lot of sugar."], ["ผมไม่เห็นด้วย เพราะบางคนชอบดื่มน้ำหวาน", "phom mai hen-duai phro baang khon chop deum nam-waan", "I disagree, because some people like sweet drinks."], ["ผมคิดว่าเป็นเรื่องดี เพราะดีต่อสุขภาพ", "phom khit waa pen rueang dii phro dii tor suk-kha-phaap", "I think it is a good thing, because it is good for our health."]], [["ข้อดีคือช่วยให้นักเรียนมีสุขภาพดี ข้อด้อยคือบางคนอาจไม่ชอบ", "khoo-dii khue chuai hai nak-rian mii suk-kha-phaap dii khoo-doi khue baang khon aat mai chop", "Good point: it helps students be healthy. Weak point: some people may not like it."], ["ข้อดีคือฟันไม่ผุ ข้อด้อยคือมีเครื่องดื่มให้เลือกน้อยลง", "khoo-dii khue fan mai phu khoo-doi khue mii khreuang-deum hai-luak noi long", "Good point: teeth don’t decay. Weak point: there are fewer drinks to choose from."]], [["ผมหวังว่านักเรียนจะมีสุขภาพดีขึ้น", "phom wang waa nak-rian ja mii suk-kha-phaap dii khuen", "I hope students will be healthier."], ["ผมหวังว่าโรงอาหารจะมีน้ำเปล่าและน้ำผลไม้ให้เลือก", "phom wang waa rong-aa-haan ja mii nam-plao lae nam-phon-la-mai hai-luak", "I hope the canteen will have water and fruit juice to choose from."]]], "b4": [[["หนังสือเรื่องชาร์ล็อตต์ แมงมุมเพื่อนรัก เขียนโดย อี. บี. ไวท์", "nang-sue rueang Charlotte maeng-mum phuean-rak khian doi E. B. White", "The book Charlotte’s Web is written by E. B. White."], ["หนังสือเรื่องนี้มี 168 หน้า", "nang-sue rueang nii mii nueng-roi-hok-sip-paet naa", "This book has 168 pages."], ["หนังสือเรื่อง ______ เขียนโดย ______", "nang-sue rueang ______ khian doi ______", "The book ______ is written by ______. (fill in the blanks)"]], [["ผมชอบ เพราะเรื่องสนุกและอ่านง่าย", "phom chop phro rueang sa-nuk lae aan ngaai", "I like it because the story is fun and easy to read."], ["ผมชอบ เพราะได้ความรู้ใหม่ ๆ", "phom chop phro dai khwaam-ru mai mai", "I like it because I learn new things."], ["ผมชอบ เพราะตัวละครน่ารัก", "phom chop phro tua-la-khon naa-rak", "I like it because the characters are lovable."]], [["ควรอ่านสำหรับนักเรียนมัธยมต้น", "khuan aan sam-rap nak-rian mat-tha-yom ton", "It is good for lower-secondary students."], ["ควรอ่านสำหรับคนที่ชอบเรื่องมิตรภาพ", "khuan aan sam-rap khon thii chop rueang mit-tra-phaap", "It is good for people who like stories about friendship."], ["ควรอ่านสำหรับคนที่ชอบทำอาหาร", "khuan aan sam-rap khon thii chop tham aa-haan", "It is good for people who like cooking."]]], "b6": [[["ข้อดีคือสนุกและให้ความรู้", "khoo-dii khue sa-nuk lae hai khwaam-ru", "The good point is that it is fun and teaches us something."], ["ข้อดีคือเนื้อเพลงให้กำลังใจ", "khoo-dii khue neua-phleng hai gam-lang-jai", "The good point is that the lyrics give encouragement."], ["ข้อดีคือทำให้ผมผ่อนคลาย", "khoo-dii khue tham-hai phom phon-khlaai", "The good point is that it helps me relax."]], [["ข้อด้อยคือยาวเกินไป", "khoo-doi khue yaao gern-pai", "The weak point is that it is too long."], ["ข้อด้อยคือบางตอนน่าเบื่อ", "khoo-doi khue baang-ton naa-buea", "The weak point is that some parts are boring."], ["ข้อด้อยคือราคาค่อนข้างแพง", "khoo-doi khue raa-khaa khon-khaang phaeng", "The weak point is that it is quite expensive."]], [["ผมสามารถนำไปใช้ในชีวิตประจำวันได้", "phom saa-maat nam-pai chai nai chii-wit pra-jam-wan dai", "I can use it in my daily life."], ["ผมจะนำความรู้ไปช่วยเหลือผู้อื่น", "phom ja nam khwaam-ru pai chuai-luea phu-uen", "I will use the knowledge to help other people."]]]};
+
+// One 1-2 page print sheet per writing mission (keep these PDFs in the same folder as this file)
+var SHEETS={a6:'sheets/Thai_Copy_A6_Ad.pdf',a8:'sheets/Thai_Copy_A8_Why_Read.pdf',b3:'sheets/Thai_Copy_B3_News.pdf',b4:'sheets/Thai_Copy_B4_Book.pdf',b6:'sheets/Thai_Copy_B6_Mini_Report.pdf'};
+
+// ───────── ENGINE ─────────
+var $=function(i){return document.getElementById(i)};
+var thaiVoice=null;
+if('speechSynthesis' in window){var pk=function(){var v=speechSynthesis.getVoices();thaiVoice=v.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf('th')===0})||null};speechSynthesis.onvoiceschanged=pk;pk()}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(thaiVoice)u.voice=thaiVoice;u.rate=.9;speechSynthesis.speak(u)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function home(){
+  var n=MISSIONS.filter(function(m){return S.done[m.id]}).length;
+  $('prog').textContent=n+' / '+MISSIONS.length+' dishes served · '+S.xp+' XP';
+  $('barfill').style.width=(100*n/MISSIONS.length)+'%';
+  var h='';
+  ['A','B'].forEach(function(w){
+    h+='<div class="wl" style="color:'+WORLDS[w].c+'">'+WORLDS[w].t+'</div><div class="wd">'+WORLDS[w].d+'</div>';
+    MISSIONS.forEach(function(m,i){ if(m.w!==w)return;
+      var st=S.stars[m.id]||0;
+      h+='<div class="card" onclick="openM('+i+')"><div class="e">'+m.e+'</div><div class="b"><div class="th">'+m.th+'</div><div class="en">'+m.en+'</div></div><div class="st">'+(S.done[m.id]?'⭐'.repeat(st||1):'›')+'</div></div>';});
+  });
+  h+='<div class="row"><a class="btn p" style="text-decoration:none" href="sheets/Thai_Opinion_Copy_Sheet.pdf" target="_blank">📄 All copy sheets in one PDF</a></div><div class="note">Thai text in this app is a draft. Check the exact words with your teacher and your textbook. Reading and writing questions in the real exam are in Thai.</div>';
+  $('list').innerHTML=h;
+}
+
+var cur=null; // {m, step, steps, items, right}
+function openM(i){
+  var m=MISSIONS[i]; var steps=[];
+  m.learn.forEach(function(l,k){steps.push({k:'learn',i:k})});
+  m.quiz.forEach(function(q,k){steps.push({k:'quiz',i:k})});
+  cur={m:m,idx:i,step:0,steps:steps,right:0,tries:{}};
+  draw();show('mis');
+}
+function dots(){
+  var h='<div class="steps">';
+  cur.steps.forEach(function(s,k){h+='<i class="'+(k<cur.step?'d':(k===cur.step?'n':''))+'"></i>'});
+  return h+'</div>';
+}
+function head(){var m=cur.m;return '<div class="back" onclick="leave()">← Menu</div><div class="mh"><div class="e">'+m.e+'</div><div><div class="th">'+m.th+'</div><div class="en">'+m.en+'</div></div></div>'}
+function leave(){home();show('home')}
+function barSvg(b){
+  var tot=b.reduce(function(s,x){return s+x[1]},0),W=400,x=0,out='<svg class="bm" viewBox="0 0 400 70">';
+  b.forEach(function(s){var w=W*s[1]/tot;out+='<rect x="'+x+'" y="12" width="'+(w-3)+'" height="40" rx="6" fill="'+s[2]+'"/><text x="'+(x+w/2-1.5)+'" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1b0f08">'+s[0]+'</text>';x+=w});
+  return out+'</svg>';
+}
+function notesHtml(){
+  var m=cur.m,o='<div class="notes"><h4>📖 My notes: '+m.en+'</h4>';
+  m.learn.forEach(function(c){o+='<div class="nc"><b class="t">'+c.t+'</b>'+(c.th?'<div class="thbox" onclick="say(this.textContent)">'+esc(c.th)+' 🔊</div>':'')+'<div>'+c.b+'</div>'+(c.bar?barSvg(c.bar):'')+'</div>'});
+  if(m.terms)o+='<div class="terms">'+m.terms.map(function(t){return '<div class="chip" onclick="say(\''+t[0].replace(/'/g,'')+'\')">'+t[0]+' 🔊<small>'+t[1]+'</small><small>'+t[2]+'</small></div>'}).join('')+'</div>';
+  return o+'</div>';
+}
+function notesBlock(){return '<div class="notebtn"><button class="btn" id="notebtn" onclick="toggleNotes()">'+(cur.notes?'✖ Close notes':'📖 Look at my notes')+'</button></div><div id="notesHost">'+(cur.notes?notesHtml():'')+'</div>'}
+function toggleNotes(){cur.notes=!cur.notes;$('notesHost').innerHTML=cur.notes?notesHtml():'';$('notebtn').textContent=cur.notes?'✖ Close notes':'📖 Look at my notes'}
+function draw(){
+  var s=cur.steps[cur.step],m=cur.m,h=head()+dots()+(s.k==='quiz'?notesBlock():'');
+  if(s.k==='learn'){
+    var c=m.learn[s.i];
+    h+='<div class="panel"><h3>Learn · '+(s.i+1)+'/'+m.learn.length+'</h3><div style="font-weight:800;font-size:1.02rem;margin-bottom:6px">'+c.t+'</div>'+(c.th?'<div class="thbox" onclick="say(this.textContent)">'+esc(c.th)+' 🔊</div>':'')+'<div>'+c.b+'</div>'+(c.bar?barSvg(c.bar):'');
+    if(s.i===0&&m.terms){h+='<div class="terms">'+m.terms.map(function(t){return '<div class="chip" onclick="say(\''+t[0].replace(/'/g,'')+'\')">'+t[0]+' 🔊<small>'+t[1]+'</small><small>'+t[2]+'</small></div>'}).join('')+'</div>'}
+    h+='</div><div class="row">'+(cur.step>0?'<button class="btn" onclick="backStep()">← Back</button>':'')+'<button class="btn p" onclick="nextStep()">Next →</button></div>';
+  } else {
+    var q=m.quiz[s.i];
+    h+='<div class="panel"><h3>Taste test · '+(s.i+1)+'/'+m.quiz.length+'</h3><div class="q">'+esc(q.q)+'</div>';
+    if(q.order){
+      cur.ord={want:q.order,got:[],miss:0};
+      h+='<div class="slots" id="slots">'+q.order.map(function(_,k){return '<div class="slot"><b>'+(k+1)+'</b></div>'}).join('')+'</div><div id="chips">'+shuffle(q.order).map(function(t){return '<button class="opt" onclick="pick(this)">'+esc(t)+'</button>'}).join('')+'</div>';
+    } else {
+      var ix=shuffle(q.o.map(function(_,k){return k}));
+      h+=ix.map(function(k){return '<button class="opt" data-k="'+k+'" onclick="ans(this,'+k+')">'+esc(q.o[k])+'</button>'}).join('');
+    }
+    h+='<div id="fb"></div></div>';
+  }
+  $('misBody').innerHTML=h;window.scrollTo(0,0);
+}
+function backStep(){if(cur.step>0){cur.step--;draw()}}
+function nextStep(){cur.step++;if(cur.step>=cur.steps.length)return finish();draw()}
+function feedback(ok,y){
+  $('fb').innerHTML='<div class="why">'+(ok?'✅ <b>Yes!</b> ':'💡 <b>Not quite.</b> ')+esc(y)+'</div><div class="row"><button class="btn p" onclick="nextStep()">'+(cur.step===cur.steps.length-1?'Finish 🍽️':'Next →')+'</button></div>';
+}
+function ans(btn,k){
+  var q=cur.m.quiz[cur.steps[cur.step].i],ok=(k===q.a);
+  document.querySelectorAll('#misBody .opt').forEach(function(b){b.classList.add('off');if(+b.dataset.k===q.a)b.classList.add('ok')});
+  if(!ok)btn.classList.add('no');
+  if(ok)cur.right++;
+  feedback(ok,q.y);
+}
+function pick(btn){
+  var o=cur.ord,t=btn.textContent;
+  if(t===o.want[o.got.length]){
+    var sl=document.querySelectorAll('#slots .slot')[o.got.length];sl.classList.add('f');sl.innerHTML='<b>'+(o.got.length+1)+'</b> '+esc(t);
+    o.got.push(t);btn.remove();
+    if(o.got.length===o.want.length){var q=cur.m.quiz[cur.steps[cur.step].i];if(o.miss===0)cur.right++;feedback(o.miss===0,q.y)}
+  } else {o.miss++;btn.classList.add('shake');setTimeout(function(){btn.classList.remove('shake')},320)}
+}
+function finish(){
+  var m=cur.m,t=m.quiz.length,c=cur.right,stars=c===t?3:(c>=Math.ceil(t*.6)?2:1),first=!S.done[m.id];
+  if(first){S.xp+=c*10+20;S.done[m.id]=true}
+  S.stars[m.id]=Math.max(S.stars[m.id]||0,stars);save();
+  var h=head()+notesBlock()+'<div class="panel cen"><div class="big">'+'⭐'.repeat(stars)+'</div><div style="font-weight:900;font-size:1.2rem">'+c+' / '+t+' right first time</div><div style="color:var(--mu);font-size:.85rem;margin-top:6px">'+(first?'Dish served! +'+(c*10+20)+' XP':'Replay finished. Your best stars stay.')+'</div></div>';
+  if(m.write){
+    var CH=CHOICES[m.id]||[];
+    h+='<div class="panel"><h3>✍️ Your turn · Write SOMETHING first</h3><div style="font-size:.88rem;margin-bottom:6px">'+m.write.p+'</div><div class="note" style="margin:0 0 4px;text-align:left">Tap a sentence to put it in the box. Then copy it, change it, or write your own.</div>'+
+    m.write.b.map(function(b,k){
+      var opts=(CH[k]||[]).map(function(c,j){return '<div class="pick" id="pk'+k+'_'+j+'" onclick="usePick('+k+','+j+')"><span class="sp" onclick="event.stopPropagation();sayPick('+k+','+j+')">🔊</span><div class="pt">'+esc(c[0])+'</div><div class="pr">'+esc(c[1])+'</div><div class="pe">'+esc(c[2])+'</div></div>'}).join('');
+      return '<div class="wl2">'+(k+1)+'. '+b[0]+'</div>'+(opts?'<div class="pk">Pick one:</div>'+opts:'')+'<div class="pk">Your box (you can also write your own):</div><span class="st2" onclick="starter('+k+',\''+b[1]+'\')">'+b[1]+'…</span><textarea class="ta" id="w'+k+'" placeholder="…"></textarea>'}).join('')+
+    '<div class="row"><button class="btn '+(S.wrote[m.id]?'':'p')+'" id="wbtn" onclick="tried()">'+(S.wrote[m.id]?'✅ Practised':'✅ I tried it! (+30 XP)')+'</button></div><div class="note">Any try counts, even one word.</div></div>';
+    if(SHEETS[m.id])h+='<div class="panel cen"><h3>📄 Today’s copy sheet</h3><div style="font-size:.86rem;margin-bottom:8px">Print it, read it aloud, then copy the sentences by hand. 1–2 pages only.</div><a class="btn p" style="text-decoration:none;display:inline-block" href="'+SHEETS[m.id]+'" target="_blank">📄 Open &amp; print today’s sheet</a></div>';
+  }
+  h+='<div class="row"><button class="btn" onclick="openM('+cur.idx+')">Play again</button><button class="btn p" onclick="leave()">Back to menu</button></div>';
+  $('misBody').innerHTML=h;window.scrollTo(0,0);
+}
+function usePick(k,j){var c=CHOICES[cur.m.id][k][j],b=$('w'+k);b.value=c[0];document.querySelectorAll('[id^=pk'+k+'_]').forEach(function(e){e.classList.remove('on')});$('pk'+k+'_'+j).classList.add('on')}
+function sayPick(k,j){say(CHOICES[cur.m.id][k][j][0])}
+function starter(k,t){var b=$('w'+k);if(!b)return;if(!b.value.trim())b.value=t;else if(b.value.indexOf(t)!==0)b.value=t+b.value;b.focus()}
+function tried(){var m=cur.m;if(!S.wrote[m.id]){S.wrote[m.id]=true;S.xp+=30;save()}var b=$('wbtn');if(b){b.textContent='✅ Practised';b.classList.remove('p')}}
+home();
+</script>
+</body>
+</html>

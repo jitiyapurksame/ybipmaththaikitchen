@@ -144,6 +144,7 @@
       course('ak', 'Answer Kitchen', '🍽️', cnt(ak.done), 18, true, 'thai-writing-lab.html', { sub: 'Exam answers to print' }),
       course('lit', 'Literature',    '🎭', litDone, 4, true, 'thai-literature-y8-t1.html', { sub: '4 classic texts' })
     ] }, { title: 'Year 8 · Term 2', courses: [
+      course('rw2', 'Read & Write T2', '📖', cnt(((J('thai-rw-state-y8t2') || {}).done)), 14, true, 'thai-readwrite-y8-t2.html', { sub: 'Reading skills · opinion writing' }),
       course('wt2', 'Writing Types T2', '📝', cnt((J('thai-wt-state-y8t2') || {}).writingTypes), 3, true, 'thai-writing-types-y8-t2.html', { sub: 'Analyse · summarise · name the type' }),
       course('lit2', 'Literature T2', '🎭', lit2Done, 7, true, 'thai-literature-y8-t2.html', { sub: 'Midterm 2 + Final 5 texts' })
     ] }] };
